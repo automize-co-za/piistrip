@@ -144,18 +144,33 @@ def entities_from(findings: list[Finding]) -> list[Entity]:
     return _fold_name_parts(list(by_id.values()))
 
 
+def _single_name_part(e: Entity) -> Optional[str]:
+    only = e.values[0] if e.values else None
+    if e.type != "name" or e.cell or len(e.values) != 1 or only is None or _HAS_SPACE.search(trim(only)):
+        return None
+    return only
+
+
 def _fold_name_parts(entities: list[Entity]) -> list[Entity]:
     """A name found on its own ("Dear Refilwe") that is part of exactly one full name found is that person."""
     parts = name_parts(entities)
     by_id = {e.id: e for e in entities}
+    single_parts: dict[str, int] = {}
+    for e in entities:
+        only = _single_name_part(e)
+        if only is None:
+            continue
+        owner_id = parts.get(trim(only).lower())
+        if owner_id and owner_id != e.id:
+            single_parts[owner_id] = single_parts.get(owner_id, 0) + 1
     kept: list[Entity] = []
     for e in entities:
-        only = e.values[0] if e.values else None
-        if e.type != "name" or e.cell or len(e.values) != 1 or only is None or _HAS_SPACE.search(trim(only)):
+        only = _single_name_part(e)
+        if only is None:
             kept.append(e)
             continue
         owner = by_id.get(parts.get(trim(only).lower(), ""))
-        if owner is None or owner is e:
+        if owner is None or owner is e or single_parts.get(owner.id, 0) > 1:
             kept.append(e)
             continue
         owner.values.append(only)

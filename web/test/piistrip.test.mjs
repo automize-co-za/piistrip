@@ -252,6 +252,13 @@ describe('labels', () => {
 		expect(parseKey(JSON.stringify({...key, entries: [...key.entries, {label: 1}, {label: '[X 1]', type: 'evil', key: 'k', values: []}]})).entries).toHaveLength(1);
 	});
 
+	it('keeps reversed name parts distinct so restoring is exact', async () => {
+		const text = 'Dan Johnson called. Johnson, Dan';
+		const stripped = await stripText(text);
+		expect(stripped.text).toBe('[Name 1] called. [Name 2], [Name 3]');
+		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
+	});
+
 	it('restores the labels the key knows and lists the ones it does not', () => {
 		const {key} = assignLabels(entitiesFrom([{start: 0, end: 1, type: 'name', value: 'Ann Lee'}]));
 		const r = restoreMatches('[Name 1] and [Name 7] and [not a label]', key);

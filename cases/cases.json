@@ -4933,5 +4933,23 @@
   "text": "Item 120685-100A is back in stock.",
   "findings": [],
   "stripped": "Item 120685-100A is back in stock."
+ },
+ {
+  "text": "Dan Johnson called. Johnson, Dan",
+  "findings": [
+   [
+    "name",
+    "Dan Johnson"
+   ],
+   [
+    "name",
+    "Johnson"
+   ],
+   [
+    "name",
+    "Dan"
+   ]
+  ],
+  "stripped": "[Name 1] called. [Name 2], [Name 3]"
  }
 ]

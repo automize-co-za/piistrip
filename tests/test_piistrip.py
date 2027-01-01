@@ -82,6 +82,13 @@ def test_two_ways_of_writing_a_detail_are_one_detail():
     assert key_of("sa_id", "800101 5009 087") == "8001015009087"
 
 
+def test_reversed_name_parts_stay_distinct_so_restore_is_exact():
+    text = "Dan Johnson called. Johnson, Dan"
+    stripped = strip_text(text)
+    assert stripped.text == "[Name 1] called. [Name 2], [Name 3]"
+    assert restore_text(stripped.text, stripped.key).text == text
+
+
 def test_a_header_says_what_a_column_holds():
     assert header_type("Surname") == "name"
     assert header_type("ID_number") == "id"

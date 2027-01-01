@@ -131,11 +131,23 @@ export function entitiesFrom(findings) {
 function foldNameParts(list) {
 	const parts = nameParts(list);
 	const byId = new Map(list.map((e) => [e.id, e]));
-	return list.filter((e) => {
+	/** @param {Entity} e @returns {string|null} */
+	const singleName = (e) => {
 		const [only] = e.values;
-		if (e.type !== 'name' || e.cell || e.values.length !== 1 || only === undefined || /\s/.test(only.trim())) return true;
+		return e.type === 'name' && !e.cell && e.values.length === 1 && only !== undefined && !/\s/.test(only.trim()) ? only : null;
+	};
+	const singleParts = new Map();
+	for (const e of list) {
+		const only = singleName(e);
+		if (only === null) continue;
+		const ownerId = parts.get(only.trim().toLowerCase());
+		if (ownerId && ownerId !== e.id) singleParts.set(ownerId, (singleParts.get(ownerId) ?? 0) + 1);
+	}
+	return list.filter((e) => {
+		const only = singleName(e);
+		if (only === null) return true;
 		const owner = byId.get(parts.get(only.trim().toLowerCase()) ?? '');
-		if (!owner || owner === e) return true;
+		if (!owner || owner === e || (singleParts.get(owner.id) ?? 0) > 1) return true;
 		owner.values.push(only);
 		owner.count += e.count;
 		return false;
