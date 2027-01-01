@@ -1247,6 +1247,16 @@
    "Trace",
    "Vista"
   ],
+  "plate_clues": [
+   "reg",
+   "registration",
+   "plate",
+   "plates",
+   "car",
+   "cars",
+   "vehicle",
+   "vehicles"
+  ],
   "irish_counties": [
    "Antrim",
    "Armagh",
@@ -2159,7 +2169,12 @@
   },
   {
    "type": "vehicle",
-   "pattern": "(?<![\\w-])\\d{2}[12]?-(?:CE|CN|CW|DL|KE|KK|KY|LD|LH|LM|LS|MH|MN|MO|OY|RN|SO|WH|WX|WW|C|D|G|L|T|W)-\\d{1,6}(?![\\w-])"
+   "pattern": "(?<![\\w-])\\d{2}[12]?-(?:CE|CN|CW|DL|KE|KK|KY|LD|LH|LM|LS|MH|MN|MO|OY|RN|SO|WH|WX|WW|C|D|G|L|T|W)-\\d{3,6}(?![\\w-])"
+  },
+  {
+   "type": "vehicle",
+   "pattern": "(?<![\\p{L}])(?:{labels:plate_clues})(?![\\p{L}])[^\\n\\dA-Z]{0,20}?(\\d{2}[12]?-(?:CE|CN|CW|DL|KE|KK|KY|LD|LH|LM|LS|MH|MN|MO|OY|RN|SO|WH|WX|WW|C|D|G|L|T|W)-\\d{1,2})(?![\\w-])",
+   "group": true
   },
   {
    "type": "vehicle",

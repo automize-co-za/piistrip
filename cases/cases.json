@@ -5103,5 +5103,90 @@
    ]
   ],
   "stripped": "Driver's license is [Driver's license 1]."
+ },
+ {
+  "text": "The score was 21-D-5 in the log.",
+  "findings": [],
+  "stripped": "The score was 21-D-5 in the log."
+ },
+ {
+  "text": "Reg: 231-D-12345 is on the car.",
+  "findings": [
+   [
+    "vehicle",
+    "231-D-12345"
+   ]
+  ],
+  "stripped": "Reg: [Vehicle 1] is on the car."
+ },
+ {
+  "text": "231-D-12345 was parked outside.",
+  "findings": [
+   [
+    "vehicle",
+    "231-D-12345"
+   ]
+  ],
+  "stripped": "[Vehicle 1] was parked outside."
+ },
+ {
+  "text": "87-D-12345 is an older plate.",
+  "findings": [
+   [
+    "vehicle",
+    "87-D-12345"
+   ]
+  ],
+  "stripped": "[Vehicle 1] is an older plate."
+ },
+ {
+  "text": "12-D-3 and 12-D-4 were both wrong.",
+  "findings": [],
+  "stripped": "12-D-3 and 12-D-4 were both wrong."
+ },
+ {
+  "text": "The plate 211-D-9 is short.",
+  "findings": [
+   [
+    "vehicle",
+    "211-D-9"
+   ]
+  ],
+  "stripped": "The plate [Vehicle 1] is short."
+ },
+ {
+  "text": "Reg: 211-D-9",
+  "findings": [
+   [
+    "vehicle",
+    "211-D-9"
+   ]
+  ],
+  "stripped": "Reg: [Vehicle 1]"
+ },
+ {
+  "text": "Her car is 12-LM-45, a Leitrim plate.",
+  "findings": [
+   [
+    "vehicle",
+    "12-LM-45"
+   ]
+  ],
+  "stripped": "Her car is [Vehicle 1], a Leitrim plate."
+ },
+ {
+  "text": "The cargo bay 21-D-5 is full.",
+  "findings": [],
+  "stripped": "The cargo bay 21-D-5 is full."
+ },
+ {
+  "text": "Our regular score 12-D-3 stands.",
+  "findings": [],
+  "stripped": "Our regular score 12-D-3 stands."
+ },
+ {
+  "text": "The carpet code 21-D-5 is blue.",
+  "findings": [],
+  "stripped": "The carpet code 21-D-5 is blue."
  }
 ]
