@@ -4336,5 +4336,602 @@
   "text": "Invoice NIF 123456789.5 units",
   "findings": [],
   "stripped": "Invoice NIF 123456789.5 units"
+ },
+ {
+  "text": "The prescriber's number is BM5597971 on the script.",
+  "findings": [
+   [
+    "id",
+    "BM5597971"
+   ]
+  ],
+  "stripped": "The prescriber's number is [ID number 1] on the script."
+ },
+ {
+  "text": "Wire it to routing 071075297, checking account 4471882310.",
+  "findings": [
+   [
+    "routing",
+    "071075297"
+   ],
+   [
+    "bank_account",
+    "4471882310"
+   ]
+  ],
+  "stripped": "Wire it to routing [Routing number 1], checking account [Bank account 1]."
+ },
+ {
+  "text": "Our bank's number 071075297 is printed at the foot of the check.",
+  "findings": [
+   [
+    "routing",
+    "071075297"
+   ]
+  ],
+  "stripped": "Our bank's number [Routing number 1] is printed at the foot of the check."
+ },
+ {
+  "text": "Scan of the passport page:\nP<USAMARTINEZ<<JENNIFER<ANN<<<<<<<<<<<<<<<<<\nX4Z9K2L712USA8506128F3104116<<<<<<<<<<<<<<02",
+  "findings": [
+   [
+    "passport",
+    "P<USAMARTINEZ<<JENNIFER<ANN<<<<<<<<<<<<<<<<<\nX4Z9K2L712USA8506128F3104116<<<<<<<<<<<<<<02"
+   ]
+  ],
+  "stripped": "Scan of the passport page:\n[Passport 1]"
+ },
+ {
+  "text": "The second line reads X4Z9K2L712USA8506128F3104116<<<<<<<<<<<<<<02 and nothing else was legible.",
+  "findings": [
+   [
+    "passport",
+    "X4Z9K2L712USA8506128F3104116<<<<<<<<<<<<<<02"
+   ]
+  ],
+  "stripped": "The second line reads [Passport 1] and nothing else was legible."
+ },
+ {
+  "text": "Her ID card reads:\nI<USAD231458907<<<<<<<<<<<<<<<\n8506128F3104116USA<<<<<<<<<<<4\nMARTINEZ<<JENNIFER<ANN<<<<<<<<",
+  "findings": [
+   [
+    "passport",
+    "I<USAD231458907<<<<<<<<<<<<<<<\n8506128F3104116USA<<<<<<<<<<<4\nMARTINEZ<<JENNIFER<ANN<<<<<<<<"
+   ]
+  ],
+  "stripped": "Her ID card reads:\n[Passport 1]"
+ },
+ {
+  "text": "The lost phone has IMEI 35-931002-516780-0.",
+  "findings": [
+   [
+    "id",
+    "35-931002-516780-0"
+   ]
+  ],
+  "stripped": "The lost phone has IMEI [ID number 1]."
+ },
+ {
+  "text": "Handset 359310025167800 was reported stolen in Austin.",
+  "findings": [
+   [
+    "card",
+    "359310025167800"
+   ]
+  ],
+  "stripped": "Handset [Card 1] was reported stolen in Austin."
+ },
+ {
+  "text": "Send the refund to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4 please.",
+  "findings": [
+   [
+    "wallet",
+    "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"
+   ]
+  ],
+  "stripped": "Send the refund to [Crypto wallet 1] please."
+ },
+ {
+  "text": "My wallet is 0x52908400098527886E0F7030069857D2E4169EE7 on mainnet.",
+  "findings": [
+   [
+    "wallet",
+    "0x52908400098527886E0F7030069857D2E4169EE7"
+   ]
+  ],
+  "stripped": "My wallet is [Crypto wallet 1] on mainnet."
+ },
+ {
+  "text": "Jennifer's CPF is 000.857.719-61 and she lives in Recife.",
+  "findings": [
+   [
+    "name",
+    "Jennifer"
+   ],
+   [
+    "national_id",
+    "000.857.719-61"
+   ]
+  ],
+  "stripped": "[Name 1]'s CPF is [National ID 1] and she lives in Recife."
+ },
+ {
+  "text": "Cadastro 82718246944 was confirmed by phone.",
+  "findings": [
+   [
+    "national_id",
+    "82718246944"
+   ]
+  ],
+  "stripped": "Cadastro [National ID 1] was confirmed by phone."
+ },
+ {
+  "text": "Invoice the company under CNPJ 86.751.832/0001-65.",
+  "findings": [
+   [
+    "tax_ref",
+    "86.751.832/0001-65"
+   ]
+  ],
+  "stripped": "Invoice the company under CNPJ [Tax number 1]."
+ },
+ {
+  "text": "Su CUIT es 20-52399481-7 según la factura.",
+  "findings": [
+   [
+    "tax_ref",
+    "20-52399481-7"
+   ]
+  ],
+  "stripped": "Su CUIT es [Tax number 1] según la factura."
+ },
+ {
+  "text": "CUIL: 20523994817",
+  "findings": [
+   [
+    "tax_ref",
+    "20523994817"
+   ]
+  ],
+  "stripped": "CUIL: [Tax number 1]"
+ },
+ {
+  "text": "Please quote ABN 34 636 597 656 on the invoice.",
+  "findings": [
+   [
+    "tax_ref",
+    "34 636 597 656"
+   ]
+  ],
+  "stripped": "Please quote ABN [Tax number 1] on the invoice."
+ },
+ {
+  "text": "Meine Sozialversicherungsnummer lautet 0798120430.",
+  "findings": [
+   [
+    "national_id",
+    "0798120430"
+   ]
+  ],
+  "stripped": "Meine Sozialversicherungsnummer lautet [National ID 1]."
+ },
+ {
+  "text": "Versichert unter 0798 120430 seit Mai.",
+  "findings": [
+   [
+    "national_id",
+    "0798 120430"
+   ]
+  ],
+  "stripped": "Versichert unter [National ID 1] seit Mai."
+ },
+ {
+  "text": "ЕГН 8005154831",
+  "findings": [
+   [
+    "national_id",
+    "8005154831"
+   ]
+  ],
+  "stripped": "ЕГН [National ID 1]"
+ },
+ {
+  "text": "Mi RUT es 11.728.821-8 y vivo en Valparaíso.",
+  "findings": [
+   [
+    "national_id",
+    "11.728.821-8"
+   ]
+  ],
+  "stripped": "Mi RUT es [National ID 1] y vivo en Valparaíso."
+ },
+ {
+  "text": "RUT 11728821-8",
+  "findings": [
+   [
+    "national_id",
+    "11728821-8"
+   ]
+  ],
+  "stripped": "RUT [National ID 1]"
+ },
+ {
+  "text": "The resident ID 110101199003070177 was on the visa form.",
+  "findings": [
+   [
+    "national_id",
+    "110101199003070177"
+   ]
+  ],
+  "stripped": "The resident ID [National ID 1] was on the visa form."
+ },
+ {
+  "text": "OIB: 15275892900",
+  "findings": [
+   [
+    "national_id",
+    "15275892900"
+   ]
+  ],
+  "stripped": "OIB: [National ID 1]"
+ },
+ {
+  "text": "Rodné číslo 855612/2047 je na smlouvě.",
+  "findings": [
+   [
+    "national_id",
+    "855612/2047"
+   ]
+  ],
+  "stripped": "Rodné číslo [National ID 1] je na smlouvě."
+ },
+ {
+  "text": "Isikukood 38506127477 on passis.",
+  "findings": [
+   [
+    "national_id",
+    "38506127477"
+   ]
+  ],
+  "stripped": "Isikukood [National ID 1] on passis."
+ },
+ {
+  "text": "Henkilötunnus 120685-100R löytyy kortista.",
+  "findings": [
+   [
+    "national_id",
+    "120685-100R"
+   ]
+  ],
+  "stripped": "Henkilötunnus [National ID 1] löytyy kortista."
+ },
+ {
+  "text": "AMKA 12068582688",
+  "findings": [
+   [
+    "national_id",
+    "12068582688"
+   ]
+  ],
+  "stripped": "AMKA [National ID 1]"
+ },
+ {
+  "text": "Ο ασθενής 12068582688 εξετάστηκε χθες.",
+  "findings": [
+   [
+    "national_id",
+    "12068582688"
+   ]
+  ],
+  "stripped": "Ο ασθενής [National ID 1] εξετάστηκε χθες."
+ },
+ {
+  "text": "Her card number is K538105(3) and it expires in May.",
+  "findings": [
+   [
+    "national_id",
+    "K538105(3)"
+   ]
+  ],
+  "stripped": "Her card number is [National ID 1] and it expires in May."
+ },
+ {
+  "text": "HKID: K5381053",
+  "findings": [
+   [
+    "national_id",
+    "K5381053"
+   ]
+  ],
+  "stripped": "HKID: [National ID 1]"
+ },
+ {
+  "text": "Kennitala 1206851989 er skráð.",
+  "findings": [
+   [
+    "national_id",
+    "1206851989"
+   ]
+  ],
+  "stripped": "Kennitala [National ID 1] er skráð."
+ },
+ {
+  "text": "Teudat zehut 393376876 appears on the lease.",
+  "findings": [
+   [
+    "national_id",
+    "393376876"
+   ]
+  ],
+  "stripped": "Teudat zehut [National ID 1] appears on the lease."
+ },
+ {
+  "text": "My Number: 001999115396",
+  "findings": [
+   [
+    "national_id",
+    "001999115396"
+   ]
+  ],
+  "stripped": "My Number: [National ID 1]"
+ },
+ {
+  "text": "The form shows 0019 9911 5396 under the photo.",
+  "findings": [
+   [
+    "national_id",
+    "0019 9911 5396"
+   ]
+  ],
+  "stripped": "The form shows [National ID 1] under the photo."
+ },
+ {
+  "text": "CURP MALJ850612MDFRPN02 aparece en el acta.",
+  "findings": [
+   [
+    "national_id",
+    "MALJ850612MDFRPN02"
+   ]
+  ],
+  "stripped": "CURP [National ID 1] aparece en el acta."
+ },
+ {
+  "text": "Deposite a la CLABE 002180792374701643 antes del viernes.",
+  "findings": [
+   [
+    "bank_account",
+    "002180792374701643"
+   ]
+  ],
+  "stripped": "Deposite a la CLABE [Bank account 1] antes del viernes."
+ },
+ {
+  "text": "La cuenta 002180792374701643 es de Jennifer.",
+  "findings": [
+   [
+    "bank_account",
+    "002180792374701643"
+   ],
+   [
+    "name",
+    "Jennifer"
+   ]
+  ],
+  "stripped": "La cuenta [Bank account 1] es de [Name 1]."
+ },
+ {
+  "text": "IRD number 62-095-970 is on the payslip.",
+  "findings": [
+   [
+    "tax_ref",
+    "62-095-970"
+   ]
+  ],
+  "stripped": "IRD number [Tax number 1] is on the payslip."
+ },
+ {
+  "text": "Fødselsnummer 12068558814 står i brevet.",
+  "findings": [
+   [
+    "national_id",
+    "12068558814"
+   ]
+  ],
+  "stripped": "Fødselsnummer [National ID 1] står i brevet."
+ },
+ {
+  "text": "Født 120685 58814 i Bergen.",
+  "findings": [
+   [
+    "national_id",
+    "120685 58814"
+   ]
+  ],
+  "stripped": "Født [National ID 1] i Bergen."
+ },
+ {
+  "text": "CNP 2850612141725 este pe contract.",
+  "findings": [
+   [
+    "national_id",
+    "2850612141725"
+   ]
+  ],
+  "stripped": "CNP [National ID 1] este pe contract."
+ },
+ {
+  "text": "Iqama 2294117698 expires next month.",
+  "findings": [
+   [
+    "national_id",
+    "2294117698"
+   ]
+  ],
+  "stripped": "Iqama [National ID 1] expires next month."
+ },
+ {
+  "text": "NRIC S8586931J was checked at the counter.",
+  "findings": [
+   [
+    "national_id",
+    "S8586931J"
+   ]
+  ],
+  "stripped": "NRIC [National ID 1] was checked at the counter."
+ },
+ {
+  "text": "주민등록번호 850612-2345678 확인되었습니다.",
+  "findings": [
+   [
+    "national_id",
+    "850612-2345678"
+   ]
+  ],
+  "stripped": "주민등록번호 [National ID 1] 확인되었습니다."
+ },
+ {
+  "text": "Her Taiwan ID F232183572 is on file.",
+  "findings": [
+   [
+    "national_id",
+    "F232183572"
+   ]
+  ],
+  "stripped": "Her Taiwan ID [National ID 1] is on file."
+ },
+ {
+  "text": "บัตรประชาชน 4-4713-38094-79-2 ใช้ยืนยันตัวตน",
+  "findings": [
+   [
+    "national_id",
+    "4-4713-38094-79-2"
+   ]
+  ],
+  "stripped": "บัตรประชาชน [National ID 1] ใช้ยืนยันตัวตน"
+ },
+ {
+  "text": "Thai ID 4471338094792 was scanned.",
+  "findings": [
+   [
+    "national_id",
+    "4471338094792"
+   ]
+  ],
+  "stripped": "Thai ID [National ID 1] was scanned."
+ },
+ {
+  "text": "T.C. Kimlik No 49715109264 ile kayıt yapıldı.",
+  "findings": [
+   [
+    "national_id",
+    "49715109264"
+   ]
+  ],
+  "stripped": "T.C. Kimlik No [National ID 1] ile kayıt yapıldı."
+ },
+ {
+  "text": "Part BM5597972 ships from the Dallas warehouse.",
+  "findings": [],
+  "stripped": "Part BM5597972 ships from the Dallas warehouse."
+ },
+ {
+  "text": "Batch 855612/2048 passed inspection.",
+  "findings": [],
+  "stripped": "Batch 855612/2048 passed inspection."
+ },
+ {
+  "text": "Order S8586932Q is ready for pickup.",
+  "findings": [],
+  "stripped": "Order S8586932Q is ready for pickup."
+ },
+ {
+  "text": "Serial 110101199003070178 was printed on the box.",
+  "findings": [],
+  "stripped": "Serial 110101199003070178 was printed on the box."
+ },
+ {
+  "text": "Lot 4-4713-38094-79-3 is in the cold room.",
+  "findings": [],
+  "stripped": "Lot 4-4713-38094-79-3 is in the cold room."
+ },
+ {
+  "text": "Code MALJ850612MDFRPN03 did not scan.",
+  "findings": [],
+  "stripped": "Code MALJ850612MDFRPN03 did not scan."
+ },
+ {
+  "text": "Reference X4Z9K2L713USA8506128F3104116<<<<<<<<<<<<<<02 could not be read.",
+  "findings": [],
+  "stripped": "Reference X4Z9K2L713USA8506128F3104116<<<<<<<<<<<<<<02 could not be read."
+ },
+ {
+  "text": "The hash 0x52908400098527886E0F7030069857D2E4169EE is one short.",
+  "findings": [
+   [
+    "card",
+    "52908400098527886"
+   ]
+  ],
+  "stripped": "The hash 0x52908400098527886E0F7030069857D2E4169EE is one short."
+ },
+ {
+  "text": "Send it to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5 instead.",
+  "findings": [],
+  "stripped": "Send it to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5 instead."
+ },
+ {
+  "text": "Warehouse note W123456789 was signed on Friday.",
+  "findings": [],
+  "stripped": "Warehouse note W123456789 was signed on Friday."
+ },
+ {
+  "text": "Barcode 4471338094792 is on the carton.",
+  "findings": [],
+  "stripped": "Barcode 4471338094792 is on the carton."
+ },
+ {
+  "text": "身分證字號 F232183572",
+  "findings": [
+   [
+    "national_id",
+    "F232183572"
+   ]
+  ],
+  "stripped": "身分證字號 [National ID 1]"
+ },
+ {
+  "text": "Facturar a 27-88497368-1 antes del lunes.",
+  "findings": [
+   [
+    "tax_ref",
+    "27-88497368-1"
+   ]
+  ],
+  "stripped": "Facturar a [Tax number 1] antes del lunes."
+ },
+ {
+  "text": "A empresa 87335528211141 emitiu a nota.",
+  "findings": [
+   [
+    "tax_ref",
+    "87335528211141"
+   ]
+  ],
+  "stripped": "A empresa [Tax number 1] emitiu a nota."
+ },
+ {
+  "text": "The tablet 862345678901238 was left in the Denver office.",
+  "findings": [
+   [
+    "id",
+    "862345678901238"
+   ]
+  ],
+  "stripped": "The tablet [ID number 1] was left in the Denver office."
+ },
+ {
+  "text": "Item 120685-100A is back in stock.",
+  "findings": [],
+  "stripped": "Item 120685-100A is back in stock."
  }
 ]

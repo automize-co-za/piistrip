@@ -114,7 +114,7 @@
 							<div class="card-body">
 								<span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></span>
 								<h3 class="info-card-title">It finds the details</h3>
-								<p>Social Security, ID and tax numbers of the US, Europe, Ireland, South Africa, Switzerland and the UK, bank and card numbers, emails, phone numbers, GPS coordinates, passwords and API keys by their shape and check digits. Names and addresses from the words around them.</p>
+								<p>Social Security, ID and tax numbers of the US and about 45 other countries, passport lines, bank and card numbers, crypto wallet addresses, emails, phone numbers, GPS coordinates, passwords and API keys by their shape and check digits. Names and addresses from the words around them.</p>
 							</div>
 						</article>
 					</div>
@@ -191,7 +191,7 @@
 							<h3 class="info-card-title">CCPA and CPRA</h3>
 							<p class="law-where">California, and the US state laws modelled on it</p>
 							<p>These laws treat Social Security numbers, driver's license numbers, account numbers and precise location as sensitive personal information.</p>
-							<p><strong>Takes out:</strong> Social Security numbers (also masked, or only the last four digits, after their label), taxpayer numbers (ITIN), driver's license numbers after their label, bank routing and account numbers, card numbers with their last four digits and security code, GPS coordinates, names, addresses with state and ZIP, phone numbers, emails, usernames after their label.</p>
+							<p><strong>Takes out:</strong> Social Security numbers (also masked, or only the last four digits, after their label), taxpayer numbers (ITIN), driver's license numbers after their label, bank routing numbers (by their check digit, with or without a label) and account numbers, card numbers with their last four digits and security code, GPS coordinates, names, addresses with state and ZIP, phone numbers, emails, usernames after their label.</p>
 							<p class="law-gap"><strong>Not yet:</strong> what a person looked at or bought, and other details that are not a name or a number.</p>
 						</div></article>
 					</div>
@@ -200,7 +200,7 @@
 							<h3 class="info-card-title">HIPAA</h3>
 							<p class="law-where">United States, health information</p>
 							<p>Its Safe Harbor method lists 18 kinds of identifier to remove. piistrip removes most of the ones that appear in text, but not all, so it is a first pass and not a full HIPAA de-identification.</p>
-							<p><strong>Takes out:</strong> names, street addresses, phone numbers, emails, Social Security numbers, Medicare numbers, and medical record, member, Medicaid, policy, group, provider (NPI) and DEA numbers after their label, account and license numbers, vehicle numbers and number plates, IP and MAC addresses, dates of birth after their label.</p>
+							<p><strong>Takes out:</strong> names, street addresses, phone numbers, emails, Social Security numbers, Medicare numbers, prescriber (DEA) numbers, and medical record, member, Medicaid, policy, group and provider (NPI) numbers after their label, account and license numbers, vehicle numbers and number plates, phone handset numbers (IMEI), IP and MAC addresses, dates of birth after their label.</p>
 							<p class="law-gap"><strong>With a switch in the code:</strong> every other date (admission, discharge) and website addresses. <strong>Not yet:</strong> anything in a scan or photo.</p>
 						</div></article>
 					</div>
@@ -218,8 +218,8 @@
 							<h3 class="info-card-title">GDPR and UK GDPR</h3>
 							<p class="law-where">European Union, with Ireland, and United Kingdom</p>
 							<p>The law asks you to send no more personal data than the job needs, and names pseudonymisation, which is what piistrip does, as a safeguard (Articles 4(5), 5, 25 and 32).</p>
-							<p><strong>Takes out:</strong> names, addresses, emails, phone numbers, IBANs and card numbers, IP addresses and locations; UK National Insurance and NHS numbers; ID and tax numbers of Germany, France, Spain, Italy, the Netherlands, Poland, Sweden, Denmark, Ireland and Belgium; VAT numbers. For Ireland also PPS numbers, Eircodes, addresses that end in a county, number plates, and names such as Ó Briain, Ní Bhriain and McCarthy.</p>
-							<p class="law-gap"><strong>Not yet:</strong> ID numbers of the other EU countries, and languages beyond English, German, French, Spanish, Italian and Dutch.</p>
+							<p><strong>Takes out:</strong> names, addresses, emails, phone numbers, IBANs and card numbers, IP addresses and locations; UK National Insurance and NHS numbers; ID and tax numbers of Austria, Belgium, Bulgaria, Croatia, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Ireland, Italy, Lithuania, the Netherlands, Poland, Portugal, Romania, Slovakia, Spain and Sweden, and of Iceland and Norway; the machine-readable lines of a passport or ID card; VAT numbers. For Ireland also PPS numbers, Eircodes, addresses that end in a county, number plates, and names such as Ó Briain, Ní Bhriain and McCarthy.</p>
+							<p class="law-gap"><strong>Not yet:</strong> ID numbers of a few EU countries (Cyprus, Hungary, Latvia, Luxembourg, Malta, Slovenia), and languages beyond English, German, French, Spanish, Italian and Dutch.</p>
 						</div></article>
 					</div>
 					<div class="col-md-6">

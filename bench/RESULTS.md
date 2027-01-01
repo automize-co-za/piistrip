@@ -61,7 +61,7 @@ The first 1,500 documents of the test split of `gretelai/synthetic_pii_finance_m
 | Names | 2616 | 1439 | 55% |
 | First names | 81 | 46 | 57% |
 | Surnames | 55 | 12 | 22% |
-| Street addresses | 1128 | 683 | 61% |
+| Street addresses | 1128 | 686 | 61% |
 | Email addresses | 367 | 354 | 96% |
 | Phone numbers | 240 | 222 | 92% |
 | Dates of birth | 65 | 48 | 74% |
@@ -76,9 +76,9 @@ The first 1,500 documents of the test split of `gretelai/synthetic_pii_finance_m
 | GPS coordinates | 24 | 22 | 92% |
 | Passwords | 30 | 9 | 30% |
 | API keys | 20 | 8 | 40% |
-| **All of these** | **4940** | **3074** | **62%** |
+| **All of these** | **4940** | **3077** | **62%** |
 
-Of the 4,381 details piistrip took out, 3,558 (81%) were marked as personal in the test set.
+Of the 4,408 details piistrip took out, 3,562 (81%) were marked as personal in the test set.
 
 This set does not mark postcodes, tax and company numbers, vehicle numbers, or the address and phone number of a company. piistrip takes those out, and each one counts against this figure. Most of the rest are capitalised words in a form or contract that it took for a name.
 
@@ -88,7 +88,7 @@ This set does not mark postcodes, tax and company numbers, vehicle numbers, or t
 |---|---:|---:|---:|
 | English | 2246 | 1724 | 77% |
 | German | 549 | 294 | 54% |
-| Swedish | 482 | 218 | 45% |
+| Swedish | 482 | 221 | 46% |
 | Italian | 474 | 253 | 53% |
 | Dutch | 433 | 167 | 39% |
 | Spanish | 390 | 186 | 48% |
@@ -103,7 +103,7 @@ This set does not mark postcodes, tax and company numbers, vehicle numbers, or t
 | Times | 400 | 0 | 0% |
 | Dates with times | 14 | 0 | 0% |
 | SWIFT codes | 58 | 0 | 0% |
-| Bank account numbers without a label | 50 | 5 | 10% |
+| Bank account numbers without a label | 50 | 6 | 12% |
 | PINs | 55 | 4 | 7% |
 | Card security codes | 40 | 16 | 40% |
 | Customer numbers | 52 | 9 | 17% |

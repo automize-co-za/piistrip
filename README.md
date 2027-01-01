@@ -35,7 +35,7 @@ Each detail becomes a label. The same detail gets the same label every time, so 
 - **Nothing is sent.** It runs on your own machine. There is no network code in it, and the website is sealed so your browser refuses any request it tries to make.
 - **No dependencies.** The Python package uses only the standard library; the JavaScript package uses nothing at all.
 - **You get the details back.** Labels in the answer become the real details again, from a key that never leaves your hands.
-- **The same rules everywhere.** Python, JavaScript and the website read one rules file and must pass the same 400 or so shared cases.
+- **The same rules everywhere.** Python, JavaScript and the website read one rules file and must pass the same 500 or so shared cases.
 - **Honest numbers.** Accuracy is measured on public test sets and the weak spots are shown, not hidden.
 - **MIT license.** No warranty: see [Limits](#limits).
 
@@ -141,11 +141,13 @@ It covers files on your machine. Anything you type or paste into the chat itself
 
 | | Found by shape and check digit | Found from the words around them |
 |---|---|---|
-| **Everywhere** | Email addresses, phone numbers, bank card numbers, IBANs | Names, dates of birth, passport, tax and bank account numbers |
-| **United States** | Social Security numbers, taxpayer numbers (ITIN), employer numbers (EIN), Medicare numbers, ZIP codes after a state, military mail addresses (APO, FPO) | Street addresses; driver's license and routing numbers; a masked Social Security number or its last four digits; Medicaid, policy, group, provider (NPI) and DEA numbers; medical record and member numbers; a card's last four digits and security code; usernames |
-| **Australia, Canada, India, UAE** | Canadian postal codes, Aadhaar numbers, Indian PAN, Emirates ID | Australian tax file and Medicare numbers, Canadian social insurance numbers |
-| **Europe** | German tax ID, French social security number, Spanish DNI and NIE, Italian codice fiscale, Polish PESEL, Portuguese NIF, Swedish and Danish personal numbers, Belgian national number, VAT numbers | Dutch BSN, driving licenses, street addresses in German, French, Spanish, Italian and Dutch shapes |
+| **Everywhere** | Email addresses, phone numbers, bank card numbers, IBANs, the machine-readable lines of a passport or ID card, phone handset numbers (IMEI), Bitcoin (`bc1`) and Ethereum wallet addresses | Names, dates of birth, passport, tax and bank account numbers |
+| **United States** | Social Security numbers, taxpayer numbers (ITIN), employer numbers (EIN), bank routing numbers, prescriber (DEA) numbers, Medicare numbers, ZIP codes after a state, military mail addresses (APO, FPO) | Street addresses; driver's license and routing numbers; a masked Social Security number or its last four digits; Medicaid, policy, group, provider (NPI) and DEA numbers; medical record and member numbers; a card's last four digits and security code; usernames |
+| **Asia and the Pacific** | Aadhaar numbers, Indian PAN, Chinese resident ID, Hong Kong ID, Singapore NRIC and FIN, South Korean resident number, Thai ID in its dashed shape, Japanese My Number written in three groups | Australian tax file, Medicare and business (ABN) numbers, Japanese My Number, New Zealand IRD number, Taiwanese ID, Thai ID |
+| **Canada, Latin America** | Canadian postal codes, Brazilian CPF and CNPJ, Chilean RUT, Mexican CURP and CLABE, Argentine CUIT and CUIL | Canadian social insurance numbers |
+| **Europe** | German tax ID, French social security number, Spanish DNI and NIE, Italian codice fiscale, Polish PESEL, Portuguese NIF, Swedish and Danish personal numbers, Belgian national number, Austrian insurance number, Czech and Slovak birth number, Estonian and Lithuanian personal code, Finnish identity code, Greek AMKA, Norwegian birth number, Romanian CNP, Turkish ID number, VAT numbers | Dutch BSN, Bulgarian EGN, Croatian OIB, Icelandic kennitala, driving licenses, street addresses in German, French, Spanish, Italian and Dutch shapes |
 | **Ireland** | PPS numbers, Eircodes, number plates | Addresses that end in a county or a Dublin district, driver numbers |
+| **Middle East** | Emirates ID | Israeli ID number, Saudi national ID and Iqama |
 | **South Africa** | ID numbers, number plates | Street addresses, post office boxes and private bags |
 | **Switzerland** | AHV / AVS numbers, company numbers (UID), health insurance card numbers, number plates | Passport and identity card numbers, addresses written street first ("Rue du Rhône 14, 1204 Genève"), post office boxes (Postfach, Case postale) |
 | **United Kingdom** | National Insurance and NHS numbers, postcodes, driving license numbers, number plates | Street addresses, sort codes |
@@ -154,6 +156,8 @@ It covers files on your machine. Anything you type or paste into the chat itself
 | **Secrets** | API keys and tokens of well-known services, private keys, passwords inside web addresses | |
 | **Vehicles** | VINs | Number plates after their label |
 | **Only when you ask** | Every date (`dates`), every web address (`urls`) | Your own words (`always`) |
+
+A number with a check digit is taken only when that digit is right. When a number passes the check of more than one country it is still taken: its label says what kind of number it is ("National ID"), not which country it is from. Short numbers that an order or phone number could pass by chance (for example those of Bulgaria, Croatia, Israel, Japan and Taiwan) are taken only after their label.
 
 Names are found from words such as "Dear", "Mr", "Herr", "Madame", "Señor", "My name is" and "Kind regards", from who speaks in a chat or script ("Lisa: ..."), from lists of about 47,000 first names and surnames from 100 or so countries, and from the names in email addresses. A first name on its own is found when the lists are sure of it: not also an everyday word ("Will", "Grace") or a place ("Georgia").
 
@@ -171,7 +175,7 @@ Three open-source tools take personal details out of text, and they work in diff
 | **Runs in a web page** | Yes: the npm package and the sealed website | No: it is a Python library and service | Not by itself: it needs a model runtime |
 | **Puts the details back** | Built in, from a key you keep | With its encrypt and decrypt steps, or code you write | Not its job: it finds and masks |
 | **A name with no clue around it** | Often missed | Better: the model reads the sentence | Best of the three: it reads context |
-| **Numbers with check digits** (Social Security, IBAN, national IDs) | Strong, for about 20 countries | Strong, for many countries | Eight broad kinds, no country IDs by name |
+| **Numbers with check digits** (Social Security, IBAN, national IDs) | Strong, for about 45 countries | Strong, for many countries | Eight broad kinds, no country IDs by name |
 | **Languages** | English first; German, French, Spanish, Italian, Dutch in part | Many, with a language model for each | Uneven across languages, by its own account |
 | **Beyond plain text** | No | Images and tables too | No |
 | **You can see why something was taken** | Yes: one rule in one file | Yes: each recognizer reports itself | No: a model's judgment |

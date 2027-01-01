@@ -15,7 +15,7 @@ import RULES from './rules.json' with { type: 'json' };
 
 export { RULES };
 
-/** @typedef {'name'|'address'|'postcode'|'email'|'phone'|'uk_ni'|'nhs'|'sa_id'|'id'|'iban'|'card'|'bank_account'|'sort_code'|'dob'|'passport'|'tax_ref'|'ip'|'us_ssn'|'national_id'|'licence'|'vat'|'routing'|'gps'|'mac'|'secret'|'vehicle'|'date'|'url'|'custom'} PiiType */
+/** @typedef {'name'|'address'|'postcode'|'email'|'phone'|'uk_ni'|'nhs'|'sa_id'|'id'|'iban'|'card'|'bank_account'|'sort_code'|'dob'|'passport'|'tax_ref'|'ip'|'us_ssn'|'national_id'|'licence'|'vat'|'routing'|'gps'|'mac'|'secret'|'vehicle'|'date'|'url'|'wallet'|'custom'} PiiType */
 /**
  * One find. `cell`: the whole of a spreadsheet or CSV cell, taken because
  * of its column's header.

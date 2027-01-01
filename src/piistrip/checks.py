@@ -313,6 +313,298 @@ def _pt_nif(v: str) -> bool:
     return (0 if remainder < 2 else 11 - remainder) == int(d[8])
 
 
+def _day_month(day: int, month: int) -> bool:
+    return 1 <= month <= 12 and 1 <= day <= 31
+
+
+def _mrz_digit(field: str) -> str:
+    # The check digit of a machine-readable passport or ID-card field: weights 7, 3, 1; a letter counts 10 to 35, "<" nothing.
+    total = 0
+    for i, ch in enumerate(field):
+        value = int(ch) if ch.isdigit() else 0 if ch == "<" else ord(ch) - 55
+        total += value * (7, 3, 1)[i % 3]
+    return str(total % 10)
+
+
+def _mrz(v: str) -> bool:
+    # The lines at the foot of a passport (two of 44) or an ID card (three of 30): the number, the birth date and the
+    # expiry date each carry a check digit, and all three must be right.
+    s = "".join(v.split())
+    if len(s) == 90:
+        return _mrz_digit(s[5:14]) == s[14] and _mrz_digit(s[30:36]) == s[36] and _mrz_digit(s[38:44]) == s[44]
+    line = s[-44:]
+    if len(line) != 44:
+        return False
+    return _mrz_digit(line[0:9]) == line[9] and _mrz_digit(line[13:19]) == line[19] and _mrz_digit(line[21:27]) == line[27]
+
+
+def _us_dea(v: str) -> bool:
+    # USA, a prescriber's DEA number: two letters and seven digits; the first, third and fifth digit plus twice the
+    # second, fourth and sixth end in the seventh.
+    d = v[2:]
+    return (int(d[0]) + int(d[2]) + int(d[4]) + 2 * (int(d[1]) + int(d[3]) + int(d[5]))) % 10 == int(d[6])
+
+
+def _br_cpf(v: str) -> bool:
+    # Brazil, a person: eleven digits, the last two each 10 times a weighted sum of those before, modulo 11.
+    d = _digits(v)
+    if len(d) != 11 or len(set(d)) == 1:
+        return False
+    first = _weighted(d, [10, 9, 8, 7, 6, 5, 4, 3, 2]) * 10 % 11 % 10
+    second = _weighted(d, [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) * 10 % 11 % 10
+    return first == int(d[9]) and second == int(d[10])
+
+
+def _br_cnpj(v: str) -> bool:
+    # Brazil, a company: twelve digits or capital letters (a letter counts its code minus 48) and two check digits.
+    s = re.sub(r"[^0-9A-Z]", "", v.upper())
+    if len(s) != 14 or not s[12:].isdigit() or len(set(s)) == 1:
+        return False
+    values = [ord(ch) - 48 for ch in s]
+    for size, weights in ((12, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]), (13, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])):
+        remainder = sum(w * values[i] for i, w in enumerate(weights)) % 11
+        if (0 if remainder < 2 else 11 - remainder) != values[size]:
+            return False
+    return True
+
+
+def _mx_curp(v: str) -> bool:
+    # Mexico: eighteen characters; each of the first seventeen has a place in the alphabet below, weighted 18 down to 2.
+    s = v.upper()
+    total = sum("0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".find(ch) * (18 - i) for i, ch in enumerate(s[:17]))
+    return _day_month(int(s[8:10]), int(s[6:8])) and (10 - total % 10) % 10 == int(s[17])
+
+
+def _mx_clabe(v: str) -> bool:
+    # Mexico, a bank account (CLABE): eighteen digits, weights 3, 7, 1, each product cut to its last digit.
+    d = _digits(v)
+    total = sum(int(d[i]) * (3, 7, 1)[i % 3] % 10 for i in range(17))
+    return len(d) == 18 and (10 - total % 10) % 10 == int(d[17])
+
+
+def _cl_rut(v: str) -> bool:
+    # Chile: the digits from the right weigh 2 to 7 and round again; 11 minus the sum modulo 11, with K for 10.
+    s = re.sub(r"[^0-9Kk]", "", v).upper()
+    body = s[:-1]
+    total = sum(int(ch) * (2 + i % 6) for i, ch in enumerate(reversed(body)))
+    return body.isdigit() and "0123456789K0"[11 - total % 11] == s[-1]
+
+
+def _ar_cuit(v: str) -> bool:
+    # Argentina (CUIT, CUIL): eleven digits, 11 minus the weighted sum modulo 11, where 11 counts as 0.
+    d = _digits(v)
+    check = 11 - _weighted(d, [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11
+    return len(d) == 11 and check != 10 and check % 11 == int(d[10])
+
+
+def _cn_id(v: str) -> bool:
+    # China: eighteen characters with the birth date inside; the last is a digit or X from the sum modulo 11.
+    s = v.upper()
+    if not (1900 <= int(s[6:10]) <= 2099 and _day_month(int(s[12:14]), int(s[10:12]))):
+        return False
+    return "10X98765432"[_weighted(s, [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]) % 11] == s[17]
+
+
+def _jp_my_number(v: str) -> bool:
+    # Japan: twelve digits; the first eleven, from the right, weigh 2 to 7 and then 2 to 6.
+    d = _digits(v)
+    if len(d) != 12:
+        return False
+    remainder = sum(int(d[10 - i]) * (i + 2 if i < 6 else i - 4) for i in range(11)) % 11
+    return (0 if remainder <= 1 else 11 - remainder) == int(d[11])
+
+
+def _kr_rrn(v: str) -> bool:
+    # South Korea: a birth date, then a digit 1 to 8 for the century and sex. Numbers given out since late 2020
+    # carry no check digit, so only the date is checked.
+    d = _digits(v)
+    return len(d) == 13 and _day_month(int(d[4:6]), int(d[2:4])) and d[6] in "12345678"
+
+
+def _tr_kimlik(v: str) -> bool:
+    # Turkey: eleven digits, not starting with 0, with two check digits.
+    d = _digits(v)
+    if len(d) != 11 or d[0] == "0":
+        return False
+    odd = sum(int(d[i]) for i in (0, 2, 4, 6, 8))
+    even = sum(int(d[i]) for i in (1, 3, 5, 7))
+    return (odd * 7 - even) % 10 == int(d[9]) and sum(int(ch) for ch in d[:10]) % 10 == int(d[10])
+
+
+def _fi_hetu(v: str) -> bool:
+    # Finland: the date and the three digits after the sign, read as one number, modulo 31, give the last character.
+    s = v.upper()
+    number = int(s[0:6] + s[7:10])
+    return _day_month(int(s[0:2]), int(s[2:4])) and "0123456789ABCDEFHJKLMNPRSTUVWXY"[number % 31] == s[10]
+
+
+def _no_fnr(v: str) -> bool:
+    # Norway: eleven digits opening with the birth date (a D-number adds 40 to the day) and ending in two check digits.
+    d = _digits(v)
+    if len(d) != 11 or not _day_month(int(d[0:2]) % 40, int(d[2:4]) % 40):
+        return False
+    first = 11 - _weighted(d, [3, 7, 6, 1, 8, 9, 4, 5, 2]) % 11
+    second = 11 - _weighted(d, [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11
+    return first % 11 == int(d[9]) and second % 11 == int(d[10]) and first != 10 and second != 10
+
+
+def _at_svnr(v: str) -> bool:
+    # Austria: ten digits; the fourth is the check digit and the last six a birth date (months up to 15 are in use).
+    d = _digits(v)
+    if len(d) != 10 or not (1 <= int(d[4:6]) <= 31 and 1 <= int(d[6:8]) <= 15):
+        return False
+    return _weighted(d[:3] + d[4:], [3, 7, 9, 5, 8, 4, 2, 1, 6]) % 11 == int(d[3])
+
+
+def _cz_rc(v: str) -> bool:
+    # Czech Republic and Slovakia: ten digits that divide by 11; women have 50 added to the month.
+    d = _digits(v)
+    if len(d) != 10 or not _day_month(int(d[4:6]), int(d[2:4]) % 50 % 20):
+        return False
+    return int(d) % 11 == 0 or (int(d[:9]) % 11 == 10 and d[9] == "0")
+
+
+def _ro_cnp(v: str) -> bool:
+    # Romania: thirteen digits, a first digit for sex and century, the birth date, and a check digit.
+    d = _digits(v)
+    if len(d) != 13 or d[0] == "0" or not _day_month(int(d[5:7]), int(d[3:5])):
+        return False
+    remainder = _weighted(d, [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9]) % 11
+    return (1 if remainder == 10 else remainder) == int(d[12])
+
+
+def _bg_egn(v: str) -> bool:
+    # Bulgaria: ten digits; the month has 20 or 40 added for those born before 1900 or from 2000.
+    d = _digits(v)
+    if len(d) != 10 or not _day_month(int(d[4:6]), int(d[2:4]) % 20):
+        return False
+    return _weighted(d, [2, 4, 8, 5, 10, 9, 7, 3, 6]) % 11 % 10 == int(d[9])
+
+
+def _hr_oib(v: str) -> bool:
+    # Croatia: eleven digits, check digit by ISO 7064 (mod 11, 10).
+    d = _digits(v)
+    if len(d) != 11:
+        return False
+    carry = 10
+    for ch in d[:10]:
+        carry = (carry + int(ch)) % 10 or 10
+        carry = carry * 2 % 11
+    return (11 - carry) % 10 == int(d[10])
+
+
+def _ee_lt(v: str) -> bool:
+    # Estonia and Lithuania: eleven digits, a first digit 1 to 6, the birth date, and a check digit found in two rounds.
+    d = _digits(v)
+    if len(d) != 11 or d[0] not in "123456" or not _day_month(int(d[5:7]), int(d[3:5])):
+        return False
+    remainder = _weighted(d, [1, 2, 3, 4, 5, 6, 7, 8, 9, 1]) % 11
+    if remainder == 10:
+        remainder = _weighted(d, [3, 4, 5, 6, 7, 8, 9, 1, 2, 3]) % 11 % 10
+    return remainder == int(d[10])
+
+
+def _gr_amka(v: str) -> bool:
+    # Greece: eleven digits opening with the birth date, with a Luhn check.
+    d = _digits(v)
+    return len(d) == 11 and _day_month(int(d[0:2]), int(d[2:4])) and luhn(d)
+
+
+def _is_kt(v: str) -> bool:
+    # Iceland: ten digits, the birth date first; the ninth is the check digit and the tenth the century (8, 9 or 0).
+    d = _digits(v)
+    if len(d) != 10 or d[9] not in "890" or not _day_month(int(d[0:2]) % 40, int(d[2:4])):
+        return False
+    check = 11 - _weighted(d, [3, 2, 7, 6, 5, 4, 3, 2]) % 11
+    return check != 10 and check % 11 == int(d[8])
+
+
+def _luhn_9(v: str) -> bool:
+    # Israel: nine digits with a Luhn check.
+    d = _digits(v)
+    return len(d) == 9 and luhn(d)
+
+
+def _sa_iqama(v: str) -> bool:
+    # Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), with a Luhn check.
+    d = _digits(v)
+    return len(d) == 10 and d[0] in "12" and luhn(d)
+
+
+def _sg_nric(v: str) -> bool:
+    # Singapore: a letter, seven digits and a check letter; T and G numbers add 4 to the sum.
+    s = v.upper()
+    total = _weighted(s[1:8], [2, 7, 6, 5, 4, 3, 2]) + (4 if s[0] in "TG" else 0)
+    return ("JZIHGFEDCBA" if s[0] in "ST" else "XWUTRQPNMLK")[total % 11] == s[8]
+
+
+def _hk_id(v: str) -> bool:
+    # Hong Kong: one or two letters (A counts 10), six digits and a check character, A for 10.
+    s = re.sub(r"[^0-9A-Z]", "", v.upper())
+    letters = s[:-7]
+    total = (ord(letters[0]) - 55 if len(letters) == 2 else 36) * 9 + (ord(letters[-1]) - 55) * 8
+    total += _weighted(s[-7:-1], [7, 6, 5, 4, 3, 2])
+    return "0123456789A"[(11 - total % 11) % 11] == s[-1]
+
+
+def _tw_id(v: str) -> bool:
+    # Taiwan: a letter for the place of registration, standing for two digits, and nine digits.
+    s = v.upper()
+    place = 10 + "ABCDEFGHJKLMNPQRSTUVXYWZIO".find(s[0])
+    return (place // 10 + place % 10 * 9 + _weighted(s[1:], [8, 7, 6, 5, 4, 3, 2, 1, 1])) % 10 == 0
+
+
+def _th_id(v: str) -> bool:
+    # Thailand: thirteen digits, the first twelve weighted 13 down to 2.
+    d = _digits(v)
+    return len(d) == 13 and (11 - _weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 == int(d[12])
+
+
+def _au_abn(v: str) -> bool:
+    # Australia, a business number: eleven digits; take 1 from the first and the weighted sum divides by 89.
+    d = _digits(v)
+    if len(d) != 11 or d[0] == "0":
+        return False
+    return (_weighted(d, [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19]) - 10) % 89 == 0
+
+
+def _nz_ird(v: str) -> bool:
+    # New Zealand, a tax number: eight or nine digits, with a second set of weights when the first gives 10.
+    d = _digits(v).rjust(9, "0")
+    if len(d) != 9 or not 10_000_000 <= int(d) <= 150_000_000:
+        return False
+    check = (11 - _weighted(d, [3, 2, 7, 6, 5, 4, 3, 2]) % 11) % 11
+    if check == 10:
+        check = (11 - _weighted(d, [7, 4, 3, 2, 5, 2, 7, 6]) % 11) % 11
+    return check == int(d[8])
+
+
+def _us_routing(v: str) -> bool:
+    # USA, a bank routing number: nine digits, a Federal Reserve prefix, and weights 3, 7, 1 that sum to a multiple of ten.
+    d = _digits(v)
+    if len(d) != 9:
+        return False
+    prefix = int(d[:2])
+    known = 1 <= prefix <= 12 or 21 <= prefix <= 32 or 61 <= prefix <= 72 or prefix == 80
+    return known and _weighted(d, [3, 7, 1, 3, 7, 1, 3, 7, 1]) % 10 == 0
+
+
+def _bech32(v: str) -> bool:
+    # A Bitcoin address that starts "bc1": its last six characters are a checksum (BIP 173, and BIP 350 for the newer kind).
+    s = v.lower()
+    if s != v and v.upper() != v:
+        return False
+    values = [3, 3, 0, 2, 3] + ["qpzry9x8gf2tvdw0s3jn54khce6mua7l".find(ch) for ch in s[3:]]
+    check = 1
+    for value in values:
+        top = check >> 25
+        check = (check & 0x1FFFFFF) << 5 ^ value
+        for i, mask in enumerate((0x3B6A57B2, 0x26508E6D, 0x1EA119FA, 0x3D4233DD, 0x2A1462B3)):
+            if top >> i & 1:
+                check ^= mask
+    return check in (1, 0x2BC830A3)
+
+
 CHECKS: dict[str, Callable[[str], bool]] = {
     "sa_id": lambda v: is_sa_id(_digits(v)),
     "nhs": lambda v: is_nhs_number(_digits(v)),
@@ -347,4 +639,36 @@ CHECKS: dict[str, Callable[[str], bool]] = {
     "au_medicare": _au_medicare,
     "verhoeff": _verhoeff,
     "vin": _vin,
+    "mrz": _mrz,
+    "us_dea": _us_dea,
+    "br_cpf": _br_cpf,
+    "br_cnpj": _br_cnpj,
+    "mx_curp": _mx_curp,
+    "mx_clabe": _mx_clabe,
+    "cl_rut": _cl_rut,
+    "ar_cuit": _ar_cuit,
+    "cn_id": _cn_id,
+    "jp_my_number": _jp_my_number,
+    "kr_rrn": _kr_rrn,
+    "tr_kimlik": _tr_kimlik,
+    "fi_hetu": _fi_hetu,
+    "no_fnr": _no_fnr,
+    "at_svnr": _at_svnr,
+    "cz_rc": _cz_rc,
+    "ro_cnp": _ro_cnp,
+    "bg_egn": _bg_egn,
+    "hr_oib": _hr_oib,
+    "ee_lt": _ee_lt,
+    "gr_amka": _gr_amka,
+    "is_kt": _is_kt,
+    "luhn_9": _luhn_9,
+    "sa_iqama": _sa_iqama,
+    "sg_nric": _sg_nric,
+    "hk_id": _hk_id,
+    "tw_id": _tw_id,
+    "th_id": _th_id,
+    "au_abn": _au_abn,
+    "nz_ird": _nz_ird,
+    "us_routing": _us_routing,
+    "bech32": _bech32,
 }
