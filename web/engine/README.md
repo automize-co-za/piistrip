@@ -30,6 +30,8 @@ It does not find everything; no tool does. Read the stripped text before you sen
 
 `stripText(text, key, options)` and `find(text, options)` take `{dates: true}` for every date, `{urls: true}` for every web address, `{companies: true}` for company names that end in a legal form ("Acme Holdings (Pty) Ltd", "Beta Inc."), `{always: [...]}` for your own words (a client, a project) and `{never: [...]}` for words to leave alone.
 
+To strip several texts with one key, or the cells of a table, the package also hands out the parts `find()` and `strip()` are made of: `detect(text, hint)`, `headerType(header)`, `entitiesFrom()`, `assignLabels()`, `buildMatchers()`, `matchesIn()`, `replaceAll()`, `countLabels()`, `restoreMatches()`, and `useNameData()` for name lists you load yourself. The top of `index.mjs` says what each does.
+
 What it finds, how accurate it is and its limits: [the readme on GitHub](https://github.com/automize-co-za/piistrip#readme). Try it at [piistrip.com](https://piistrip.com).
 
 MIT licence. Sponsored by [automize.co.za](https://automize.co.za/?utm_source=piistrip-readme&utm_medium=referral&utm_campaign=npm).
