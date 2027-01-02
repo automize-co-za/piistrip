@@ -97,6 +97,7 @@ strip_text(
     text,
     dates=True,                          # every date, not only a date of birth
     urls=True,                           # every web address
+    companies=True,                      # company names that end in a legal form
     always=["Project Kestrel", "Acme"],  # your own words: a client, a project, a product
     never=["Victoria Falls"],            # words to leave alone even when they look like a detail
 )
@@ -113,7 +114,7 @@ piistrip restore answer.txt --key key.json -o restored.txt
 
 Leave out the file to read from standard input, and `-o` to write to standard output. The key file is written so that only you can read it. On Windows a file is as private as its folder, so keep the key in a folder only you can read; the command says so when it writes one.
 
-`strip` also takes `--dates`, `--urls`, `--always words.txt` and `--never words.txt` (one word or phrase on each line).
+`strip` also takes `--dates`, `--urls`, `--companies`, `--always words.txt` and `--never words.txt` (one word or phrase on each line).
 
 ### In the browser
 
@@ -155,7 +156,7 @@ It covers files on your machine. Anything you type or paste into the chat itself
 | **Computers** | IP addresses (v4 and v6), MAC addresses | Passwords, API keys and tokens after their label |
 | **Secrets** | API keys and tokens of well-known services, private keys, passwords inside web addresses | |
 | **Vehicles** | VINs | Number plates after their label |
-| **Only when you ask** | Every date (`dates`), every web address (`urls`) | Your own words (`always`) |
+| **Only when you ask** | Every date (`dates`), every web address (`urls`), company names that end in a legal form such as (Pty) Ltd, Inc., LLC or GmbH (`companies`) | Your own words (`always`) |
 
 A number with a check digit is taken only when that digit is right. When a number passes the check of more than one country it is still taken: its label says what kind of number it is ("National ID"), not which country it is from. Short numbers that an order or phone number could pass by chance (for example those of Bulgaria, Croatia, Israel, Japan and Taiwan) are taken only after their label.
 

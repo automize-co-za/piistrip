@@ -28,7 +28,7 @@ It finds names, addresses, emails, phone numbers, card and bank numbers, ID and 
 
 It does not find everything; no tool does. Read the stripped text before you send it. For a review step between finding and replacing, use `find()` and `strip()`.
 
-`stripText(text, key, options)` and `find(text, options)` take `{dates: true}` for every date, `{urls: true}` for every web address, `{always: [...]}` for your own words (a client, a project) and `{never: [...]}` for words to leave alone.
+`stripText(text, key, options)` and `find(text, options)` take `{dates: true}` for every date, `{urls: true}` for every web address, `{companies: true}` for company names that end in a legal form ("Acme Holdings (Pty) Ltd", "Beta Inc."), `{always: [...]}` for your own words (a client, a project) and `{never: [...]}` for words to leave alone.
 
 What it finds, how accurate it is and its limits: [the readme on GitHub](https://github.com/automize-co-za/piistrip#readme). Try it at [piistrip.com](https://piistrip.com).
 

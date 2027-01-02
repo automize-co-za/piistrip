@@ -70,3 +70,24 @@ def test_a_label_with_an_apostrophe_is_put_back_straight_or_curly():
     other = restore_text("See [Driver’s license 2].", stripped.key)
     assert other.text == "See [Driver’s license 2]."
     assert other.unknown == ["[Driver’s license 2]"]
+
+
+def test_company_names_stay_unless_asked_for():
+    text = "Acme Holdings (Pty) Ltd signed, and Beta Inc. was paid."
+    assert strip_text(text).text == text
+    stripped = strip_text(text, companies=True)
+    assert stripped.text == "[Company 1] signed, and [Company 2] was paid."
+    assert restore_text(stripped.text, stripped.key).text == text
+    # Without its legal ending, and in capitals, it is the same company.
+    again = strip_text("Acme Holdings (Pty) Ltd signed. Later ACME HOLDINGS paid Beta Inc.", companies=True)
+    assert again.text == "[Company 1] signed. Later [Company 1] paid [Company 2]."
+
+
+def test_the_command_line_takes_company_names_when_asked(tmp_path):
+    source = tmp_path / "in.txt"
+    source.write_text("Pay Acme Holdings (Pty) Ltd today.", encoding="utf-8")
+    plain, asked = tmp_path / "plain.txt", tmp_path / "asked.txt"
+    assert main(["strip", str(source), "--key", str(tmp_path / "k1.json"), "-o", str(plain)]) == 0
+    assert main(["strip", str(source), "--key", str(tmp_path / "k2.json"), "-o", str(asked), "--companies"]) == 0
+    assert plain.read_text(encoding="utf-8") == "Pay Acme Holdings (Pty) Ltd today."
+    assert asked.read_text(encoding="utf-8") == "Pay [Company 1] today."

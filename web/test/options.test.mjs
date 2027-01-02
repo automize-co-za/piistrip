@@ -17,6 +17,17 @@ describe('options', () => {
 		expect((await stripText(TEXT, null, {urls: true})).text).toContain('at [Web address 1].');
 	});
 
+	it('leaves company names unless asked for, and puts them back as written', async () => {
+		const text = 'Acme Holdings (Pty) Ltd signed, and Beta Inc. was paid.';
+		expect((await stripText(text)).text).toBe(text);
+		const stripped = await stripText(text, null, {companies: true});
+		expect(stripped.text).toBe('[Company 1] signed, and [Company 2] was paid.');
+		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
+		// Without its legal ending, and in capitals, it is the same company.
+		const again = await stripText('Acme Holdings (Pty) Ltd signed. Later ACME HOLDINGS paid Beta Inc.', null, {companies: true});
+		expect(again.text).toBe('[Company 1] signed. Later [Company 1] paid [Company 2].');
+	});
+
 	it('takes out your own words in any case, and puts them back as written', async () => {
 		const text = TEXT + ' PROJECT KESTREL is late.';
 		const done = await stripText(text, null, {always: ['project kestrel', 'Acme Holdings', 'not in the text']});

@@ -5954,5 +5954,536 @@
   "text": "Belastingnommer 9123004568",
   "findings": [],
   "stripped": "Belastingnommer 9123004568"
+ },
+ {
+  "text": "Acme Holdings (Pty) Ltd signed on Monday. Later Acme Holdings paid the deposit.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Acme Holdings (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Acme Holdings"
+   ]
+  ],
+  "stripped": "[Company 1] signed on Monday. Later [Company 1] paid the deposit."
+ },
+ {
+  "text": "The invoice from Beta Inc. is due, and Smith & Jones LLP will check it.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Beta Inc."
+   ],
+   [
+    "company",
+    "Smith & Jones LLP"
+   ]
+  ],
+  "stripped": "The invoice from [Company 1] is due, and [Company 2] will check it."
+ },
+ {
+  "text": "Dear Gamma GmbH, we met Delta B.V. and Société Générale S.A. in Paris.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Gamma GmbH"
+   ],
+   [
+    "company",
+    "Delta B.V."
+   ],
+   [
+    "company",
+    "Société Générale S.A."
+   ]
+  ],
+  "stripped": "Dear [Company 1], we met [Company 2] and [Company 3] in Paris."
+ },
+ {
+  "text": "Karoo Plumbing CC and the Ubuntu Trust NPC share an office.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Karoo Plumbing CC"
+   ],
+   [
+    "company",
+    "Ubuntu Trust NPC"
+   ]
+  ],
+  "stripped": "[Company 1] and the [Company 2] share an office."
+ },
+ {
+  "text": "NORTHWIND TRADERS (PTY) LTD is the seller; Northwind Traders is not.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "NORTHWIND TRADERS (PTY) LTD"
+   ],
+   [
+    "company",
+    "Northwind Traders"
+   ]
+  ],
+  "stripped": "[Company 1] is the seller; [Company 1] is not."
+ },
+ {
+  "text": "4Sight Holdings Ltd and Bank of Springfield Limited were both named.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "4Sight Holdings Ltd"
+   ],
+   [
+    "company",
+    "Bank of Springfield Limited"
+   ]
+  ],
+  "stripped": "[Company 1] and [Company 2] were both named."
+ },
+ {
+  "text": "Please CC: Maria on this, and send it to the Parent Company today.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Maria"
+   ]
+  ],
+  "stripped": "Please CC: [Name 1] on this, and send it to the Parent Company today."
+ },
+ {
+  "text": "We are limited by time, and the corporation tax is due.",
+  "options": {
+   "companies": true
+  },
+  "findings": [],
+  "stripped": "We are limited by time, and the corporation tax is due."
+ },
+ {
+  "text": "The Inc. magazine ran it, and Ltd is short for limited.",
+  "options": {
+   "companies": true
+  },
+  "findings": [],
+  "stripped": "The Inc. magazine ran it, and Ltd is short for limited."
+ },
+ {
+  "text": "Blood type AG was a typo, said the nurse.",
+  "options": {
+   "companies": true
+  },
+  "findings": [],
+  "stripped": "Blood type AG was a typo, said the nurse."
+ },
+ {
+  "text": "Contoso Pte. Ltd. (c/o Fabrikam Sdn. Bhd.) wrote to Adatum Corp about Acme.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Contoso Pte. Ltd."
+   ],
+   [
+    "company",
+    "Fabrikam Sdn. Bhd."
+   ],
+   [
+    "company",
+    "Adatum Corp"
+   ]
+  ],
+  "stripped": "[Company 1] (c/o [Company 2]) wrote to [Company 3] about Acme."
+ },
+ {
+  "text": "Yesterday Contoso Ltd called, and Monday Fabrikam Inc. replied.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Contoso Ltd"
+   ],
+   [
+    "company",
+    "Fabrikam Inc."
+   ]
+  ],
+  "stripped": "Yesterday [Company 1] called, and Monday [Company 2] replied."
+ },
+ {
+  "text": "Mr Smith of Litware LLC sent it To Adatum Corporation.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Smith"
+   ],
+   [
+    "company",
+    "Litware LLC"
+   ],
+   [
+    "company",
+    "Adatum Corporation"
+   ]
+  ],
+  "stripped": "Mr [Name 1] of [Company 1] sent it To [Company 2]."
+ },
+ {
+  "text": "Pay Acme Holdings (Pty) Ltd today. Then Contoso Ltd will ship.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Acme Holdings (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Contoso Ltd"
+   ]
+  ],
+  "stripped": "Pay [Company 1] today. Then [Company 2] will ship."
+ },
+ {
+  "text": "Quarterly Fabrikam Inc. reports are late.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Quarterly Fabrikam Inc."
+   ]
+  ],
+  "stripped": "[Company 1] reports are late."
+ },
+ {
+  "text": "Forward it to Maria Lopez CC: Finance.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Maria Lopez C"
+   ]
+  ],
+  "stripped": "Forward it to [Name 1] [Name 1] CC: Finance."
+ },
+ {
+  "text": "Veldt Mining (Proprietary) Limited and Kalahari Foods Pty Ltd supply Umgeni Power SOC Ltd.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Veldt Mining (Proprietary) Limited"
+   ],
+   [
+    "company",
+    "Kalahari Foods Pty Ltd"
+   ],
+   [
+    "company",
+    "Umgeni Power SOC Ltd"
+   ]
+  ],
+  "stripped": "[Company 1] and [Company 2] supply [Company 3]."
+ },
+ {
+  "text": "Müller Maschinenbau GmbH & Co. KG sold it to Cementos Azteca S.A. de C.V. last year.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Müller Maschinenbau GmbH & Co. KG"
+   ],
+   [
+    "company",
+    "Cementos Azteca S.A. de C.V."
+   ]
+  ],
+  "stripped": "[Company 1] sold it to [Company 2] last year."
+ },
+ {
+  "text": "OAKFIELD LIMITED, BLUEBIRD INC. and Harbor Freightways Incorporated are listed.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "OAKFIELD LIMITED"
+   ],
+   [
+    "company",
+    "BLUEBIRD INC."
+   ],
+   [
+    "company",
+    "Harbor Freightways Incorporated"
+   ]
+  ],
+  "stripped": "[Company 1], [Company 2] and [Company 3] are listed."
+ },
+ {
+  "text": "Pine Ridge L.L.C. bought shares in Thornbury PLC and Ashdown plc.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Pine Ridge L.L.C."
+   ],
+   [
+    "company",
+    "Thornbury PLC"
+   ],
+   [
+    "company",
+    "Ashdown plc"
+   ]
+  ],
+  "stripped": "[Company 1] bought shares in [Company 2] and [Company 3]."
+ },
+ {
+  "text": "Helvetia Werke AG, Brandt KG and Sportverein Nord e.V. are in Germany.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Helvetia Werke AG"
+   ],
+   [
+    "company",
+    "Brandt KG"
+   ],
+   [
+    "company",
+    "Sportverein Nord e.V."
+   ]
+  ],
+  "stripped": "[Company 1], [Company 2] and [Company 3] are in Germany."
+ },
+ {
+  "text": "Tulip Logistics BV, Brouwerij Zuid N.V. and Antwerp Staal NV ship by sea.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Tulip Logistics BV"
+   ],
+   [
+    "company",
+    "Brouwerij Zuid N.V."
+   ],
+   [
+    "company",
+    "Antwerp Staal NV"
+   ]
+  ],
+  "stripped": "[Company 1], [Company 2] and [Company 3] ship by sea."
+ },
+ {
+  "text": "Lumière S.A.S. works with Boulangerie Dupont SAS, Garage Martin SARL and Fonds Luxor S.à r.l.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Lumière S.A.S."
+   ],
+   [
+    "company",
+    "Boulangerie Dupont SAS"
+   ],
+   [
+    "company",
+    "Garage Martin SARL"
+   ],
+   [
+    "company",
+    "Fonds Luxor S.à r.l."
+   ]
+  ],
+  "stripped": "[Company 1] works with [Company 2], [Company 3] and [Company 4]"
+ },
+ {
+  "text": "Olivar S.L. buys from Ferrovia S.p.A., Pasta Bella SpA, Vetro S.r.l. and Moda Srl.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Olivar S.L."
+   ],
+   [
+    "company",
+    "Ferrovia S.p.A."
+   ],
+   [
+    "company",
+    "Pasta Bella SpA"
+   ],
+   [
+    "company",
+    "Vetro S.r.l."
+   ],
+   [
+    "company",
+    "Moda Srl"
+   ]
+  ],
+  "stripped": "[Company 1] buys from [Company 2], [Company 3], [Company 4] and [Company 5]."
+ },
+ {
+  "text": "Vinhos Lda. trades with Nordhavn A/S, Fjord ApS, Koski Oyj, Lumi Oy and Sakura K.K.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Vinhos Lda."
+   ],
+   [
+    "company",
+    "Nordhavn A/S"
+   ],
+   [
+    "company",
+    "Fjord ApS"
+   ],
+   [
+    "company",
+    "Koski Oyj"
+   ],
+   [
+    "company",
+    "Lumi Oy"
+   ],
+   [
+    "company",
+    "Sakura K.K."
+   ]
+  ],
+  "stripped": "[Company 1] trades with [Company 2], [Company 3], [Company 4], [Company 5] and [Company 6]"
+ },
+ {
+  "text": "XY Ltd wrote the deed. See clause XY of it.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "XY Ltd"
+   ]
+  ],
+  "stripped": "[Company 1] wrote the deed. See clause XY of it."
+ },
+ {
+  "text": "Kalahari Foods Pty Ltd is late. Kalahari Foods must pay.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Kalahari Foods Pty Ltd"
+   ],
+   [
+    "company",
+    "Kalahari Foods"
+   ]
+  ],
+  "stripped": "[Company 1] is late. [Company 1] must pay."
+ },
+ {
+  "text": "Umgeni Power SOC Ltd is late. Umgeni Power must pay.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Umgeni Power SOC Ltd"
+   ],
+   [
+    "company",
+    "Umgeni Power"
+   ]
+  ],
+  "stripped": "[Company 1] is late. [Company 1] must pay."
+ },
+ {
+  "text": "REDWOOD LTD owes us.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "REDWOOD LTD"
+   ]
+  ],
+  "stripped": "[Company 1] owes us."
+ },
+ {
+  "text": "Fabrikam Inc. is due, so Fabrikam will pay.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Fabrikam Inc."
+   ],
+   [
+    "company",
+    "Fabrikam"
+   ]
+  ],
+  "stripped": "[Company 1] is due, so [Company 1] will pay."
  }
 ]

@@ -30,7 +30,7 @@ useNameData(JSON.parse(readFileSync(here('../engine/names.json'), 'utf8')));
 
 /**
  * @param {string} text
- * @param {{dates?: boolean, urls?: boolean}} [options] a case that switches these on carries them
+ * @param {{dates?: boolean, urls?: boolean, companies?: boolean}} [options] a case that switches these on carries them
  */
 export function answer(text, options) {
 	const findings = detect(text, null, options ?? {});
@@ -40,7 +40,7 @@ export function answer(text, options) {
 }
 
 const file = here('../../cases/cases.json');
-/** @type {Map<string, {dates?: boolean, urls?: boolean}|undefined>} text => its options */
+/** @type {Map<string, {dates?: boolean, urls?: boolean, companies?: boolean}|undefined>} text => its options */
 const cases = new Map(JSON.parse(readFileSync(file, 'utf8')).map((c) => [c.text, c.options]));
 if (process.argv[2]) {
 	for (const line of readFileSync(process.argv[2], 'utf8').split('\n')) {

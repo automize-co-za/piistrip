@@ -23,6 +23,7 @@ The newest release is first. Dates are year-month-day.
 - Ireland: an address with no house number and no Eircode is found after a clue such as "lives in" or "moved to" ("lives in Ballymore, Co. Kildare"). Thanks to @SaltGardenia (#11).
 - Ireland: a short code such as `21-D-5` is no longer taken as a number plate; a plate needs three digits after the county. Thanks to @SaltGardenia (#9).
 - A driver's license number is found after the words a sentence uses ("My license is D1234567"), not only after a form's label. Thanks to @SaltGardenia (#12).
+- **Company names, when you ask.** A new switch, `companies` (`--companies` on the command line), takes out a company name that ends in a legal form: "Acme Holdings (Pty) Ltd", "Beta Inc.", "Gamma GmbH", "Delta B.V." and some 50 endings in all. Once a company is found that way, its name is also taken where it stands without the ending ("Acme Holdings"), under the same number. It is off unless you ask, because in most text the company is the point. A company that is only ever written without a legal ending is not found.
 - **South Africa:** business numbers are found. POPIA protects companies as well as people, so these are personal information there.
   - A company registration number (`2015/123456/07`) by its shape: a year, six digits and one of the 15 company-type codes SARS accepts. It has no check digit. Under the new label "Company number".
   - A VAT number (ten digits starting with 4) after its label, when its check digit is right.

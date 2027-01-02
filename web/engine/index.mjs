@@ -33,6 +33,7 @@ import { assignLabels, buildMatchers, countLabels, entitiesFrom, manualEntity, m
  * @typedef {object} Options
  * @property {boolean} [dates] take out every date, not only a date of birth
  * @property {boolean} [urls] take out every web address
+ * @property {boolean} [companies] take out company names that end in a legal form ("Acme Holdings (Pty) Ltd", "Beta Inc.")
  * @property {string[]} [always] your own words to take out wherever they appear (a client, a project)
  * @property {string[]} [never] words to leave alone even when they look like a detail
  */
