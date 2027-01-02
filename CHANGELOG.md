@@ -6,6 +6,14 @@ The newest release is first. Dates are year-month-day.
 
 - Both packages now carry their types: the Python package is marked as typed (`py.typed`), and the npm package has TypeScript type files, written from the code's own comments.
 - A code of conduct.
+- New: the last six EU countries, so every EU country now has an ID or tax number that is found.
+  - **Cyprus:** the tax number (eight digits and a check letter) by its check letter; an identity card number after its label.
+  - **Hungary:** a person's tax number after its label, when its check digit is right; the personal number and the health insurance (TAJ) number after their label.
+  - **Latvia:** the personal code, old style and new (starting 32), by its check digit.
+  - **Luxembourg:** the 13-digit identification number, by its two check digits.
+  - **Malta:** an identity card number after its label.
+  - **Slovenia:** the EMŠO by its check digit, and the tax number after its label. The same 13-digit number is used in Bosnia and Herzegovina, Montenegro, North Macedonia and Serbia, and is found there too.
+  - VAT numbers of every EU country are found by their country letters; before, 14 countries were.
 - Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
 
 ## 0.3.2 (2027-01-01)

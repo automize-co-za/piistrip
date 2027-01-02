@@ -2198,7 +2198,7 @@
   },
   {
    "type": "vat",
-   "pattern": "(?<!\\w)(?:ATU\\d{8}|BE[01]\\d{9}|DE\\d{9}|DK\\d{8}|ES[A-Z0-9]\\d{7}[A-Z0-9]|FR[A-HJ-NP-Z0-9]{2}\\d{9}|GB\\d{9}(?:\\d{3})?|IE\\d[A-Z0-9]\\d{5}[A-Z]{1,2}|IT\\d{11}|LU\\d{8}|NL\\d{9}B\\d{2}|PL\\d{10}|PT\\d{9}|SE\\d{12})(?!\\w)"
+   "pattern": "(?<!\\w)(?:ATU\\d{8}|BE[01]\\d{9}|BG\\d{9,10}|CY\\d{8}[A-Z]|CZ\\d{8,10}|DE\\d{9}|DK\\d{8}|EE\\d{9}|EL\\d{9}|ES[A-Z0-9]\\d{7}[A-Z0-9]|FI\\d{8}|FR[A-HJ-NP-Z0-9]{2}\\d{9}|GB\\d{9}(?:\\d{3})?|HR\\d{11}|HU\\d{8}|IE\\d[A-Z0-9]\\d{5}[A-Z]{1,2}|IT\\d{11}|LT(?:\\d{12}|\\d{9})|LU\\d{8}|LV\\d{11}|MT\\d{8}|NL\\d{9}B\\d{2}|PL\\d{10}|PT\\d{9}|RO\\d{6,10}|SE\\d{12}|SI\\d{8}|SK\\d{10})(?!\\w)"
   },
   {
    "type": "dob",
@@ -2631,6 +2631,167 @@
    "pattern": "(?<![\\d+])[1-9]\\d{10}(?!\\d)",
    "check": "tr_kimlik",
    "weak": true
+  },
+  {
+   "type": "national_id",
+   "pattern": "(?<![\\d+])[0-3]\\d[01]\\d[09]\\d{8}(?!\\d)",
+   "check": "si_emso",
+   "weak": true
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "davčna številka",
+    "Davčna številka",
+    "DAVČNA ŠTEVILKA",
+    "davcna stevilka",
+    "davčna št",
+    "Davčna št"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(?:SI[ ]?)?(\\d{8})(?!\\d)",
+   "group": true,
+   "check": "si_tax"
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "matricule national",
+    "matricule",
+    "numéro d'identification national",
+    "numéro d’identification national",
+    "numéro d'identification",
+    "numéro d’identification",
+    "nationale identifikationsnummer",
+    "luxembourg id"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?((?:18|19|20)\\d{2}[ ]?\\d{2}[ ]?\\d{2}[ ]?\\d{3}[ ]?\\d{2})(?!\\d)",
+   "group": true,
+   "check": "lu_id"
+  },
+  {
+   "type": "national_id",
+   "pattern": "(?<![\\d+])(?:18|19|20)\\d{11}(?!\\d)",
+   "check": "lu_id"
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "adóazonosító jel",
+    "Adóazonosító jel",
+    "ADÓAZONOSÍTÓ JEL",
+    "adóazonosító",
+    "Adóazonosító",
+    "adoazonosito jel",
+    "adoazonosito"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(8\\d{9})(?!\\d)",
+   "group": true,
+   "check": "hu_tax"
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "személyi azonosító",
+    "Személyi azonosító",
+    "SZEMÉLYI AZONOSÍTÓ",
+    "személyi szám",
+    "Személyi szám",
+    "szemelyi azonosito",
+    "szemelyi szam"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?([1-8][ -]?\\d{6}[ -]?\\d{4})(?!\\d)",
+   "group": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "taj szám",
+    "TAJ szám",
+    "TAJ SZÁM",
+    "taj-szám",
+    "TAJ-szám",
+    "taj szam",
+    "taj"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{3}[ -]?\\d{3}[ -]?\\d{3})(?![\\d-])",
+   "group": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "personas kods",
+    "Personas kods",
+    "PERSONAS KODS",
+    "personas kodu",
+    "personas koda",
+    "pers. kods"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{6}-?\\d{5})(?!\\d)",
+   "group": true,
+   "check": "lv_pk"
+  },
+  {
+   "type": "national_id",
+   "pattern": "(?<![\\d-])\\d{6}-\\d{5}(?![\\d-])",
+   "check": "lv_pk"
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "tax identification code",
+    "tic",
+    "αριθμός φορολογικής ταυτότητας",
+    "Αριθμός Φορολογικής Ταυτότητας",
+    "ΑΡΙΘΜΟΣ ΦΟΡΟΛΟΓΙΚΗΣ ΤΑΥΤΟΤΗΤΑΣ",
+    "α.φ.τ.",
+    "Α.Φ.Τ.",
+    "αφτ",
+    "ΑΦΤ"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{8}[ -]?[A-Za-z])(?![\\w])",
+   "group": true,
+   "check": "cy_tic"
+  },
+  {
+   "type": "tax_ref",
+   "pattern": "(?<![\\w])\\d{8}[A-Z](?![\\w])",
+   "check": "cy_tic",
+   "weak": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "αριθμός δελτίου ταυτότητας",
+    "Αριθμός Δελτίου Ταυτότητας",
+    "ΑΡΙΘΜΟΣ ΔΕΛΤΙΟΥ ΤΑΥΤΟΤΗΤΑΣ",
+    "αριθμός ταυτότητας",
+    "Αριθμός Ταυτότητας",
+    "ΑΡΙΘΜΟΣ ΤΑΥΤΟΤΗΤΑΣ",
+    "αρ. ταυτότητας",
+    "Αρ. Ταυτότητας",
+    "cyprus id",
+    "cypriot id"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?((?:[A-ZΑ-Ω]{1,2}[ -]?)?\\d{6,10})(?![\\w])",
+   "group": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "numru tal-karta tal-identità",
+    "karta tal-identità",
+    "Karta tal-Identità",
+    "KARTA TAL-IDENTITÀ",
+    "karta tal-identita",
+    "maltese id",
+    "malta id",
+    "identity card number",
+    "identity card no",
+    "id card number",
+    "id card no"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{3,7}[MGAPLHBZ])(?![\\w])",
+   "group": true
   }
  ],
  "address_shapes": [

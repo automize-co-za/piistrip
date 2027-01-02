@@ -100,6 +100,8 @@ const VERHOEFF_D = [...'01234567891234067895234017895634012895674012395678598760
 const VERHOEFF_P = [...'01234567891576283094580379614289160435279453126870428657390127938064157046913258'].map(Number);
 const EIN_PREFIXES = new Set('01 02 03 04 05 06 10 11 12 13 14 15 16 20 21 22 23 24 25 26 27 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 71 72 73 74 75 76 77 80 81 82 83 84 85 86 87 88 90 91 92 93 94 95 98 99'.split(' '));
 
+const CY_ODD = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21];
+
 /** A day and a month that can be on a calendar. @param {number} day @param {number} month */
 const dayMonth = (day, month) => between(month, 1, 12) && between(day, 1, 31);
 
@@ -556,5 +558,54 @@ export const CHECKS = {
 			[0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3].forEach((mask, i) => { if ((top >> i) & 1) check ^= mask; });
 		}
 		return check === 1 || check === 0x2bc830a3;
+	},
+
+	// Slovenia (EMŠO), and the same number in the other countries that came out of Yugoslavia: thirteen digits opening with
+	// the day, the month and a three-digit year; the first twelve weigh 7 down to 2, twice.
+	si_emso: (v) => {
+		const d = digits(v);
+		if (d.length !== 13 || !dayMonth(Number(d.slice(0, 2)), Number(d.slice(2, 4)))) return false;
+		return (11 - weighted(d, [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11) % 11 % 10 === Number(d[12]);
+	},
+
+	// Slovenia, a tax number: eight digits, never starting with 0; the first seven weigh 8 down to 2. A check of 10 is
+	// written 0, and a number whose check would be 11 is not given out.
+	si_tax: (v) => {
+		const d = digits(v);
+		if (d.length !== 8 || d[0] === '0') return false;
+		const check = 11 - weighted(d, [8, 7, 6, 5, 4, 3, 2]) % 11;
+		return check !== 11 && check % 10 === Number(d[7]);
+	},
+
+	// Luxembourg: thirteen digits opening with the birth date, year first. The twelfth is a Luhn check on the first eleven
+	// and the thirteenth a Verhoeff check on the same eleven.
+	lu_id: (v) => {
+		const d = digits(v);
+		if (d.length !== 13 || !/^(?:18|19|20)/.test(d) || !dayMonth(Number(d.slice(6, 8)), Number(d.slice(4, 6)))) return false;
+		return luhn(d.slice(0, 12)) && (CHECKS.verhoeff?.(d.slice(0, 11) + d[12]) ?? false);
+	},
+
+	// Hungary, a person's tax number: ten digits starting with 8; each of the first nine times its place, modulo 11.
+	hu_tax: (v) => {
+		const d = digits(v);
+		return d.length === 10 && d[0] === '8' && weighted(d, [1, 2, 3, 4, 5, 6, 7, 8, 9]) % 11 === Number(d[9]);
+	},
+
+	// Latvia: eleven digits. An old number opens with the birth date and a digit for the century; a number given out since
+	// 2017 opens with 32. The check digit is the same for both.
+	lv_pk: (v) => {
+		const d = digits(v);
+		if (d.length !== 11) return false;
+		if (!d.startsWith('32') && !(dayMonth(Number(d.slice(0, 2)), Number(d.slice(2, 4))) && /[012]/.test(d.charAt(6)))) return false;
+		return (1 + weighted(d, [10, 5, 8, 4, 2, 1, 6, 3, 7, 9])) % 11 % 10 === Number(d[10]);
+	},
+
+	// Cyprus, a tax number: eight digits and a check letter. The first, third, fifth and seventh digit each stand for
+	// another value; the sum modulo 26 gives the letter. Numbers starting 12 are not given out.
+	cy_tic: (v) => {
+		const s = v.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+		if (!/^\d{8}[A-Z]$/.test(s) || s.startsWith('12')) return false;
+		const total = [...s.slice(0, 8)].reduce((sum, ch, i) => sum + (i % 2 === 0 ? (CY_ODD[Number(ch)] ?? 0) : Number(ch)), 0);
+		return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[total % 26] === s[8];
 	},
 };

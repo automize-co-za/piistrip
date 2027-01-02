@@ -24,7 +24,7 @@ const back = restoreText(answer, stripped.key);
 - **Works in the browser and in Node 20.10 or later.** The name lists (about 150 KB compressed) load on first use.
 - **The same rules as the Python package** (`pip install piistrip`): both are tested against one shared set of cases.
 
-It finds names, addresses, emails, phone numbers, card and bank numbers, ID and tax numbers of the US and about 45 other countries, passport lines, crypto wallet addresses, GPS coordinates, IP and MAC addresses, and passwords, API keys and tokens.
+It finds names, addresses, emails, phone numbers, card and bank numbers, ID and tax numbers of the US and about 50 other countries (every EU country among them), passport lines, crypto wallet addresses, GPS coordinates, IP and MAC addresses, and passwords, API keys and tokens.
 
 It does not find everything; no tool does. Read the stripped text before you send it. For a review step between finding and replacing, use `find()` and `strip()`.
 

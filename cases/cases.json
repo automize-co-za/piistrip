@@ -5188,5 +5188,352 @@
   "text": "The carpet code 21-D-5 is blue.",
   "findings": [],
   "stripped": "The carpet code 21-D-5 is blue."
+ },
+ {
+  "text": "EMŠO: 0101006500006",
+  "findings": [
+   [
+    "national_id",
+    "0101006500006"
+   ]
+  ],
+  "stripped": "EMŠO: [National ID 1]"
+ },
+ {
+  "text": "Rojena v Ljubljani, 0101006500006, stanuje v Mariboru.",
+  "findings": [
+   [
+    "national_id",
+    "0101006500006"
+   ]
+  ],
+  "stripped": "Rojena v Ljubljani, [National ID 1], stanuje v Mariboru."
+ },
+ {
+  "text": "Davčna številka: 50223054",
+  "findings": [
+   [
+    "tax_ref",
+    "50223054"
+   ]
+  ],
+  "stripped": "Davčna številka: [Tax number 1]"
+ },
+ {
+  "text": "Davčna številka: 50223055",
+  "findings": [],
+  "stripped": "Davčna številka: 50223055"
+ },
+ {
+  "text": "Invoice 50223054 was paid on Friday.",
+  "findings": [],
+  "stripped": "Invoice 50223054 was paid on Friday."
+ },
+ {
+  "text": "Matricule: 1893 12 01 057 32",
+  "findings": [
+   [
+    "national_id",
+    "1893 12 01 057 32"
+   ]
+  ],
+  "stripped": "Matricule: [National ID 1]"
+ },
+ {
+  "text": "Son matricule national est 1893120105732.",
+  "findings": [
+   [
+    "national_id",
+    "1893120105732"
+   ]
+  ],
+  "stripped": "Son matricule national est [National ID 1]."
+ },
+ {
+  "text": "Dossier 1893120105732 reçu.",
+  "findings": [
+   [
+    "national_id",
+    "1893120105732"
+   ]
+  ],
+  "stripped": "Dossier [National ID 1] reçu."
+ },
+ {
+  "text": "Dossier 1893120105733 reçu.",
+  "findings": [],
+  "stripped": "Dossier 1893120105733 reçu."
+ },
+ {
+  "text": "Adóazonosító jel: 8071592153",
+  "findings": [
+   [
+    "tax_ref",
+    "8071592153"
+   ]
+  ],
+  "stripped": "Adóazonosító jel: [Tax number 1]"
+ },
+ {
+  "text": "Adóazonosító jel: 8071592154",
+  "findings": [],
+  "stripped": "Adóazonosító jel: 8071592154"
+ },
+ {
+  "text": "Személyi azonosító: 2 850612 1234",
+  "findings": [
+   [
+    "national_id",
+    "2 850612 1234"
+   ]
+  ],
+  "stripped": "Személyi azonosító: [National ID 1]"
+ },
+ {
+  "text": "TAJ szám: 123 456 789",
+  "findings": [
+   [
+    "national_id",
+    "123 456 789"
+   ]
+  ],
+  "stripped": "TAJ szám: [National ID 1]"
+ },
+ {
+  "text": "The Taj Mahal opened at 9.",
+  "findings": [],
+  "stripped": "The Taj Mahal opened at 9."
+ },
+ {
+  "text": "Personas kods: 161175-19997",
+  "findings": [
+   [
+    "national_id",
+    "161175-19997"
+   ]
+  ],
+  "stripped": "Personas kods: [National ID 1]"
+ },
+ {
+  "text": "Viņas personas kods ir 32867300679.",
+  "findings": [
+   [
+    "national_id",
+    "32867300679"
+   ]
+  ],
+  "stripped": "Viņas personas kods ir [National ID 1]."
+ },
+ {
+  "text": "Jānis, 161175-19997, Rīga.",
+  "findings": [
+   [
+    "name",
+    "Jānis"
+   ],
+   [
+    "national_id",
+    "161175-19997"
+   ]
+  ],
+  "stripped": "[Name 1], [National ID 1], Rīga."
+ },
+ {
+  "text": "Kods 328673-00679 ir jauns.",
+  "findings": [
+   [
+    "national_id",
+    "328673-00679"
+   ]
+  ],
+  "stripped": "Kods [National ID 1] ir jauns."
+ },
+ {
+  "text": "Order 161375-19997 shipped.",
+  "findings": [],
+  "stripped": "Order 161375-19997 shipped."
+ },
+ {
+  "text": "Ticket 328673-00677 closed.",
+  "findings": [],
+  "stripped": "Ticket 328673-00677 closed."
+ },
+ {
+  "text": "TIC: 00123123T",
+  "findings": [
+   [
+    "tax_ref",
+    "00123123T"
+   ]
+  ],
+  "stripped": "TIC: [Tax number 1]"
+ },
+ {
+  "text": "Α.Φ.Τ.: 99652156X",
+  "findings": [
+   [
+    "national_id",
+    "99652156X"
+   ]
+  ],
+  "stripped": "Α.Φ.Τ.: [National ID 1]"
+ },
+ {
+  "text": "Cyprus tax file 10259033P is open.",
+  "findings": [
+   [
+    "tax_ref",
+    "10259033P"
+   ]
+  ],
+  "stripped": "Cyprus tax file [Tax number 1] is open."
+ },
+ {
+  "text": "Part 10259033Z is out of stock.",
+  "findings": [],
+  "stripped": "Part 10259033Z is out of stock."
+ },
+ {
+  "text": "Αριθμός Ταυτότητας: 876543",
+  "findings": [
+   [
+    "national_id",
+    "876543"
+   ]
+  ],
+  "stripped": "Αριθμός Ταυτότητας: [National ID 1]"
+ },
+ {
+  "text": "Cyprus ID 1234567 was shown at the desk.",
+  "findings": [
+   [
+    "national_id",
+    "1234567"
+   ]
+  ],
+  "stripped": "Cyprus ID [National ID 1] was shown at the desk."
+ },
+ {
+  "text": "ID card no: 0123456M",
+  "findings": [
+   [
+    "national_id",
+    "0123456M"
+   ]
+  ],
+  "stripped": "ID card no: [National ID 1]"
+ },
+ {
+  "text": "Karta tal-Identità 45678G",
+  "findings": [
+   [
+    "national_id",
+    "45678G"
+   ]
+  ],
+  "stripped": "Karta tal-Identità [National ID 1]"
+ },
+ {
+  "text": "ID card number: 1234567W",
+  "findings": [],
+  "stripped": "ID card number: 1234567W"
+ },
+ {
+  "text": "Seat 0123456M is by the window.",
+  "findings": [],
+  "stripped": "Seat 0123456M is by the window."
+ },
+ {
+  "text": "TIC: 10259033 P",
+  "findings": [
+   [
+    "tax_ref",
+    "10259033 P"
+   ]
+  ],
+  "stripped": "TIC: [Tax number 1]"
+ },
+ {
+  "text": "VAT number CY10259033P",
+  "findings": [
+   [
+    "vat",
+    "CY10259033P"
+   ]
+  ],
+  "stripped": "VAT number [VAT number 1]"
+ },
+ {
+  "text": "VAT: BG123456789, CZ12345678, EE123456789, EL123456789, FI12345678, HR12345678901, HU12345678.",
+  "findings": [
+   [
+    "vat",
+    "BG123456789"
+   ],
+   [
+    "vat",
+    "CZ12345678"
+   ],
+   [
+    "vat",
+    "EE123456789"
+   ],
+   [
+    "vat",
+    "EL123456789"
+   ],
+   [
+    "vat",
+    "FI12345678"
+   ],
+   [
+    "vat",
+    "HR12345678901"
+   ],
+   [
+    "vat",
+    "HU12345678"
+   ]
+  ],
+  "stripped": "VAT: [VAT number 1], [VAT number 2], [VAT number 3], [VAT number 4], [VAT number 5], [VAT number 6], [VAT number 7]."
+ },
+ {
+  "text": "VAT: LT123456789012, LT123456789, LV12345678901, MT12345678, RO1234567890, SI50223054, SK1234567890.",
+  "findings": [
+   [
+    "vat",
+    "LT123456789012"
+   ],
+   [
+    "vat",
+    "LT123456789"
+   ],
+   [
+    "vat",
+    "LV12345678901"
+   ],
+   [
+    "vat",
+    "MT12345678"
+   ],
+   [
+    "vat",
+    "RO1234567890"
+   ],
+   [
+    "vat",
+    "SI50223054"
+   ],
+   [
+    "vat",
+    "SK1234567890"
+   ]
+  ],
+  "stripped": "VAT: [VAT number 1], [VAT number 2], [VAT number 3], [VAT number 4], [VAT number 5], [VAT number 6], [VAT number 7]."
+ },
+ {
+  "text": "Seat MT12 and gate SI5 are close, and CZ1234 is a flight.",
+  "findings": [],
+  "stripped": "Seat MT12 and gate SI5 are close, and CZ1234 is a flight."
  }
 ]

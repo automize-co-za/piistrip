@@ -605,6 +605,64 @@ def _bech32(v: str) -> bool:
     return check in (1, 0x2BC830A3)
 
 
+def _si_emso(v: str) -> bool:
+    # Slovenia (EMŠO), and the same number in the other countries that came out of Yugoslavia: thirteen digits opening with
+    # the day, the month and a three-digit year; the first twelve weigh 7 down to 2, twice.
+    d = _digits(v)
+    if len(d) != 13 or not _day_month(int(d[0:2]), int(d[2:4])):
+        return False
+    return -_weighted(d, [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11 % 10 == int(d[12])
+
+
+def _si_tax(v: str) -> bool:
+    # Slovenia, a tax number: eight digits, never starting with 0; the first seven weigh 8 down to 2. A check of 10 is
+    # written 0, and a number whose check would be 11 is not given out.
+    d = _digits(v)
+    if len(d) != 8 or d[0] == "0":
+        return False
+    check = 11 - _weighted(d, [8, 7, 6, 5, 4, 3, 2]) % 11
+    return check != 11 and check % 10 == int(d[7])
+
+
+def _lu_id(v: str) -> bool:
+    # Luxembourg: thirteen digits opening with the birth date, year first. The twelfth is a Luhn check on the first eleven
+    # and the thirteenth a Verhoeff check on the same eleven.
+    d = _digits(v)
+    if len(d) != 13 or d[0:2] not in ("18", "19", "20") or not _day_month(int(d[6:8]), int(d[4:6])):
+        return False
+    return luhn(d[:12]) and _verhoeff(d[:11] + d[12])
+
+
+def _hu_tax(v: str) -> bool:
+    # Hungary, a person's tax number: ten digits starting with 8; each of the first nine times its place, modulo 11.
+    d = _digits(v)
+    return len(d) == 10 and d[0] == "8" and _weighted(d, [1, 2, 3, 4, 5, 6, 7, 8, 9]) % 11 == int(d[9])
+
+
+def _lv_pk(v: str) -> bool:
+    # Latvia: eleven digits. An old number opens with the birth date and a digit for the century; a number given out since
+    # 2017 opens with 32. The check digit is the same for both.
+    d = _digits(v)
+    if len(d) != 11:
+        return False
+    if not d.startswith("32") and not (_day_month(int(d[0:2]), int(d[2:4])) and d[6] in "012"):
+        return False
+    return (1 + _weighted(d, [10, 5, 8, 4, 2, 1, 6, 3, 7, 9])) % 11 % 10 == int(d[10])
+
+
+_CY_ODD = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21]
+
+
+def _cy_tic(v: str) -> bool:
+    # Cyprus, a tax number: eight digits and a check letter. The first, third, fifth and seventh digit each stand for
+    # another value; the sum modulo 26 gives the letter. Numbers starting 12 are not given out.
+    s = re.sub(r"[^0-9A-Za-z]", "", v).upper()
+    if not re.fullmatch(r"\d{8}[A-Z]", s) or s.startswith("12"):
+        return False
+    total = sum(_CY_ODD[int(ch)] if i % 2 == 0 else int(ch) for i, ch in enumerate(s[:8]))
+    return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[total % 26] == s[8]
+
+
 CHECKS: dict[str, Callable[[str], bool]] = {
     "sa_id": lambda v: is_sa_id(_digits(v)),
     "nhs": lambda v: is_nhs_number(_digits(v)),
@@ -671,4 +729,10 @@ CHECKS: dict[str, Callable[[str], bool]] = {
     "nz_ird": _nz_ird,
     "us_routing": _us_routing,
     "bech32": _bech32,
+    "si_emso": _si_emso,
+    "si_tax": _si_tax,
+    "lu_id": _lu_id,
+    "hu_tax": _hu_tax,
+    "lv_pk": _lv_pk,
+    "cy_tic": _cy_tic,
 }
