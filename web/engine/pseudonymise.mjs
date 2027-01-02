@@ -20,7 +20,7 @@
  *
  */
 
-import { LABELS } from './base.mjs';
+import { fill, LABELS } from './base.mjs';
 import RULES from './rules.json' with { type: 'json' };
 
 /** @typedef {import('./base.mjs').PiiType} PiiType */
@@ -57,6 +57,7 @@ export function keyOf(type, value) {
 
 /** @param {string} v lower case, with dots, commas and runs of spaces as one space */
 const looseKey = (v) => v.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
+const COMPANY_TAIL = new RegExp(fill(RULES.patterns.company_tail), 'u');
 /** @param {string} v */
 const oneSpace = (v) => v.replace(/\s+/g, ' ');
 /** @param {string} v every character counts, and so does its case */
@@ -82,6 +83,8 @@ const KEY_OF = {
 		return looseKey(first?.trim() && !rest.length ? first + ' ' + last : v);
 	},
 	address: looseKey,
+	// "Acme Holdings (Pty) Ltd" is "Acme Holdings": the legal ending does not count.
+	company: (v) => looseKey(v.replace(COMPANY_TAIL, '')),
 	email: (v) => v.toLowerCase(),
 	dob: oneSpace,
 	date: oneSpace,

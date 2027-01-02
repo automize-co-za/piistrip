@@ -49,7 +49,7 @@ const SHAPES = RULES.shapes.map((/** @type {{type: string, pattern: string, labe
 		re: new RegExp(fill(rule.pattern.replaceAll('{labels}', rule.labels ? labelGroup(rule.labels) : '')), 'gu'),
 		read: rule.group === true ? tailSpans : spans,
 		weak: rule.weak === true,
-		option: /** @type {'dates'|'urls'|undefined} */ (rule.option),
+		option: /** @type {'dates'|'urls'|'companies'|undefined} */ (rule.option),
 		check,
 	};
 });
@@ -59,11 +59,14 @@ const SHAPES = RULES.shapes.map((/** @type {{type: string, pattern: string, labe
  *
  * @param {string} text
  * @param {PiiType|null} [hint] what the whole text is, from its column header
- * @param {{dates?: boolean, urls?: boolean}} [options] also take out every date, every web address
+ * @param {{dates?: boolean, urls?: boolean, companies?: boolean}} [options] also take out every date, every web address, every company name with a legal ending
  * @returns {Finding[]}
  */
 export function detect(text, hint = null, options = {}) {
-	return (hint ? wholeCell(text, hint) : null) ?? resolveOverlaps([...findShapes(text, options), ...findAddresses(text), ...findNames(text)]);
+	const cell = hint ? wholeCell(text, hint) : null;
+	if (cell) return cell;
+	const shapes = findShapes(text, options);
+	return resolveOverlaps([...shapes, ...companyMentions(text, shapes), ...findAddresses(text), ...findNames(text)]);
 }
 
 /**
@@ -86,12 +89,36 @@ function wholeCell(text, hint) {
 	return [{start, end: start + value.length, type: own ? own.type : hint, value, cell: true}];
 }
 
+const COMPANY_TAIL = new RegExp(fill(RULES.patterns.company_tail), 'u');
+
+/**
+ * A company found with its legal ending, where it is written without it:
+ * "Acme Holdings" after "Acme Holdings (Pty) Ltd".
+ *
+ * @param {string} text
+ * @param {Finding[]} shapes
+ * @returns {Finding[]}
+ */
+function companyMentions(text, shapes) {
+	const found = shapes.filter((f) => f.type === 'company');
+	/** @type {Finding[]} */
+	const out = [];
+	for (const name of new Set(found.map((f) => f.value.replace(COMPANY_TAIL, '')))) {
+		if (name.length < 3) continue;
+		const re = new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'giu');
+		for (const m of text.matchAll(re)) {
+			if (!found.some((f) => f.start <= m.index && m.index < f.end)) out.push({start: m.index, end: m.index + m[0].length, type: 'company', value: m[0]});
+		}
+	}
+	return out;
+}
+
 /**
  * The finds of the shapes: numbers with a check, fixed shapes, and details
  * that only count after their label.
  *
  * @param {string} text
- * @param {{dates?: boolean, urls?: boolean}} options
+ * @param {{dates?: boolean, urls?: boolean, companies?: boolean}} options
  * @returns {Finding[]}
  */
 function findShapes(text, options) {

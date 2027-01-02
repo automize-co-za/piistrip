@@ -235,6 +235,7 @@ function initStrip(pane, state) {
 	const q = (sel) => /** @type {HTMLElement} */ (pane.querySelector(sel));
 	const input = /** @type {HTMLTextAreaElement} */ (q('[data-ps-text]'));
 	const keyInput = /** @type {HTMLInputElement} */ (q('[data-ps-key-in]'));
+	const companies = /** @type {HTMLInputElement} */ (q('[data-ps-companies]'));
 	const errors = q('[data-ps-error]');
 	const review = q('[data-ps-review]');
 	state.render = () => renderReview(state, review);
@@ -270,7 +271,7 @@ function initStrip(pane, state) {
 		}
 		try {
 			state.text = input.value;
-			state.entities = await find(state.text);
+			state.entities = await find(state.text, {companies: companies.checked});
 			state.filter = '';
 			showErrors(errors, []);
 			state.render();

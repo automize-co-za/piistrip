@@ -2,10 +2,37 @@
 
 The newest release is first. Dates are year-month-day.
 
-## Not released yet
+## 0.3.3 (2027-01-02)
 
 - Both packages now carry their types: the Python package is marked as typed (`py.typed`), and the npm package has TypeScript type files, written from the code's own comments.
 - A code of conduct.
+- New: the last six EU countries, so every EU country now has an ID or tax number that is found.
+  - **Cyprus:** the tax number (eight digits and a check letter) by its check letter; an identity card number after its label.
+  - **Hungary:** a person's tax number after its label, when its check digit is right; the personal number and the health insurance (TAJ) number after their label.
+  - **Latvia:** the personal code, old style and new (starting 32), by its check digit.
+  - **Luxembourg:** the 13-digit identification number, by its two check digits.
+  - **Malta:** an identity card number after its label.
+  - **Slovenia:** the EMŠO by its check digit, and the tax number after its label. The same 13-digit number is used in Bosnia and Herzegovina, Montenegro, North Macedonia and Serbia, and is found there too.
+  - VAT numbers of every EU country are found by their country letters; before, 14 countries were.
+- The check digits of Japan, Thailand, Israel and Saudi Arabia were compared with outside sources, and their example numbers are now part of the tests. One change came of it: a Thai ID never starts with 0 or 9, so such a number is no longer taken.
+- The website's words about each law were read against the law's own text. Two were loose and are now exact: California counts a card or account number as sensitive only together with its access code, and the Swiss act asks for proportionate handling and for data to be destroyed once it is no longer needed. Each card now names the section it rests on.
+- **United States:** a driver's license number of Florida, Illinois, Maryland, Michigan, Minnesota, New Jersey or Wisconsin is found without a label: a letter and 11 to 14 digits, written solid or in the groups those states print. Other states' numbers are too short to tell from an order number and still need their label.
+- A card number is no longer "found" in the middle of a longer code (right after a letter). It was reported but never replaced there, which made the list of finds say more than the stripped text did.
+- Old-style Bitcoin addresses (starting 1 or 3) are found, by the checksum in their last four bytes. Before, only the newer `bc1` kind was.
+- Portugal: a number written right after "NIF" or "NIPC" is now taken as a tax number even when its check digit is wrong, for example a mistyped one. Before, such a number was left in the text, or taken as a phone number when it began with 0. After a looser word such as "contribuinte" the check digit must still be right.
+- Ireland: an address with no house number and no Eircode is found after a clue such as "lives in" or "moved to" ("lives in Ballymore, Co. Kildare"). Thanks to @SaltGardenia (#11).
+- Ireland: a short code such as `21-D-5` is no longer taken as a number plate; a plate needs three digits after the county. Thanks to @SaltGardenia (#9).
+- A driver's license number is found after the words a sentence uses ("My license is D1234567"), not only after a form's label. Thanks to @SaltGardenia (#12).
+- **Company names, when you ask.** A new switch, `companies` (`--companies` on the command line, a tick box on the website), takes out a company name that ends in a legal form: "Acme Holdings (Pty) Ltd", "Beta Inc.", "Gamma GmbH", "Delta B.V." and some 50 endings in all. Once a company is found that way, its name is also taken where it stands without the ending ("Acme Holdings"), under the same number. It is off unless you ask, because in most text the company is the point. A company that is only ever written without a legal ending is not found.
+- The accuracy figures in `bench/RESULTS.md` were measured again for this release. They are all but the same as for 0.3.2, with 75 fewer finds that the test set does not mark as personal.
+- **South Africa:** business numbers are found. POPIA protects companies as well as people, so these are personal information there.
+  - A company registration number (`2015/123456/07`) by its shape: a year, six digits and one of the 15 company-type codes SARS accepts. It has no check digit. Under the new label "Company number".
+  - A VAT number (ten digits starting with 4) after its label, when its check digit is right.
+  - An employer's PAYE, SDL and UIF numbers (7, L or U and nine digits) after their label, and SDL and UIF numbers also without one, when their check digit is right.
+  - An income tax number after "SARS tax number" or "belastingnommer", when its check digit is right. After "tax number" it was already found.
+  - The formats and the check digit ("modulus 10") are from SARS's own specifications, and SARS's example numbers are in the tests.
+- Fixed: four labels were also matched inside a longer word, so "He paid 1234567" gave an ID number ("id" in "paid"), "Meeting 4155550123" a tax number ("tin" in "meeting") and "Resort code 445566" a sort code. These labels must now start a word: a date of birth, a sort code, a plain ID number and a tax number.
+- Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
 - The website points to the sponsor's free tool for Word, Excel and PDF files, which piistrip itself does not open. Links to the sponsor say they came from piistrip, so visits can be counted there; the page itself still counts and sends nothing.
 - The website has a sitemap, and an address that does not exist now says so instead of showing the home page.
 - Four guides on the website: removing personal data before using ChatGPT, POPIA and AI, redacting PII in Python, and piistrip next to Presidio. The tests run every example they show. The guides hold no script.

@@ -1,6 +1,6 @@
 # Accuracy on public test sets
 
-piistrip 0.3.2. Run it yourself: the top of `bench/accuracy.py` says how to fetch the two test sets.
+piistrip 0.3.3. Run it yourself: the top of `bench/accuracy.py` says how to fetch the two test sets.
 
 A marked detail counts as found when piistrip's finds cover at least half of it, whatever label it got.
 piistrip runs as it comes: the switches for every date and every web address are off.
@@ -61,7 +61,7 @@ The first 1,500 documents of the test split of `gretelai/synthetic_pii_finance_m
 | Names | 2616 | 1439 | 55% |
 | First names | 81 | 46 | 57% |
 | Surnames | 55 | 12 | 22% |
-| Street addresses | 1128 | 686 | 61% |
+| Street addresses | 1128 | 687 | 61% |
 | Email addresses | 367 | 354 | 96% |
 | Phone numbers | 240 | 222 | 92% |
 | Dates of birth | 65 | 48 | 74% |
@@ -76,9 +76,9 @@ The first 1,500 documents of the test split of `gretelai/synthetic_pii_finance_m
 | GPS coordinates | 24 | 22 | 92% |
 | Passwords | 30 | 9 | 30% |
 | API keys | 20 | 8 | 40% |
-| **All of these** | **4940** | **3077** | **62%** |
+| **All of these** | **4940** | **3078** | **62%** |
 
-Of the 4,408 details piistrip took out, 3,562 (81%) were marked as personal in the test set.
+Of the 4,333 details piistrip took out, 3,556 (82%) were marked as personal in the test set.
 
 This set does not mark postcodes, tax and company numbers, vehicle numbers, or the address and phone number of a company. piistrip takes those out, and each one counts against this figure. Most of the rest are capitalised words in a form or contract that it took for a name.
 
@@ -86,7 +86,7 @@ This set does not mark postcodes, tax and company numbers, vehicle numbers, or t
 
 | Language | Marked | Found | Share found |
 |---|---:|---:|---:|
-| English | 2246 | 1724 | 77% |
+| English | 2246 | 1725 | 77% |
 | German | 549 | 294 | 54% |
 | Swedish | 482 | 221 | 46% |
 | Italian | 474 | 253 | 53% |
@@ -98,7 +98,7 @@ This set does not mark postcodes, tax and company numbers, vehicle numbers, or t
 
 | Kind | Marked in the test set | Taken out anyway | Share |
 |---|---:|---:|---:|
-| Dates | 2418 | 26 | 1% |
+| Dates | 2418 | 24 | 1% |
 | Companies | 1779 | 85 | 5% |
 | Times | 400 | 0 | 0% |
 | Dates with times | 14 | 0 | 0% |
@@ -106,7 +106,7 @@ This set does not mark postcodes, tax and company numbers, vehicle numbers, or t
 | Bank account numbers without a label | 50 | 6 | 12% |
 | PINs | 55 | 4 | 7% |
 | Card security codes | 40 | 16 | 40% |
-| Customer numbers | 52 | 9 | 17% |
-| Employee numbers | 46 | 22 | 48% |
+| Customer numbers | 52 | 7 | 13% |
+| Employee numbers | 46 | 19 | 41% |
 | User names | 14 | 2 | 14% |
 

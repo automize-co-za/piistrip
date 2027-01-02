@@ -30,7 +30,7 @@ from typing import Any, Callable, Optional
 
 from ._jsre import compile_js, one_space, split_ws, trim
 from ._rules import RULES
-from ._base import LABELS, Finding
+from ._base import LABELS, Finding, fill
 
 
 @dataclass
@@ -94,6 +94,14 @@ def _loose_key(v: str) -> str:
     return trim(one_space(_DOTS_COMMAS.sub(" ", v.lower())))
 
 
+_COMPANY_TAIL = compile_js(fill(RULES["patterns"]["company_tail"]))
+
+
+def _company_key(v: str) -> str:
+    # "Acme Holdings (Pty) Ltd" is "Acme Holdings": the legal ending does not count.
+    return _loose_key(_COMPANY_TAIL.sub("", v))
+
+
 def _as_written(v: str) -> str:
     # Every character counts, and so does its case.
     return v
@@ -104,6 +112,7 @@ _KEY_OF: dict[str, Callable[[str], str]] = {
     "phone": _phone_key,
     "name": _name_key,
     "address": _loose_key,
+    "company": _company_key,
     "email": str.lower,
     "dob": one_space,
     "date": one_space,

@@ -85,7 +85,7 @@ const stripped = await stripText('Dear Jennifer Martinez, call (312) 555-0180.')
 const back = restoreText(answer, stripped.key);
 
 // The same switches and word lists as the Python package:
-await stripText(text, null, {dates: true, urls: true, always: ['Project Kestrel'], never: ['Victoria Falls']});
+await stripText(text, null, {dates: true, urls: true, companies: true, always: ['Project Kestrel'], never: ['Victoria Falls']});
 ```
 
 The same rules as the Python package, for the browser and Node 20 or later.
@@ -97,6 +97,7 @@ strip_text(
     text,
     dates=True,                          # every date, not only a date of birth
     urls=True,                           # every web address
+    companies=True,                      # company names that end in a legal form
     always=["Project Kestrel", "Acme"],  # your own words: a client, a project, a product
     never=["Victoria Falls"],            # words to leave alone even when they look like a detail
 )
@@ -113,7 +114,7 @@ piistrip restore answer.txt --key key.json -o restored.txt
 
 Leave out the file to read from standard input, and `-o` to write to standard output. The key file is written so that only you can read it. On Windows a file is as private as its folder, so keep the key in a folder only you can read; the command says so when it writes one.
 
-`strip` also takes `--dates`, `--urls`, `--always words.txt` and `--never words.txt` (one word or phrase on each line).
+`strip` also takes `--dates`, `--urls`, `--companies`, `--always words.txt` and `--never words.txt` (one word or phrase on each line).
 
 ### In the browser
 
@@ -145,21 +146,21 @@ It covers files on your machine. Anything you type or paste into the chat itself
 
 | | Found by shape and check digit | Found from the words around them |
 |---|---|---|
-| **Everywhere** | Email addresses, phone numbers, bank card numbers, IBANs, the machine-readable lines of a passport or ID card, phone handset numbers (IMEI), Bitcoin (`bc1`) and Ethereum wallet addresses | Names, dates of birth, passport, tax and bank account numbers |
-| **United States** | Social Security numbers, taxpayer numbers (ITIN), employer numbers (EIN), bank routing numbers, prescriber (DEA) numbers, Medicare numbers, ZIP codes after a state, military mail addresses (APO, FPO) | Street addresses; driver's license and routing numbers; a masked Social Security number or its last four digits; Medicaid, policy, group, provider (NPI) and DEA numbers; medical record and member numbers; a card's last four digits and security code; usernames |
+| **Everywhere** | Email addresses, phone numbers, bank card numbers, IBANs, the machine-readable lines of a passport or ID card, phone handset numbers (IMEI), Bitcoin (old style and `bc1`) and Ethereum wallet addresses | Names, dates of birth, passport, tax and bank account numbers |
+| **United States** | Social Security numbers, taxpayer numbers (ITIN), employer numbers (EIN), bank routing numbers, prescriber (DEA) numbers, Medicare numbers, ZIP codes after a state, military mail addresses (APO, FPO), driver's license numbers of Florida, Illinois, Maryland, Michigan, Minnesota, New Jersey and Wisconsin | Street addresses; driver's license and routing numbers; a masked Social Security number or its last four digits; Medicaid, policy, group, provider (NPI) and DEA numbers; medical record and member numbers; a card's last four digits and security code; usernames |
 | **Asia and the Pacific** | Aadhaar numbers, Indian PAN, Chinese resident ID, Hong Kong ID, Singapore NRIC and FIN, South Korean resident number, Thai ID in its dashed shape, Japanese My Number written in three groups | Australian tax file, Medicare and business (ABN) numbers, Japanese My Number, New Zealand IRD number, Taiwanese ID, Thai ID |
 | **Canada, Latin America** | Canadian postal codes, Brazilian CPF and CNPJ, Chilean RUT, Mexican CURP and CLABE, Argentine CUIT and CUIL | Canadian social insurance numbers |
-| **Europe** | German tax ID, French social security number, Spanish DNI and NIE, Italian codice fiscale, Polish PESEL, Portuguese NIF, Swedish and Danish personal numbers, Belgian national number, Austrian insurance number, Czech and Slovak birth number, Estonian and Lithuanian personal code, Finnish identity code, Greek AMKA, Norwegian birth number, Romanian CNP, Turkish ID number, VAT numbers | Dutch BSN, Bulgarian EGN, Croatian OIB, Icelandic kennitala, driving licenses, street addresses in German, French, Spanish, Italian and Dutch shapes |
+| **Europe** | German tax ID, French social security number, Spanish DNI and NIE, Italian codice fiscale, Polish PESEL, Portuguese NIF, Swedish and Danish personal numbers, Belgian national number, Austrian insurance number, Czech and Slovak birth number, Estonian and Lithuanian personal code, Finnish identity code, Greek AMKA, Latvian personal code, Luxembourg identification number, Norwegian birth number, Romanian CNP, Slovenian EMŠO, Cypriot tax number, Turkish ID number, VAT numbers of every EU country | Dutch BSN, Bulgarian EGN, Croatian OIB, Hungarian tax, personal and health insurance (TAJ) numbers, Icelandic kennitala, Slovenian tax number, Cypriot and Maltese identity card numbers, driving licenses, street addresses in German, French, Spanish, Italian and Dutch shapes |
 | **Ireland** | PPS numbers, Eircodes, number plates | Addresses that end in a county or a Dublin district, driver numbers |
 | **Middle East** | Emirates ID | Israeli ID number, Saudi national ID and Iqama |
-| **South Africa** | ID numbers, number plates | Street addresses, post office boxes and private bags |
+| **South Africa** | ID numbers, number plates, company registration numbers, an employer's SDL and UIF numbers | Street addresses, post office boxes and private bags; VAT, PAYE and income tax numbers |
 | **Switzerland** | AHV / AVS numbers, company numbers (UID), health insurance card numbers, number plates | Passport and identity card numbers, addresses written street first ("Rue du Rhône 14, 1204 Genève"), post office boxes (Postfach, Case postale) |
 | **United Kingdom** | National Insurance and NHS numbers, postcodes, driving license numbers, number plates | Street addresses, sort codes |
 | **Places** | GPS coordinates | ZIP and postal codes, latitude and longitude after their label |
 | **Computers** | IP addresses (v4 and v6), MAC addresses | Passwords, API keys and tokens after their label |
 | **Secrets** | API keys and tokens of well-known services, private keys, passwords inside web addresses | |
 | **Vehicles** | VINs | Number plates after their label |
-| **Only when you ask** | Every date (`dates`), every web address (`urls`) | Your own words (`always`) |
+| **Only when you ask** | Every date (`dates`), every web address (`urls`), company names that end in a legal form such as (Pty) Ltd, Inc., LLC or GmbH (`companies`) | Your own words (`always`) |
 
 A number with a check digit is taken only when that digit is right. When a number passes the check of more than one country it is still taken: its label says what kind of number it is ("National ID"), not which country it is from. Short numbers that an order or phone number could pass by chance (for example those of Bulgaria, Croatia, Israel, Japan and Taiwan) are taken only after their label.
 
@@ -179,7 +180,7 @@ Three open-source tools take personal details out of text, and they work in diff
 | **Runs in a web page** | Yes: the npm package and the sealed website | No: it is a Python library and service | Not by itself: it needs a model runtime |
 | **Puts the details back** | Built in, from a key you keep | With its encrypt and decrypt steps, or code you write | Not its job: it finds and masks |
 | **A name with no clue around it** | Often missed | Better: the model reads the sentence | Best of the three: it reads context |
-| **Numbers with check digits** (Social Security, IBAN, national IDs) | Strong, for about 45 countries | Strong, for many countries | Eight broad kinds, no country IDs by name |
+| **Numbers with check digits** (Social Security, IBAN, national IDs) | Strong, for about 50 countries, with every EU country among them | Strong, for many countries | Eight broad kinds, no country IDs by name |
 | **Languages** | English first; German, French, Spanish, Italian, Dutch in part | Many, with a language model for each | Uneven across languages, by its own account |
 | **Beyond plain text** | No | Images and tables too | No |
 | **You can see why something was taken** | Yes: one rule in one file | Yes: each recognizer reports itself | No: a model's judgment |
@@ -286,7 +287,7 @@ A new check goes into both check files, with a case that uses it; then run `node
 
 Thank you to everyone who has made piistrip better:
 
-- [@SaltGardenia](https://github.com/SaltGardenia): the version-word fix for phone numbers, the Portuguese tax number, and finding the Windows key-file problem.
+- [@SaltGardenia](https://github.com/SaltGardenia): the version-word fix for phone numbers, the Portuguese tax number, Irish townland addresses and number plates, driver's licenses named in a sentence, and finding the Windows key-file problem.
 
 Your name goes here with your first merged pull request. [CONTRIBUTING.md](CONTRIBUTING.md) says how to start.
 
