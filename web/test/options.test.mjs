@@ -40,7 +40,7 @@ describe('options', () => {
 		['ca_sin', '130 692 544', '130 692 545'],
 		['au_tfn', '123 456 782', '123 456 783'],
 		['au_medicare', '2123 45670 1', '2123 45671 1'],
-		['verhoeff', '2341 2341 2340', '2341 2341 2341'],
+		['verhoeff', '2341 2341 2346', '2341 2341 2341'],
 		['vin', '1HGCM82633A004352', '1HGCM82633A004353'],
 	])('%s takes a good number and refuses the one next to it', (name, good, bad) => {
 		expect(CHECKS[name](good)).toBe(true);

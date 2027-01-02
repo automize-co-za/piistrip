@@ -6,6 +6,7 @@ The newest release is first. Dates are year-month-day.
 
 - Both packages now carry their types: the Python package is marked as typed (`py.typed`), and the npm package has TypeScript type files, written from the code's own comments.
 - A code of conduct.
+- Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
 
 ## 0.3.2 (2027-01-01)
 
