@@ -41,7 +41,7 @@ for (const name of Object.keys(parts)) {
 	if (name !== 'script-src' && !(name in MUST)) wrong.push('Unexpected part in the rule: ' + name);
 }
 
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 if (scripts.length !== 1) wrong.push(`The page must hold one script, found ${scripts.length}`);
 for (const [, attributes, code] of scripts) {
 	if (/\bsrc=/.test(attributes)) wrong.push('A script is loaded from a file');
@@ -56,9 +56,9 @@ for (const [, attributes, code] of scripts) {
  * @param {string} page
  */
 function checkLoads(name, page) {
-	const tags = page.replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<style\b[\s\S]*?<\/style>/g, '');
-	for (const [tag] of tags.matchAll(/<(?:link|img|iframe|source|video|audio|embed|object|script)\b[^>]*>/g)) {
-		const target = /\b(?:href|src|srcset|data)="([^"]*)"/.exec(tag)?.[1];
+	const tags = page.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+	for (const [tag] of tags.matchAll(/<(?:link|img|iframe|source|video|audio|embed|object|script)\b[^>]*>/gi)) {
+		const target = /\b(?:href|src|srcset|data)="([^"]*)"/i.exec(tag)?.[1];
 		if (target !== undefined && !target.startsWith('data:') && !/rel="canonical"/.test(tag)) wrong.push(`${name} loads a file: ` + tag.slice(0, 120));
 	}
 }
@@ -68,7 +68,7 @@ checkLoads('The page', html);
 for (const {slug} of GUIDES) {
 	const guide = readFileSync(new URL(slug + '.html', dist), 'utf8');
 	if (!guide.includes(`<meta http-equiv="Content-Security-Policy" content="${GUIDE_POLICY}">`)) wrong.push(slug + ' does not carry the rule for guides');
-	if (/<script\b|\son[a-z]+=/i.test(guide.replace(/<style\b[\s\S]*?<\/style>/g, ''))) wrong.push(slug + ' holds a script');
+	if (/<script\b|\son[a-z]+=/i.test(guide.replace(/<style\b[\s\S]*?<\/style>/gi, ''))) wrong.push(slug + ' holds a script');
 	checkLoads(slug, guide);
 }
 for (const [, target] of html.matchAll(/url\(\s*["']?([^"')]*)/g)) {

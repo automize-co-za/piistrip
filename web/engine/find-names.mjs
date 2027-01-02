@@ -13,7 +13,7 @@
  */
 
 
-import { NOT_NAMES, pattern, PLACES, RULES, spans, tailSpans, tester, fill } from './base.mjs';
+import { escapeRe, NOT_NAMES, pattern, PLACES, RULES, spans, tailSpans, tester, fill } from './base.mjs';
 import { nameKind, nameLikeness } from './names.mjs';
 
 /** @typedef {import('./base.mjs').Finding} Finding */
@@ -189,7 +189,7 @@ function emailNames(text) {
 	for (const m of text.matchAll(pattern('name_in_email'))) {
 		const [, a, b] = m;
 		if (!a || !b || !(sureFirst(a) || sureSurname(b))) continue;
-		out.push(...spans(text, new RegExp(`(?<![\\p{L}])${a}[ \\t]+${b}(?![\\p{L}])`, 'giu')));
+		out.push(...spans(text, new RegExp(`(?<![\\p{L}])${escapeRe(a)}[ \\t]+${escapeRe(b)}(?![\\p{L}])`, 'giu')));
 	}
 	return out;
 }

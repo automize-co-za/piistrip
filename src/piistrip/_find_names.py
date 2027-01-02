@@ -12,6 +12,7 @@ Kept line for line with web/engine/find-names.mjs.
 
 from __future__ import annotations
 
+import re
 from typing import Optional
 
 from ._base import NOT_NAMES, PLACES, Finding, Span, pattern, spans, tail_spans
@@ -155,7 +156,7 @@ def _email_names(text: str) -> list[Span]:
         a, b = m.group(1), m.group(2)
         if not (_sure_first(a) or _sure_surname(b)):
             continue
-        out.extend(spans(text, compile_js(r"(?<![\p{L}])" + a + r"[ \t]+" + b + r"(?![\p{L}])", True)))
+        out.extend(spans(text, compile_js(r"(?<![\p{L}])" + re.escape(a) + r"[ \t]+" + re.escape(b) + r"(?![\p{L}])", True)))
     return out
 
 

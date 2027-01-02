@@ -46,6 +46,18 @@ export function findAddresses(text) {
 }
 
 /**
+ * `line` without the commas, full stops and exclamation marks at its end.
+ * A loop, because the pattern for it (/[,.!]+$/) is slow on a long run of marks.
+ *
+ * @param {string} line
+ */
+export function withoutEndMarks(line) {
+	let end = line.length;
+	while (end > 0 && ',.!'.includes(line.charAt(end - 1))) end--;
+	return line.slice(0, end);
+}
+
+/**
  * The lines after "Address:" that are still the address: not past a line
  * that ends a sentence, and not a sign-off ("Kind regards") or what follows it.
  *
@@ -56,7 +68,7 @@ function withoutSignOff(value) {
 	let keep = 1;
 	while (keep < lines.length) {
 		const before = (lines[keep - 1] ?? '').trimEnd();
-		const line = (lines[keep] ?? '').trim().toLowerCase().replace(/[,.!]+$/, '');
+		const line = withoutEndMarks((lines[keep] ?? '').trim().toLowerCase());
 		if (before.endsWith('.') || SIGN_OFFS.includes(line)) break;
 		keep++;
 	}
