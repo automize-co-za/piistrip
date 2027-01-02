@@ -280,7 +280,7 @@ A new check goes into both check files, with a case that uses it; then run `node
 
 Thank you to everyone who has made piistrip better:
 
-- [@SaltGardenia](https://github.com/SaltGardenia): the version-word fix for phone numbers, the Portuguese tax number, and finding the Windows key-file problem.
+- [@SaltGardenia](https://github.com/SaltGardenia): the version-word fix for phone numbers, the Portuguese tax number, Irish townland addresses and number plates, driver's licenses named in a sentence, and finding the Windows key-file problem.
 
 Your name goes here with your first merged pull request. [CONTRIBUTING.md](CONTRIBUTING.md) says how to start.
 
