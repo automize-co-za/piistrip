@@ -85,7 +85,7 @@ const stripped = await stripText('Dear Jennifer Martinez, call (312) 555-0180.')
 const back = restoreText(answer, stripped.key);
 
 // The same switches and word lists as the Python package:
-await stripText(text, null, {dates: true, urls: true, always: ['Project Kestrel'], never: ['Victoria Falls']});
+await stripText(text, null, {dates: true, urls: true, companies: true, always: ['Project Kestrel'], never: ['Victoria Falls']});
 ```
 
 The same rules as the Python package, for the browser and Node 20 or later.
