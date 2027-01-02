@@ -77,6 +77,31 @@
    ]
   }
  },
+ "base58check": {
+  "good": [
+   "1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU7",
+   "3CSTcAx4TNqhJLwUYQbzaqhz1oYHsK5YbJ",
+   "111epkTAVXP4oSHiwit7zKEehfTF386W2"
+  ],
+  "bad": [
+   "1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU8",
+   "3AbCdEfGhJkLmNpQrStUvWxYz12345678"
+  ],
+  "by_hand": {
+   "good": [
+    "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy",
+    "111epkTAVXP4oSHiwit7zKEehfTF386W2"
+   ],
+   "bad": [
+    "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNb",
+    "mueS1ThB1jyWz1g4w8f65nZcJvrMvxE6vq",
+    "1111epkTAVXP4oSHiwit7zKEehfTF386W2",
+    "1A1zP1eP5QGefi2DMPTfTL5SLmv7Divf0a",
+    "2pJfYwopZzjjLZLTbC7vCztf7dzkKReqdKF"
+   ]
+  }
+ },
  "be_nn": {
   "good": [
    "85.07.30-033.28"

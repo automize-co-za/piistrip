@@ -5655,5 +5655,45 @@
    ]
   ],
   "stripped": "Florida [Driver's license 1] is the second card."
+ },
+ {
+  "text": "Send it to 1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU7 today.",
+  "findings": [
+   [
+    "wallet",
+    "1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU7"
+   ]
+  ],
+  "stripped": "Send it to [Crypto wallet 1] today."
+ },
+ {
+  "text": "The shared wallet 3CSTcAx4TNqhJLwUYQbzaqhz1oYHsK5YbJ holds the deposit.",
+  "findings": [
+   [
+    "wallet",
+    "3CSTcAx4TNqhJLwUYQbzaqhz1oYHsK5YbJ"
+   ]
+  ],
+  "stripped": "The shared wallet [Crypto wallet 1] holds the deposit."
+ },
+ {
+  "text": "Address 111epkTAVXP4oSHiwit7zKEehfTF386W2 starts with three ones.",
+  "findings": [
+   [
+    "wallet",
+    "111epkTAVXP4oSHiwit7zKEehfTF386W2"
+   ]
+  ],
+  "stripped": "Address [Crypto wallet 1] starts with three ones."
+ },
+ {
+  "text": "Token 1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU8 has a typo in it.",
+  "findings": [],
+  "stripped": "Token 1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU8 has a typo in it."
+ },
+ {
+  "text": "The code 3AbCdEfGhJkLmNpQrStUvWxYz12345678 is made up.",
+  "findings": [],
+  "stripped": "The code 3AbCdEfGhJkLmNpQrStUvWxYz12345678 is made up."
  }
 ]

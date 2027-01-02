@@ -11,6 +11,7 @@ Kept line for line with web/engine/checks.mjs.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Callable
 
@@ -606,6 +607,27 @@ def _bech32(v: str) -> bool:
     return check in (1, 0x2BC830A3)
 
 
+_BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
+def _base58check(v: str) -> bool:
+    # An old-style Bitcoin address, starting 1 or 3: 25 bytes written in base 58. The first byte says which kind (0 or 5),
+    # and the last four are the start of the SHA-256 of the SHA-256 of the other 21.
+    n = 0
+    for ch in v:
+        i = _BASE58.find(ch)
+        if i < 0:
+            return False
+        n = n * 58 + i
+    if n >> 200:
+        return False
+    raw = n.to_bytes(25, "big")
+    # Each leading 1 stands for one zero byte, no more and no fewer.
+    if raw[0] not in (0, 5) or len(v) - len(v.lstrip("1")) != len(raw) - len(raw.lstrip(b"\0")):
+        return False
+    return hashlib.sha256(hashlib.sha256(raw[:21]).digest()).digest()[:4] == raw[21:]
+
+
 def _si_emso(v: str) -> bool:
     # Slovenia (EMŠO), and the same number in the other countries that came out of Yugoslavia: thirteen digits opening with
     # the day, the month and a three-digit year; the first twelve weigh 7 down to 2, twice.
@@ -730,6 +752,7 @@ CHECKS: dict[str, Callable[[str], bool]] = {
     "nz_ird": _nz_ird,
     "us_routing": _us_routing,
     "bech32": _bech32,
+    "base58check": _base58check,
     "si_emso": _si_emso,
     "si_tax": _si_tax,
     "lu_id": _lu_id,

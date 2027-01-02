@@ -101,6 +101,69 @@ const VERHOEFF_P = [...'01234567891576283094580379614289160435279453126870428657
 const EIN_PREFIXES = new Set('01 02 03 04 05 06 10 11 12 13 14 15 16 20 21 22 23 24 25 26 27 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 71 72 73 74 75 76 77 80 81 82 83 84 85 86 87 88 90 91 92 93 94 95 98 99'.split(' '));
 
 const CY_ODD = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21];
+const BASE58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+
+// SHA-256's constants: the first 32 bits after the point of the square roots (8) and cube roots (64) of the first primes.
+/** @type {number[]} */
+const SHA_START = [];
+/** @type {number[]} */
+const SHA_ROUND = [];
+for (let n = 2; SHA_ROUND.length < 64; n++) {
+	let prime = true;
+	for (let f = 2; f * f <= n; f++) if (n % f === 0) prime = false;
+	if (!prime) continue;
+	if (SHA_START.length < 8) SHA_START.push(Math.floor((Math.sqrt(n) % 1) * 2 ** 32));
+	SHA_ROUND.push(Math.floor((Math.cbrt(n) % 1) * 2 ** 32));
+}
+
+/** @param {ArrayLike<number>} list @param {number} i */
+const at = (list, i) => list[i] ?? 0;
+/** @param {number} x @param {number} by */
+const rotate = (x, by) => (x >>> by) | (x << (32 - by));
+
+/**
+ * One 64-byte block of SHA-256: `w` holds the block's sixteen words and
+ * room for the 48 made from them; `hash` is changed in place.
+ *
+ * @param {Uint32Array} hash
+ * @param {Uint32Array} w
+ */
+function shaBlock(hash, w) {
+	for (let i = 16; i < 64; i++) {
+		const a = at(w, i - 15);
+		const b = at(w, i - 2);
+		w[i] = at(w, i - 16) + (rotate(a, 7) ^ rotate(a, 18) ^ (a >>> 3)) + at(w, i - 7) + (rotate(b, 17) ^ rotate(b, 19) ^ (b >>> 10));
+	}
+	let [a, b, c, d, e, f, g, h] = /** @type {[number, number, number, number, number, number, number, number]} */ (Array.from(hash));
+	for (let i = 0; i < 64; i++) {
+		const t1 = (h + (rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25)) + ((e & f) ^ (~e & g)) + at(SHA_ROUND, i) + at(w, i)) >>> 0;
+		const t2 = ((rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+		[h, g, f, e, d, c, b, a] = [g, f, e, (d + t1) >>> 0, c, b, a, (t1 + t2) >>> 0];
+	}
+	[a, b, c, d, e, f, g, h].forEach((x, i) => { hash[i] = at(hash, i) + x; });
+}
+
+/**
+ * The SHA-256 of some bytes, as 32 bytes. Written out here because a
+ * browser's own SHA-256 only answers later (it is async), and a check must
+ * answer at once.
+ *
+ * @param {number[]} bytes
+ * @returns {number[]}
+ */
+function sha256(bytes) {
+	const data = [...bytes, 0x80];
+	while (data.length % 64 !== 56) data.push(0);
+	const bits = bytes.length * 8;
+	data.push(0, 0, 0, 0, (bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+	const hash = Uint32Array.from(SHA_START);
+	const w = new Uint32Array(64);
+	for (let block = 0; block < data.length; block += 64) {
+		for (let i = 0; i < 16; i++) w[i] = (at(data, block + 4 * i) << 24) | (at(data, block + 4 * i + 1) << 16) | (at(data, block + 4 * i + 2) << 8) | at(data, block + 4 * i + 3);
+		shaBlock(hash, w);
+	}
+	return [...hash].flatMap((x) => [x >>> 24, (x >>> 16) & 255, (x >>> 8) & 255, x & 255]);
+}
 
 /** A day and a month that can be on a calendar. @param {number} day @param {number} month */
 const dayMonth = (day, month) => between(month, 1, 12) && between(day, 1, 31);
@@ -559,6 +622,30 @@ export const CHECKS = {
 			[0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3].forEach((mask, i) => { if ((top >> i) & 1) check ^= mask; });
 		}
 		return check === 1 || check === 0x2bc830a3;
+	},
+
+	// An old-style Bitcoin address, starting 1 or 3: 25 bytes written in base 58. The first byte says which kind (0 or 5),
+	// and the last four are the start of the SHA-256 of the SHA-256 of the other 21.
+	base58check: (v) => {
+		let n = 0n;
+		for (const ch of v) {
+			const i = BASE58.indexOf(ch);
+			if (i < 0) return false;
+			n = n * 58n + BigInt(i);
+		}
+		/** @type {number[]} */
+		const raw = [];
+		for (let i = 0; i < 25; i++) {
+			raw.unshift(Number(n & 255n));
+			n >>= 8n;
+		}
+		if (n !== 0n) return false;
+		// Each leading 1 stands for one zero byte, no more and no fewer.
+		const ones = v.length - v.replace(/^1+/, '').length;
+		const zeros = raw.findIndex((byte) => byte !== 0);
+		if ((raw[0] !== 0 && raw[0] !== 5) || ones !== zeros) return false;
+		const sum = sha256(sha256(raw.slice(0, 21)));
+		return [0, 1, 2, 3].every((i) => sum[i] === raw[21 + i]);
 	},
 
 	// Slovenia (EMŠO), and the same number in the other countries that came out of Yugoslavia: thirteen digits opening with
