@@ -744,7 +744,7 @@
     "0825551234"
    ]
   ],
-  "stripped": "[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; [Phone 1] not"
+  "stripped": "[Name 1] rang from [Phone 1]; [Name 1b] again; Smithson not; [Phone 1] not"
  },
  {
   "text": "[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; 0825551234 not",
@@ -785,7 +785,7 @@
     "Sipho"
    ]
   ],
-  "stripped": "Dear [Name 1]\nRe: [Name 1] and [Name 2], [Name 3]. Hi [Name 4]"
+  "stripped": "Dear [Name 1a]\nRe: [Name 1] and [Name 2], [Name 3]. Hi [Name 4]"
  },
  {
   "text": "Refilwe Mabaso",
@@ -969,7 +969,7 @@
     "Dlamini"
    ]
   ],
-  "stripped": "[Name 1] and [Name 1]; the van"
+  "stripped": "[Name 1] and [Name 1b]; the van"
  },
  {
   "text": "gives a place two details claim to the first and longer one",
@@ -1028,7 +1028,7 @@
     "a@b.co"
    ]
   ],
-  "stripped": "[Name 1], [Email 1], [Name 1]"
+  "stripped": "[Name 1], [Email 1], [Name 1b]"
  },
  {
   "text": "takes only whole entries, and only text, from a key file",
@@ -1158,7 +1158,7 @@
     "011 555 0000"
    ]
   ],
-  "stripped": "From: [Name 1]\nTo: [Name 2]\nCc: [Email 1]\n\nHi [Name 2], please call me on [Phone 1] or [Phone 2]."
+  "stripped": "From: [Name 1]\nTo: [Name 2]\nCc: [Email 1]\n\nHi [Name 2a], please call me on [Phone 1] or [Phone 2]."
  },
  {
   "text": "Name: JOHN SMITH\nID number: 8001015009087\nDate of birth: 1 January 1980\nAddress: 12 Long Street, Gardens, Cape Town, 8001\nEmail: john.smith@example.com",
@@ -2897,7 +2897,7 @@
     "Valentine S. Yermakov"
    ]
   ],
-  "stripped": "Directed by [Name 1] and starring [Name 1]."
+  "stripped": "Directed by [Name 1] and starring [Name 1b]."
  },
  {
   "text": "Me llamo Javier.",
@@ -6198,7 +6198,7 @@
     "Maria Lopez C"
    ]
   ],
-  "stripped": "Forward it to [Name 1] [Name 1] CC: Finance."
+  "stripped": "Forward it to [Name 1a] [Name 1b] CC: Finance."
  },
  {
   "text": "Veldt Mining (Proprietary) Limited and Kalahari Foods Pty Ltd supply Umgeni Power SOC Ltd.",
@@ -6695,5 +6695,71 @@
    ]
   ],
   "stripped": "[Company 1] and Invoice for [Company 2] were both filed."
+ },
+ {
+  "text": "Dan Johnson called. Johnson, Dan",
+  "findings": [
+   [
+    "name",
+    "Dan Johnson"
+   ],
+   [
+    "name",
+    "Johnson"
+   ],
+   [
+    "name",
+    "Dan"
+   ]
+  ],
+  "stripped": "[Name 1] called. [Name 1b], [Name 1a]"
+ },
+ {
+  "text": "Dear Dan Johnson,\nThank you, Dan. We will write to Mr Johnson next week.",
+  "findings": [
+   [
+    "name",
+    "Dan Johnson"
+   ],
+   [
+    "name",
+    "Johnson"
+   ]
+  ],
+  "stripped": "Dear [Name 1],\nThank you, [Name 1a]. We will write to Mr [Name 1b] next week."
+ },
+ {
+  "text": "Dan said yes. Dan Johnson called.",
+  "findings": [
+   [
+    "name",
+    "Dan Johnson"
+   ]
+  ],
+  "stripped": "[Name 1a] said yes. [Name 1] called."
+ },
+ {
+  "text": "Dan Johnson called. DAN said yes. dan agreed.",
+  "findings": [
+   [
+    "name",
+    "Dan Johnson"
+   ]
+  ],
+  "stripped": "[Name 1] called. [Name 1a] said yes. [Name 1a] agreed."
+ },
+ {
+  "text": "Dan Johnson and Dan Smith met Dan.",
+  "findings": [
+   [
+    "name",
+    "Dan Johnson"
+   ],
+   [
+    "name",
+    "Dan Smith"
+   ]
+  ],
+  "stripped": "[Name 1] and [Name 2] met Dan."
  }
 ]

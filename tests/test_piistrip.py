@@ -53,7 +53,7 @@ def test_the_same_detail_keeps_its_label_when_carrying_on_from_a_key():
 def test_a_find_that_is_not_accepted_stays_and_a_missed_one_can_be_added():
     text = "Dear Thabo Mokoena, the project is called Blue Heron."
     entities = find(text)
-    assert [e.values for e in entities] == [["Thabo Mokoena"]]
+    assert [e.values for e in entities] == [["Thabo Mokoena"], ["Thabo"], ["Mokoena"]]
     entities[0].accepted = False
     entities.append(manual_entity("name", "Blue Heron"))
     assert strip(text, entities).text == "Dear Thabo Mokoena, the project is called [Name 1]."
@@ -81,6 +81,70 @@ def test_two_ways_of_writing_a_detail_are_one_detail():
     assert key_of("phone", "+27 82 555 1234") == key_of("phone", "082 555 1234") == "0825551234"
     assert key_of("name", "Dlamini, Sipho") == key_of("name", "sipho  dlamini")
     assert key_of("sa_id", "800101 5009 087") == "8001015009087"
+
+
+def test_a_name_part_gets_a_linked_label_and_restores_exactly():
+    text = "Dear Dan Johnson,\nThank you, Dan. We will write to Mr Johnson next week."
+    stripped = strip_text(text)
+    assert stripped.text == "Dear [Name 1],\nThank you, [Name 1a]. We will write to Mr [Name 1b] next week."
+    names = {e["label"]: e for e in stripped.key["entries"] if e["type"] == "name"}
+    assert names["[Name 1a]"]["of"] == "[Name 1]"
+    assert names["[Name 1a]"]["values"] == ["Dan"]
+    assert names["[Name 1b]"]["values"] == ["Johnson"]
+    assert restore_text(stripped.text, json.loads(json.dumps(stripped.key))).text == text
+
+
+def test_reversed_name_parts_stay_linked_so_restore_is_exact():
+    text = "Dan Johnson called. Johnson, Dan"
+    stripped = strip_text(text)
+    assert stripped.text == "[Name 1] called. [Name 1b], [Name 1a]"
+    assert restore_text(stripped.text, stripped.key).text == text
+
+
+def test_a_name_part_before_the_full_name_still_belongs_to_it():
+    text = "Dan said yes. Dan Johnson called."
+    stripped = strip_text(text)
+    assert stripped.text == "[Name 1a] said yes. [Name 1] called."
+    assert restore_text(stripped.text, stripped.key).text == text
+
+
+def test_same_name_part_in_any_case_shares_one_linked_label():
+    stripped = strip_text("Dan Johnson called. DAN said yes. dan agreed.")
+    assert stripped.text == "[Name 1] called. [Name 1a] said yes. [Name 1a] agreed."
+    labels = [e["label"] for e in stripped.key["entries"] if e["type"] == "name"]
+    assert labels == ["[Name 1]", "[Name 1a]", "[Name 1b]"]
+
+
+def test_a_part_on_its_own_keeps_a_plain_label():
+    stripped = strip_text("Dear Thabo Mokoena, Thabo replied.")
+    assert stripped.text == "Dear [Name 1], [Name 1a] replied."
+    alone = strip_text("Thabo replied.")
+    assert alone.text == "[Name 1] replied."
+    assert [e["label"] for e in alone.key["entries"]] == ["[Name 1]"]
+
+
+def test_a_part_shared_by_two_people_is_left_alone():
+    text = "Dan Johnson and Dan Smith met Dan."
+    stripped = strip_text(text)
+    assert stripped.text == "[Name 1] and [Name 2] met Dan."
+    assert restore_text(stripped.text, stripped.key).text == text
+
+
+def test_a_key_from_before_linked_parts_still_restores():
+    old_key = {
+        "kind": "automize-pseudonym-key",
+        "version": 1,
+        "created": "2027-01-01T00:00:00.000Z",
+        "entries": [
+            {"label": "[Name 1]", "type": "name", "key": "dan johnson", "values": ["Dan Johnson", "Dan", "Johnson"]}
+        ],
+    }
+    back = restore_text("Dear [Name 1], thank you [Name 1].", json.loads(json.dumps(old_key)))
+    assert (back.text, back.unknown) == ("Dear Dan Johnson, thank you Dan Johnson.", [])
+    text = "Dear Dan Johnson, thank you Dan."
+    stripped = strip_text(text, json.loads(json.dumps(old_key)))
+    assert stripped.text == "Dear [Name 1], thank you [Name 1a]."
+    assert restore_text(stripped.text, stripped.key).text == text
 
 
 def test_a_header_says_what_a_column_holds():
