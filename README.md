@@ -15,7 +15,7 @@ No AI inside. Nothing is sent anywhere. No dependencies.</p>
 
 <p align="center"><a href="https://piistrip.com"><strong>Try it at piistrip.com</strong></a> · <a href="#quick-start">Quick start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#piistrip-presidio-or-privacy-filter">Compare</a> · <a href="#how-accurate-it-is">Accuracy</a> · <a href="#limits">Limits</a></p>
 
-<p align="center">Sponsored by <a href="https://automize.co.za">automize.co.za</a></p>
+<p align="center">Sponsored by <a href="https://automize.co.za/?utm_source=piistrip-readme&amp;utm_medium=referral&amp;utm_campaign=sponsor">automize.co.za</a></p>
 
 <p align="center">⭐ If piistrip is useful to you, a star helps other people find it.</p>
 
@@ -123,6 +123,10 @@ The page is **sealed**. It is one file with nothing left to load, and it carries
 
 It also shows the measured accuracy, the laws it is built for, and made-up examples for the USA, a developer log, Europe, Ireland, South Africa, Switzerland and the UK.
 
+### In ChatGPT, Claude, Gemini and Copilot
+
+A [browser extension](web/extension/README.md) asks before personal details you paste reach the chat, and can paste labels instead. It is not in the Chrome Web Store yet: build it from `web/extension/`.
+
 ### With Claude
 
 The repo is also a Claude Code plugin. In Claude Code, one line installs the skill:
@@ -167,7 +171,7 @@ Every rule lives in one file, `src/piistrip/rules.json`, which both versions rea
 
 Three open-source tools take personal details out of text, and they work in different ways. Pick by what you need.
 
-| | piistrip | [Presidio](https://github.com/microsoft/presidio) (Microsoft) | [Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter/) (OpenAI) |
+| | piistrip | [Presidio](https://github.com/data-privacy-stack/presidio) (started at Microsoft, now run by its community) | [Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter/) (OpenAI) |
 |---|---|---|---|
 | **How it finds details** | Fixed rules: patterns, check digits, word lists | Rules and check digits, plus a language model for names and places | A neural model that reads the whole text |
 | **AI model inside** | No | Yes, for names and places | Yes: it is the model |
@@ -200,7 +204,7 @@ Using piistrip does not by itself make you compliant, and this is not legal advi
 
 ## How accurate it is
 
-Measured on two public test sets. The first is the one Microsoft's Presidio project publishes (1,500 made-up English sentences with every personal detail marked):
+Measured on two public test sets. The first is the one the Presidio project publishes (1,500 made-up English sentences with every personal detail marked):
 
 | | 0.1.0 | 0.2.0 | 0.2.1 | 0.3.0 |
 |---|---:|---:|---:|---:|
@@ -222,7 +226,7 @@ Names and addresses are the weak spot, and languages other than English are weak
 
 - **It does not find everything.** No tool does. A name it does not know, or an address written an unusual way, can be missed. Always read the stripped text before you send it. You are responsible for what you send.
 - **Stripped text is not anonymous.** It is pseudonymized: whoever holds the key can put the details back, so under laws such as the GDPR it is still personal data in your hands. A rare job title or an exact salary can also point to a person.
-- **Text only.** It does not open Word, Excel or PDF files.
+- **Text only.** It does not open Word, Excel or PDF files. Our sponsor has a [free page for those](https://automize.co.za/strip-personal-data?utm_source=piistrip-readme&utm_medium=referral&utm_campaign=files) that also works in your browser.
 - **A name with no clue around it can be missed.** "Michael said yes" is found because the lists are sure "Michael" is a first name. "Jordan said yes" stays, because Jordan is also a place. A surname on its own, or a first name that is also an everyday word, stays too. There is no AI model guessing; that is on purpose.
 - **English first.** German, French, Spanish, Italian and Dutch titles, greetings, sign-offs, street shapes and ID numbers are covered; other languages are not yet.
 
@@ -233,6 +237,8 @@ Names and addresses are the weak spot, and languages other than English are weak
 | `src/piistrip/` | The Python package |
 | `tests/` | Its tests |
 | `web/` | The website, and the same rules written for the browser (`web/engine/`) |
+| `web/extension/` | The Chrome extension: asks before you paste personal details into an AI chat |
+| `web/pages/` | The website's guides; the tests run every example in them |
 | `src/piistrip/rules.json` | Every rule, written once: both versions read it |
 | `cases/` | Shared test cases and check values: both versions must give these answers, so they cannot drift apart |
 | `bench/` | The accuracy measure and its results |

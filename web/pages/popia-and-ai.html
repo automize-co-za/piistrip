@@ -1,0 +1,56 @@
+			<p class="guide-lead">POPIA does not ban AI chats. It does make you responsible for what goes into one. If the text names a client, you need a reason to share that detail, a contract that protects it, and a lawful way to send it abroad. The simplest answer is often not to send the detail at all.</p>
+			<p>This is a plain-English summary, not legal advice. Links go to the text of each section.</p>
+
+			<h2>The sections that matter</h2>
+			<dl>
+				<dt><a href="https://popia.co.za/section-10-minimality/" rel="noopener">Section 10</a>: send no more than the job needs</dt>
+				<dd>Personal information may be processed only if it is "adequate, relevant and not excessive" for the purpose. An AI can rewrite a letter of demand without knowing your client's ID number.</dd>
+				<dt><a href="https://popia.co.za/section-19-security-measures-on-integrity-and-confidentiality-of-personal-information/" rel="noopener">Section 19</a>: take reasonable safeguards</dt>
+				<dd>You must take "appropriate, reasonable technical and organisational measures" to keep personal information safe. That includes finding the foreseeable risks. Staff pasting client details into a chat is one.</dd>
+				<dt><a href="https://popia.co.za/section-21-security-measures-regarding-information-processed-by-operator/" rel="noopener">Section 21</a>: have a written contract with your operator</dt>
+				<dd>An operator is someone who processes personal information for you. You need a written contract that makes them keep section 19's safeguards. Check whether your AI provider's terms give you one. A staff member's personal account is unlikely to.</dd>
+				<dt><a href="https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/" rel="noopener">Section 72</a>: sending it out of the country</dt>
+				<dd>You may not send personal information to a third party in another country unless one of five grounds applies. They include the person's consent, and a law or binding agreement that protects the information much as POPIA does. Many AI services run outside South Africa.</dd>
+				<dt><a href="https://popia.co.za/section-26-prohibition-on-processing-of-special-personal-information/" rel="noopener">Section 26</a>: special personal information</dt>
+				<dd>Health, race, religion, trade union membership, biometrics and criminal behaviour have stricter rules. Leave them out unless you have taken advice.</dd>
+			</dl>
+
+			<h2>Companies count too</h2>
+			<p>POPIA differs from the GDPR here: <a href="https://popia.co.za/section-1-definitions/" rel="noopener">its definition</a> also covers, "where it is applicable", an existing company or other juristic person. So a client's company details can be personal information. piistrip does not look for company names by itself. Add them under "Something was missed".</p>
+
+			<h2>A worked example</h2>
+			<p>You want a firmer version of this message. The details are made up.</p>
+			<pre data-example="popia">Dear Sipho Dlamini,
+
+Thank you for your FICA documents. Please confirm these details:
+
+ID number: 8001015009087
+Cell: 082 555 0143
+Email: sipho.dlamini@example.co.za
+Address: 14 Protea Road, Claremont, Cape Town, 7708
+
+The account of Karoo Traders (Pty) Ltd is 60 days overdue.</pre>
+			<p>piistrip makes this of it:</p>
+			<pre data-result="popia">Dear [Name 1],
+
+Thank you for your FICA documents. Please confirm these details:
+
+ID number: [SA ID 1]
+Cell: [Phone 1]
+Email: [Email 1]
+Address: [Address 1]
+
+The account of Karoo Traders (Pty) Ltd is 60 days overdue.</pre>
+			<p>The company name is still there. That is why you read the text before you send it, and add what was missed.</p>
+
+			<h2>Does stripping take the text out of POPIA?</h2>
+			<p>Do not assume so. <a href="https://popia.co.za/section-6-exclusions/" rel="noopener">Section 6</a> excludes information that has been de-identified "to the extent that it cannot be re-identified again". You hold a key that puts the details back, so in your hands it can be. What stripping does is cut down what the AI provider receives, which is what sections 10 and 19 ask of you.</p>
+
+			<h2>A rule your team can follow</h2>
+			<ol>
+				<li>Use only AI accounts the company has approved, with terms someone has read.</li>
+				<li>Strip client details before pasting. Keep the key on your own computer.</li>
+				<li>Read the stripped text. Take out company names and anything that still points to one person.</li>
+				<li>Never paste health, biometric or criminal information.</li>
+			</ol>
+			<p>For Word, Excel and PDF files, our sponsor Automize, a South African company, has <a href="https://automize.co.za/strip-personal-data?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=guide-popia" rel="noopener">a free page that also works in your browser</a>.</p>

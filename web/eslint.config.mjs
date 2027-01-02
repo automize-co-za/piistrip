@@ -7,10 +7,10 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-	{ignores: ['dist/**', 'node_modules/**']},
+	{ignores: ['dist/**', 'dist-extension/**', 'node_modules/**']},
 	js.configs.recommended,
 	{
-		languageOptions: {ecmaVersion: 2025, sourceType: 'module', globals: {...globals.browser, ...globals.node}},
+		languageOptions: {ecmaVersion: 2025, sourceType: 'module', globals: {...globals.browser, ...globals.webextensions, ...globals.node}},
 		rules: {
 			// A function with more than ten ways through it is hard to test: split it.
 			complexity: ['error', 10],

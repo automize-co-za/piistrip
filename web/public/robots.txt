@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://piistrip.com/sitemap.xml

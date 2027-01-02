@@ -10,7 +10,7 @@
 		"lib": ["es2023", "dom", "dom.iterable"],
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
-		"types": ["vite/client", "node"]
+		"types": ["vite/client", "node", "chrome"]
 	},
-	"include": ["engine/*.mjs", "app.mjs", "samples.mjs"]
+	"include": ["engine/*.mjs", "app.mjs", "samples.mjs", "extension/*.mjs"]
 }
