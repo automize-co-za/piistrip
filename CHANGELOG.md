@@ -7,7 +7,7 @@ The newest release is first. Dates are year-month-day.
 - From the first code scan (CodeQL):
   - A step that takes the commas, full stops and exclamation marks off the end of an address line used a pattern that is slow on a very long run of them. It is a plain loop now. No normal text reached the slow case; the fix closes the door.
   - The name parts taken from an email address are escaped before they go into a pattern. They could only ever be letters, so nothing changes in what is found.
-  - The check that the built website is sealed now reads tags in any letter case. Before, it would have passed a page with a `<SCRIPT>` tag in capitals. The browser's own rule would still have blocked such a script.
+  - The check that the built website is sealed now reads tags in any letter case, and an end tag written with a space in it (`</script >`). Before, it would have passed a page with a `<SCRIPT>` tag in capitals. The browser's own rule would still have blocked such a script.
 - The weekly security grade is no longer posted into the code-scanning list, which is kept for findings about the code.
 
 ## 0.3.4 (2027-01-02)
