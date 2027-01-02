@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "piistrip"
-version = "0.3.4"
+version = "0.3.5"
 description = "Take the personal details out of text, and put them back later from a key. No other packages, and nothing is sent anywhere."
 readme = "README.md"
 license = "MIT"

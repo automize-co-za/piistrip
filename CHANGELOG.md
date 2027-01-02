@@ -2,8 +2,13 @@
 
 The newest release is first. Dates are year-month-day.
 
-## Not released yet
+## 0.3.5 (2027-01-02)
 
+- Fixed, with company names switched on: a company could be left in the text.
+  - "Jennifer Martinez of Stel-Tech (Pty) Ltd" and "The Director of Stel-Tech (Pty) Ltd" were taken as one long company name, so "Stel-Tech" written again later stayed. A person found as a name, or a role such as "Director", "Manager" or "Invoice", is no longer part of the company in front of "of" or "for". After "and" only a person is cut off ("between Jennifer Martinez and Stel-Tech (Pty) Ltd"), and not before "Sons" or "Co". "Bank of Springfield Ltd" is still one name.
+  - The person in such a phrase now gets a label of their own.
+- Fixed, both versions, with or without the switch: where two finds overlap, the longer one is now replaced. Before, a person's surname inside a longer find was replaced first and the rest stayed ("Martinez Holdings Ltd paid Jennifer Martinez" became "[Name 1] Holdings Ltd paid [Name 1]").
+- The made-up-text tests have a fourth rule: whatever is found is gone from the stripped text.
 - From the first code scan (CodeQL):
   - A step that takes the commas, full stops and exclamation marks off the end of an address line used a pattern that is slow on a very long run of them. It is a plain loop now. No normal text reached the slow case; the fix closes the door.
   - The name parts taken from an email address are escaped before they go into a pattern. They could only ever be letters, so nothing changes in what is found.
