@@ -28,7 +28,8 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@latest
+      # A fixed npm, not "the newest": this job may publish. Raise it by hand.
+      - run: npm install -g npm@12.2.3
       - run: npm ci
         working-directory: web
       - run: npm test

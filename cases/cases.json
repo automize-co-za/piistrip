@@ -754,7 +754,7 @@
     "0825551234"
    ]
   ],
-  "stripped": "[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; [Phone 1] not"
+  "stripped": "[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; [Phone 2] not"
  },
  {
   "text": "gives a first name found alone the label of the one full name it is part of",
@@ -6485,5 +6485,54 @@
    ]
   ],
   "stripped": "[Company 1] is due, so [Company 1] will pay."
+ },
+ {
+  "text": "See [Name 1] and Jennifer Martinez.",
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ]
+  ],
+  "stripped": "See [Name 1] and [Name 2]."
+ },
+ {
+  "text": "Dear Jennifer Martinez, [US SSN 1] and [US SSN 2] are old labels; 536-22-8726 is new.",
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "us_ssn",
+    "536-22-8726"
+   ]
+  ],
+  "stripped": "Dear [Name 1], [US SSN 1] and [US SSN 2] are old labels; [US SSN 3] is new."
+ },
+ {
+  "text": "Stel-Tech (Pty) Ltd signed. Later Stel-Tech paid A/B Foods Ltd, and A/B Foods thanked them.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Stel-Tech"
+   ],
+   [
+    "company",
+    "B Foods Ltd"
+   ],
+   [
+    "company",
+    "B Foods"
+   ]
+  ],
+  "stripped": "[Company 1] signed. Later [Company 1] paid A/[Company 2], and A/[Company 2] thanked them."
  }
 ]

@@ -105,7 +105,7 @@ function companyMentions(text, shapes) {
 	const out = [];
 	for (const name of new Set(found.map((f) => f.value.replace(COMPANY_TAIL, '')))) {
 		if (name.length < 3) continue;
-		const re = new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'giu');
+		const re = new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'giu');
 		for (const m of text.matchAll(re)) {
 			if (!found.some((f) => f.start <= m.index && m.index < f.end)) out.push({start: m.index, end: m.index + m[0].length, type: 'company', value: m[0]});
 		}
