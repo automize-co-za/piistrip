@@ -4926,12 +4926,7 @@
  },
  {
   "text": "The hash 0x52908400098527886E0F7030069857D2E4169EE is one short.",
-  "findings": [
-   [
-    "card",
-    "52908400098527886"
-   ]
-  ],
+  "findings": [],
   "stripped": "The hash 0x52908400098527886E0F7030069857D2E4169EE is one short."
  },
  {
@@ -5535,5 +5530,130 @@
   "text": "Seat MT12 and gate SI5 are close, and CZ1234 is a flight.",
   "findings": [],
   "stripped": "Seat MT12 and gate SI5 are close, and CZ1234 is a flight."
+ },
+ {
+  "text": "In Florida she showed M625-481-79-203-0 at the counter.",
+  "findings": [
+   [
+    "licence",
+    "M625-481-79-203-0"
+   ]
+  ],
+  "stripped": "In Florida she showed [Driver's license 1] at the counter."
+ },
+ {
+  "text": "Illinois: K530-4417-9026 on file.",
+  "findings": [
+   [
+    "licence",
+    "K530-4417-9026"
+   ]
+  ],
+  "stripped": "Illinois: [Driver's license 1] on file."
+ },
+ {
+  "text": "Wisconsin J525-4209-0465-07 expired in March.",
+  "findings": [
+   [
+    "licence",
+    "J525-4209-0465-07"
+   ]
+  ],
+  "stripped": "Wisconsin [Driver's license 1] expired in March."
+ },
+ {
+  "text": "Maryland S-514-778-616-977 was scanned.",
+  "findings": [
+   [
+    "licence",
+    "S-514-778-616-977"
+   ]
+  ],
+  "stripped": "Maryland [Driver's license 1] was scanned."
+ },
+ {
+  "text": "Michigan B 450 621 870 334 is suspended.",
+  "findings": [
+   [
+    "licence",
+    "B 450 621 870 334"
+   ]
+  ],
+  "stripped": "Michigan [Driver's license 1] is suspended."
+ },
+ {
+  "text": "Minnesota T512-040-915-660 was renewed.",
+  "findings": [
+   [
+    "licence",
+    "T512-040-915-660"
+   ]
+  ],
+  "stripped": "Minnesota [Driver's license 1] was renewed."
+ },
+ {
+  "text": "New Jersey D6101 40706 02415 is valid.",
+  "findings": [
+   [
+    "licence",
+    "D6101 40706 02415"
+   ]
+  ],
+  "stripped": "New Jersey [Driver's license 1] is valid."
+ },
+ {
+  "text": "The clerk typed W2031557301284 twice.",
+  "findings": [
+   [
+    "licence",
+    "W2031557301284"
+   ]
+  ],
+  "stripped": "The clerk typed [Driver's license 1] twice."
+ },
+ {
+  "text": "Flight A320 1200 1300 lands late.",
+  "findings": [],
+  "stripped": "Flight A320 1200 1300 lands late."
+ },
+ {
+  "text": "Model B1234567890 ships Monday.",
+  "findings": [],
+  "stripped": "Model B1234567890 ships Monday."
+ },
+ {
+  "text": "Part A123-4567 is in bin 8901.",
+  "findings": [],
+  "stripped": "Part A123-4567 is in bin 8901."
+ },
+ {
+  "text": "Bus K 100 200 runs every 30 minutes.",
+  "findings": [],
+  "stripped": "Bus K 100 200 runs every 30 minutes."
+ },
+ {
+  "text": "Paid with X4111111111111111 today.",
+  "findings": [],
+  "stripped": "Paid with X4111111111111111 today."
+ },
+ {
+  "text": "Paid with card_4111111111111111 today.",
+  "findings": [
+   [
+    "card",
+    "4111111111111111"
+   ]
+  ],
+  "stripped": "Paid with card_[Card 1] today."
+ },
+ {
+  "text": "Florida R300-114-65-820-2 is the second card.",
+  "findings": [
+   [
+    "licence",
+    "R300-114-65-820-2"
+   ]
+  ],
+  "stripped": "Florida [Driver's license 1] is the second card."
  }
 ]
