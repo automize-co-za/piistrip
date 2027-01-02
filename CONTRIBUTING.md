@@ -5,7 +5,7 @@ Thank you for helping. This page says how the code is laid out, what a change ne
 ## Three promises that do not bend
 
 1. **No AI inside.** Detection is patterns, check digits and word lists. No model, however small.
-2. **Nothing leaves the machine.** No network code in either package. The website stays sealed: one file, `default-src 'none'` and `connect-src 'none'`, with no analytics and nothing loaded from anywhere. `npm run build` checks it (`web/scripts/check-seal.mjs`).
+2. **Nothing leaves the machine.** No network code in either package or in the browser extension (`web/scripts/build-extension.mjs` checks what it builds). The website stays sealed: one file, `default-src 'none'` and `connect-src 'none'`, with no analytics and nothing loaded from anywhere. `npm run build` checks it (`web/scripts/check-seal.mjs`).
 3. **No dependencies.** The Python package and the npm package use nothing but their language.
 
 A change that breaks one of these will be declined, however useful.
@@ -51,6 +51,8 @@ git diff ../cases/cases.json      # read every change: did an old case move?
 .venv/bin/pytest --cov && .venv/bin/ruff check src tests bench && .venv/bin/mypy
 cd web && npm run lint && npm run types && npm run coverage && npm run build
 ```
+
+For a change to the extension (`web/extension/`), or to the rules it uses: `npx playwright install chromium` once, then `npm run extension && npm run test:extension`.
 
 The same runs on every pull request, and it must be green to merge.
 

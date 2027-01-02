@@ -9,6 +9,7 @@ The newest release is first. Dates are year-month-day.
 - The website points to the sponsor's free tool for Word, Excel and PDF files, which piistrip itself does not open. Links to the sponsor say they came from piistrip, so visits can be counted there; the page itself still counts and sends nothing.
 - The website has a sitemap, and an address that does not exist now says so instead of showing the home page.
 - Four guides on the website: removing personal data before using ChatGPT, POPIA and AI, redacting PII in Python, and piistrip next to Presidio. The tests run every example they show. The guides hold no script.
+- New: a browser extension (`web/extension/`) for Chrome. When you paste personal details into ChatGPT, Claude, Gemini or Copilot, it asks first, and can paste labels instead. Its button puts the details back in the answer. Not in the Chrome Web Store yet.
 
 ## 0.3.2 (2027-01-01)
 

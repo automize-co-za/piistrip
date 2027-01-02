@@ -123,6 +123,10 @@ The page is **sealed**. It is one file with nothing left to load, and it carries
 
 It also shows the measured accuracy, the laws it is built for, and made-up examples for the USA, a developer log, Europe, Ireland, South Africa, Switzerland and the UK.
 
+### In ChatGPT, Claude, Gemini and Copilot
+
+A [browser extension](web/extension/README.md) asks before personal details you paste reach the chat, and can paste labels instead. It is not in the Chrome Web Store yet: build it from `web/extension/`.
+
 ### With Claude
 
 The repo is also a Claude Code plugin. In Claude Code, one line installs the skill:
@@ -233,6 +237,7 @@ Names and addresses are the weak spot, and languages other than English are weak
 | `src/piistrip/` | The Python package |
 | `tests/` | Its tests |
 | `web/` | The website, and the same rules written for the browser (`web/engine/`) |
+| `web/extension/` | The Chrome extension: asks before you paste personal details into an AI chat |
 | `web/pages/` | The website's guides; the tests run every example in them |
 | `src/piistrip/rules.json` | Every rule, written once: both versions read it |
 | `cases/` | Shared test cases and check values: both versions must give these answers, so they cannot drift apart |
