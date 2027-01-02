@@ -10,7 +10,6 @@ Kept line for line with web/engine/find-addresses.mjs.
 
 from __future__ import annotations
 
-import re
 
 from ._base import SIGN_OFFS, Finding, fill, pattern, spans, tail_spans
 from ._jsre import compile_js, trim, trim_end
@@ -20,7 +19,6 @@ from ._rules import RULES
 _EUROPEAN = [compile_js(fill(shape["pattern"])) for shape in RULES["address_shapes"]]
 _UK_POSTCODE = compile_js(fill(RULES["uk_postcode"]))
 _SPACE_DOTS_END = compile_js(r"[\s.]+$")
-_END_MARKS = re.compile(r"[,.!]+\Z")
 
 
 def find_addresses(text: str) -> list[Finding]:
@@ -49,7 +47,7 @@ def _without_sign_off(value: str) -> str:
     keep = 1
     while keep < len(lines):
         before = trim_end(lines[keep - 1])
-        line = _END_MARKS.sub("", trim(lines[keep]).lower())
+        line = trim(lines[keep]).lower().rstrip(",.!")  # no pattern here: one with "+$" is slow on a long run of marks
         if before.endswith(".") or line in SIGN_OFFS:
             break
         keep += 1

@@ -11,11 +11,12 @@ No AI inside. Nothing is sent anywhere. No dependencies.</p>
 <img alt="Node 20 or newer" src="https://img.shields.io/badge/node-20%2B-blue">
 <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-brightgreen">
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/automize-co-za/piistrip"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/automize-co-za/piistrip/badge"></a>
 </p>
 
 <p align="center"><a href="https://piistrip.com"><strong>Try it at piistrip.com</strong></a> · <a href="#quick-start">Quick start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#piistrip-presidio-or-privacy-filter">Compare</a> · <a href="#how-accurate-it-is">Accuracy</a> · <a href="#limits">Limits</a></p>
 
-<p align="center">Sponsored by <a href="https://automize.co.za">automize.co.za</a></p>
+<p align="center">Sponsored by <a href="https://automize.co.za/?utm_source=piistrip-readme&amp;utm_medium=referral&amp;utm_campaign=sponsor">automize.co.za</a></p>
 
 <p align="center">⭐ If piistrip is useful to you, a star helps other people find it.</p>
 
@@ -85,7 +86,7 @@ const stripped = await stripText('Dear Jennifer Martinez, call (312) 555-0180.')
 const back = restoreText(answer, stripped.key);
 
 // The same switches and word lists as the Python package:
-await stripText(text, null, {dates: true, urls: true, always: ['Project Kestrel'], never: ['Victoria Falls']});
+await stripText(text, null, {dates: true, urls: true, companies: true, always: ['Project Kestrel'], never: ['Victoria Falls']});
 ```
 
 The same rules as the Python package, for the browser and Node 20 or later.
@@ -97,6 +98,7 @@ strip_text(
     text,
     dates=True,                          # every date, not only a date of birth
     urls=True,                           # every web address
+    companies=True,                      # company names that end in a legal form
     always=["Project Kestrel", "Acme"],  # your own words: a client, a project, a product
     never=["Victoria Falls"],            # words to leave alone even when they look like a detail
 )
@@ -113,7 +115,7 @@ piistrip restore answer.txt --key key.json -o restored.txt
 
 Leave out the file to read from standard input, and `-o` to write to standard output. The key file is written so that only you can read it. On Windows a file is as private as its folder, so keep the key in a folder only you can read; the command says so when it writes one.
 
-`strip` also takes `--dates`, `--urls`, `--always words.txt` and `--never words.txt` (one word or phrase on each line).
+`strip` also takes `--dates`, `--urls`, `--companies`, `--always words.txt` and `--never words.txt` (one word or phrase on each line).
 
 ### In the browser
 
@@ -122,6 +124,10 @@ Leave out the file to read from standard input, and `-o` to write to standard ou
 The page is **sealed**. It is one file with nothing left to load, and it carries `Content-Security-Policy: default-src 'none'; connect-src 'none'`, so your browser refuses any request the page tries to make and any file it tries to load, from its own site too. [How the seal works](docs/how-the-seal-works.md) explains it, with its limits. You do not have to take anyone's word for it. Open the developer tools, go to the Network tab, and strip some text: nothing goes out. Or load the page, switch off your internet, and use it.
 
 It also shows the measured accuracy, the laws it is built for, and made-up examples for the USA, a developer log, Europe, Ireland, South Africa, Switzerland and the UK.
+
+### In ChatGPT, Claude, Gemini and Copilot
+
+A [browser extension](web/extension/README.md) asks before personal details you paste reach the chat, and can paste labels instead. It is not in the Chrome Web Store yet: build it from `web/extension/`.
 
 ### With Claude
 
@@ -141,21 +147,21 @@ It covers files on your machine. Anything you type or paste into the chat itself
 
 | | Found by shape and check digit | Found from the words around them |
 |---|---|---|
-| **Everywhere** | Email addresses, phone numbers, bank card numbers, IBANs, the machine-readable lines of a passport or ID card, phone handset numbers (IMEI), Bitcoin (`bc1`) and Ethereum wallet addresses | Names, dates of birth, passport, tax and bank account numbers |
-| **United States** | Social Security numbers, taxpayer numbers (ITIN), employer numbers (EIN), bank routing numbers, prescriber (DEA) numbers, Medicare numbers, ZIP codes after a state, military mail addresses (APO, FPO) | Street addresses; driver's license and routing numbers; a masked Social Security number or its last four digits; Medicaid, policy, group, provider (NPI) and DEA numbers; medical record and member numbers; a card's last four digits and security code; usernames |
+| **Everywhere** | Email addresses, phone numbers, bank card numbers, IBANs, the machine-readable lines of a passport or ID card, phone handset numbers (IMEI), Bitcoin (old style and `bc1`) and Ethereum wallet addresses | Names, dates of birth, passport, tax and bank account numbers |
+| **United States** | Social Security numbers, taxpayer numbers (ITIN), employer numbers (EIN), bank routing numbers, prescriber (DEA) numbers, Medicare numbers, ZIP codes after a state, military mail addresses (APO, FPO), driver's license numbers of Florida, Illinois, Maryland, Michigan, Minnesota, New Jersey and Wisconsin | Street addresses; driver's license and routing numbers; a masked Social Security number or its last four digits; Medicaid, policy, group, provider (NPI) and DEA numbers; medical record and member numbers; a card's last four digits and security code; usernames |
 | **Asia and the Pacific** | Aadhaar numbers, Indian PAN, Chinese resident ID, Hong Kong ID, Singapore NRIC and FIN, South Korean resident number, Thai ID in its dashed shape, Japanese My Number written in three groups | Australian tax file, Medicare and business (ABN) numbers, Japanese My Number, New Zealand IRD number, Taiwanese ID, Thai ID |
 | **Canada, Latin America** | Canadian postal codes, Brazilian CPF and CNPJ, Chilean RUT, Mexican CURP and CLABE, Argentine CUIT and CUIL | Canadian social insurance numbers |
-| **Europe** | German tax ID, French social security number, Spanish DNI and NIE, Italian codice fiscale, Polish PESEL, Portuguese NIF, Swedish and Danish personal numbers, Belgian national number, Austrian insurance number, Czech and Slovak birth number, Estonian and Lithuanian personal code, Finnish identity code, Greek AMKA, Norwegian birth number, Romanian CNP, Turkish ID number, VAT numbers | Dutch BSN, Bulgarian EGN, Croatian OIB, Icelandic kennitala, driving licenses, street addresses in German, French, Spanish, Italian and Dutch shapes |
+| **Europe** | German tax ID, French social security number, Spanish DNI and NIE, Italian codice fiscale, Polish PESEL, Portuguese NIF, Swedish and Danish personal numbers, Belgian national number, Austrian insurance number, Czech and Slovak birth number, Estonian and Lithuanian personal code, Finnish identity code, Greek AMKA, Latvian personal code, Luxembourg identification number, Norwegian birth number, Romanian CNP, Slovenian EMŠO, Cypriot tax number, Turkish ID number, VAT numbers of every EU country | Dutch BSN, Bulgarian EGN, Croatian OIB, Hungarian tax, personal and health insurance (TAJ) numbers, Icelandic kennitala, Slovenian tax number, Cypriot and Maltese identity card numbers, driving licenses, street addresses in German, French, Spanish, Italian and Dutch shapes |
 | **Ireland** | PPS numbers, Eircodes, number plates | Addresses that end in a county or a Dublin district, driver numbers |
 | **Middle East** | Emirates ID | Israeli ID number, Saudi national ID and Iqama |
-| **South Africa** | ID numbers, number plates | Street addresses, post office boxes and private bags |
+| **South Africa** | ID numbers, number plates, company registration numbers, an employer's SDL and UIF numbers | Street addresses, post office boxes and private bags; VAT, PAYE and income tax numbers |
 | **Switzerland** | AHV / AVS numbers, company numbers (UID), health insurance card numbers, number plates | Passport and identity card numbers, addresses written street first ("Rue du Rhône 14, 1204 Genève"), post office boxes (Postfach, Case postale) |
 | **United Kingdom** | National Insurance and NHS numbers, postcodes, driving license numbers, number plates | Street addresses, sort codes |
 | **Places** | GPS coordinates | ZIP and postal codes, latitude and longitude after their label |
 | **Computers** | IP addresses (v4 and v6), MAC addresses | Passwords, API keys and tokens after their label |
 | **Secrets** | API keys and tokens of well-known services, private keys, passwords inside web addresses | |
 | **Vehicles** | VINs | Number plates after their label |
-| **Only when you ask** | Every date (`dates`), every web address (`urls`) | Your own words (`always`) |
+| **Only when you ask** | Every date (`dates`), every web address (`urls`), company names that end in a legal form such as (Pty) Ltd, Inc., LLC or GmbH (`companies`) | Your own words (`always`) |
 
 A number with a check digit is taken only when that digit is right. When a number passes the check of more than one country it is still taken: its label says what kind of number it is ("National ID"), not which country it is from. Short numbers that an order or phone number could pass by chance (for example those of Bulgaria, Croatia, Israel, Japan and Taiwan) are taken only after their label.
 
@@ -167,7 +173,7 @@ Every rule lives in one file, `src/piistrip/rules.json`, which both versions rea
 
 Three open-source tools take personal details out of text, and they work in different ways. Pick by what you need.
 
-| | piistrip | [Presidio](https://github.com/microsoft/presidio) (Microsoft) | [Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter/) (OpenAI) |
+| | piistrip | [Presidio](https://github.com/data-privacy-stack/presidio) (started at Microsoft, now run by its community) | [Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter/) (OpenAI) |
 |---|---|---|---|
 | **How it finds details** | Fixed rules: patterns, check digits, word lists | Rules and check digits, plus a language model for names and places | A neural model that reads the whole text |
 | **AI model inside** | No | Yes, for names and places | Yes: it is the model |
@@ -175,7 +181,7 @@ Three open-source tools take personal details out of text, and they work in diff
 | **Runs in a web page** | Yes: the npm package and the sealed website | No: it is a Python library and service | Not by itself: it needs a model runtime |
 | **Puts the details back** | Built in, from a key you keep | With its encrypt and decrypt steps, or code you write | Not its job: it finds and masks |
 | **A name with no clue around it** | Often missed | Better: the model reads the sentence | Best of the three: it reads context |
-| **Numbers with check digits** (Social Security, IBAN, national IDs) | Strong, for about 45 countries | Strong, for many countries | Eight broad kinds, no country IDs by name |
+| **Numbers with check digits** (Social Security, IBAN, national IDs) | Strong, for about 50 countries, with every EU country among them | Strong, for many countries | Eight broad kinds, no country IDs by name |
 | **Languages** | English first; German, French, Spanish, Italian, Dutch in part | Many, with a language model for each | Uneven across languages, by its own account |
 | **Beyond plain text** | No | Images and tables too | No |
 | **You can see why something was taken** | Yes: one rule in one file | Yes: each recognizer reports itself | No: a model's judgment |
@@ -200,7 +206,7 @@ Using piistrip does not by itself make you compliant, and this is not legal advi
 
 ## How accurate it is
 
-Measured on two public test sets. The first is the one Microsoft's Presidio project publishes (1,500 made-up English sentences with every personal detail marked):
+Measured on two public test sets. The first is the one the Presidio project publishes (1,500 made-up English sentences with every personal detail marked):
 
 | | 0.1.0 | 0.2.0 | 0.2.1 | 0.3.0 |
 |---|---:|---:|---:|---:|
@@ -222,7 +228,7 @@ Names and addresses are the weak spot, and languages other than English are weak
 
 - **It does not find everything.** No tool does. A name it does not know, or an address written an unusual way, can be missed. Always read the stripped text before you send it. You are responsible for what you send.
 - **Stripped text is not anonymous.** It is pseudonymized: whoever holds the key can put the details back, so under laws such as the GDPR it is still personal data in your hands. A rare job title or an exact salary can also point to a person.
-- **Text only.** It does not open Word, Excel or PDF files.
+- **Text only.** It does not open Word, Excel or PDF files. Our sponsor has a [free page for those](https://automize.co.za/strip-personal-data?utm_source=piistrip-readme&utm_medium=referral&utm_campaign=files) that also works in your browser.
 - **A name with no clue around it can be missed.** "Michael said yes" is found because the lists are sure "Michael" is a first name. "Jordan said yes" stays, because Jordan is also a place. A surname on its own, or a first name that is also an everyday word, stays too. There is no AI model guessing; that is on purpose.
 - **English first.** German, French, Spanish, Italian and Dutch titles, greetings, sign-offs, street shapes and ID numbers are covered; other languages are not yet.
 
@@ -233,6 +239,8 @@ Names and addresses are the weak spot, and languages other than English are weak
 | `src/piistrip/` | The Python package |
 | `tests/` | Its tests |
 | `web/` | The website, and the same rules written for the browser (`web/engine/`) |
+| `web/extension/` | The Chrome extension: asks before you paste personal details into an AI chat |
+| `web/pages/` | The website's guides; the tests run every example in them |
 | `src/piistrip/rules.json` | Every rule, written once: both versions read it |
 | `cases/` | Shared test cases and check values: both versions must give these answers, so they cannot drift apart |
 | `bench/` | The accuracy measure and its results |
@@ -274,12 +282,13 @@ A new check goes into both check files, with a case that uses it; then run `node
 - **Something missed or wrongly taken:** [open an issue](https://github.com/automize-co-za/piistrip/issues/new/choose). Please do not paste real personal details; a made-up line with the same shape is enough.
 - **Want to help:** the issues marked [good first issue](https://github.com/automize-co-za/piistrip/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are small and well described.
 - **A security problem:** see [SECURITY.md](SECURITY.md).
+- **How we treat each other:** see the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Contributors
 
 Thank you to everyone who has made piistrip better:
 
-- [@SaltGardenia](https://github.com/SaltGardenia): the version-word fix for phone numbers, the Portuguese tax number, and finding the Windows key-file problem.
+- [@SaltGardenia](https://github.com/SaltGardenia): the version-word fix for phone numbers, the Portuguese tax number, Irish townland addresses and number plates, driver's licenses named in a sentence, and finding the Windows key-file problem.
 
 Your name goes here with your first merged pull request. [CONTRIBUTING.md](CONTRIBUTING.md) says how to start.
 

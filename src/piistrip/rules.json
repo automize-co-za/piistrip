@@ -22,6 +22,7 @@
   "national_id": "National ID",
   "licence": "Driver's license",
   "vat": "VAT number",
+  "company_reg": "Company number",
   "routing": "Routing number",
   "gps": "Location",
   "mac": "MAC address",
@@ -30,6 +31,7 @@
   "date": "Date",
   "url": "Web address",
   "wallet": "Crypto wallet",
+  "company": "Company",
   "custom": "Listed word"
  },
  "priority": [
@@ -48,6 +50,7 @@
   "vehicle",
   "tax_ref",
   "vat",
+  "company_reg",
   "routing",
   "bank_account",
   "sort_code",
@@ -57,6 +60,7 @@
   "ip",
   "mac",
   "url",
+  "company",
   "address",
   "phone",
   "name",
@@ -1247,6 +1251,50 @@
    "Trace",
    "Vista"
   ],
+  "plate_clues": [
+   "reg",
+   "registration",
+   "plate",
+   "plates",
+   "car",
+   "cars",
+   "vehicle",
+   "vehicles"
+  ],
+  "irish_counties": [
+   "Antrim",
+   "Armagh",
+   "Carlow",
+   "Cavan",
+   "Clare",
+   "Cork",
+   "Derry",
+   "Donegal",
+   "Down",
+   "Dublin",
+   "Fermanagh",
+   "Galway",
+   "Kerry",
+   "Kildare",
+   "Kilkenny",
+   "Laois",
+   "Leitrim",
+   "Limerick",
+   "Longford",
+   "Louth",
+   "Mayo",
+   "Meath",
+   "Monaghan",
+   "Offaly",
+   "Roscommon",
+   "Sligo",
+   "Tipperary",
+   "Tyrone",
+   "Waterford",
+   "Westmeath",
+   "Wexford",
+   "Wicklow"
+  ],
   "number_words": [
    "One",
    "Two",
@@ -1258,6 +1306,207 @@
    "Eight",
    "Nine",
    "Ten"
+  ],
+  "company_not_first": [
+   "a",
+   "an",
+   "the",
+   "dear",
+   "hello",
+   "hi",
+   "hey",
+   "to",
+   "from",
+   "for",
+   "with",
+   "by",
+   "at",
+   "in",
+   "on",
+   "of",
+   "and",
+   "or",
+   "but",
+   "if",
+   "when",
+   "as",
+   "we",
+   "our",
+   "your",
+   "my",
+   "his",
+   "her",
+   "their",
+   "its",
+   "this",
+   "that",
+   "these",
+   "those",
+   "please",
+   "thanks",
+   "thank",
+   "regards",
+   "re",
+   "attn",
+   "attention",
+   "cc",
+   "mr",
+   "mrs",
+   "ms",
+   "miss",
+   "dr",
+   "prof",
+   "monday",
+   "tuesday",
+   "wednesday",
+   "thursday",
+   "friday",
+   "saturday",
+   "sunday",
+   "january",
+   "february",
+   "march",
+   "april",
+   "may",
+   "june",
+   "july",
+   "august",
+   "september",
+   "october",
+   "november",
+   "december",
+   "yesterday",
+   "today",
+   "tomorrow",
+   "pay",
+   "call",
+   "contact",
+   "email",
+   "ask",
+   "tell",
+   "send",
+   "see",
+   "invoice",
+   "bill",
+   "note",
+   "ref",
+   "subject",
+   "client",
+   "customer",
+   "supplier",
+   "vendor",
+   "seller",
+   "buyer",
+   "between",
+   "both",
+   "also",
+   "then",
+   "later",
+   "after",
+   "before",
+   "since",
+   "because",
+   "however",
+   "meanwhile",
+   "here",
+   "there",
+   "it",
+   "they",
+   "he",
+   "she",
+   "i",
+   "you",
+   "is",
+   "are",
+   "was",
+   "were",
+   "has",
+   "have",
+   "had",
+   "will",
+   "can",
+   "per",
+   "via",
+   "about",
+   "against",
+   "versus",
+   "vs",
+   "not",
+   "no",
+   "yes"
+  ],
+  "company_roles": [
+   "director",
+   "directors",
+   "manager",
+   "ceo",
+   "cfo",
+   "coo",
+   "cto",
+   "chairman",
+   "chairperson",
+   "president",
+   "secretary",
+   "treasurer",
+   "owner",
+   "founder",
+   "partner",
+   "member",
+   "members",
+   "head",
+   "officer",
+   "employee",
+   "employees",
+   "staff",
+   "representative",
+   "shareholder",
+   "shareholders",
+   "trustee",
+   "trustees",
+   "auditor",
+   "auditors",
+   "accountant",
+   "attorney",
+   "managing",
+   "executive",
+   "chief",
+   "financial",
+   "operating",
+   "general",
+   "senior",
+   "vice",
+   "deputy",
+   "assistant",
+   "subsidiary",
+   "customer",
+   "client",
+   "supplier",
+   "invoice",
+   "statement",
+   "behalf",
+   "quote",
+   "quotation",
+   "payment",
+   "agent",
+   "agents",
+   "order",
+   "contract",
+   "agreement",
+   "letter",
+   "receipt",
+   "account",
+   "accounts"
+  ],
+  "company_family": [
+   "sons",
+   "son",
+   "co",
+   "company",
+   "partners",
+   "associates",
+   "daughters",
+   "brothers",
+   "bros"
   ]
  },
  "fragments": {
@@ -1277,7 +1526,9 @@
   "TAIL": "(?:(?:,[ \\t]*|[ \\t]*\\n[ \\t]*)(?:(?:{UKPC}|{TAIL_IE}|{TAIL_FIRST}|\\d{4}|{WORD}(?:[ \\t]+{WORD}){0,3})(?=[ \\t]*(?:,|\\n|$|\\.))|(?:{TAIL_CODES})(?![\\p{L}\\p{N}-])))*",
   "US_DIRECTION": "(?:(?:N|S|E|W|NE|NW|SE|SW)\\.?[ \\t]+)?",
   "EIRCODE": "(?:[AC-FHKNPRTV-Y]\\d{2}|D6W)[ ]?[0-9AC-FHKNPRTV-Y]{4}",
-  "TAIL_IE": "(?:Co\\.?|County)[ \\t]+{WORD}(?:[ \\t]+{EIRCODE})?|(?:Dublin|Cork|Baile[ \\t]+Átha[ \\t]+Cliath)[ \\t]+\\d{1,2}W?(?:[ \\t]+{EIRCODE})?|{WORD}(?:[ \\t]+{WORD}){0,2}[ \\t]+{EIRCODE}|{EIRCODE}"
+  "TAIL_IE": "(?:Co\\.?|County)[ \\t]+{WORD}(?:[ \\t]+{EIRCODE})?|(?:Dublin|Cork|Baile[ \\t]+Átha[ \\t]+Cliath)[ \\t]+\\d{1,2}W?(?:[ \\t]+{EIRCODE})?|{WORD}(?:[ \\t]+{WORD}){0,2}[ \\t]+{EIRCODE}|{EIRCODE}",
+  "COMPANY_END": "\\((?:Pty|PTY|Proprietary|PROPRIETARY)\\)[ \\t]+(?:Ltd(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|LTD(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|Limited|LIMITED)|(?:Pty|PTY)\\.?[ \\t]+(?:Ltd(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|LTD(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|Limited|LIMITED)|(?:Pte|Pvt)\\.?[ \\t]+Ltd(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|Sdn\\.?[ \\t]+Bhd(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|SOC[ \\t]+Ltd(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|GmbH[ \\t]+&[ \\t]+Co\\.?[ \\t]+KG|S\\.A\\.[ \\t]+de[ \\t]+C\\.V\\.|Ltd(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|LTD(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|Limited|LIMITED|Inc(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|INC(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|Incorporated|LLC|L\\.L\\.C\\.|LLP|PLC|plc|Corp(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|Corporation|NPC|CC(?!:)|GmbH|AG|KG|e\\.V\\.|B\\.V\\.|BV|N\\.V\\.|NV|S\\.A\\.S\\.|SAS|SARL|S\\.à[ \\t]?r\\.l\\.|S\\.A\\.|S\\.L\\.|S\\.p\\.A\\.|SpA|S\\.r\\.l\\.|Srl|Lda(?:\\.(?=[ \\t]*[\\p{Ll},;:()]))?|A/S|ApS|Oyj|Oy|K\\.K\\.",
+  "COMPANY_WORD": "(?:{UPPER}|\\d+{UPPER})[\\p{L}\\p{N}'’&-]*"
  },
  "patterns": {
   "name_titled": "\\b(?:{words:titles})\\.?(?:[ \\t]+(?:Dr|Prof|Ing|Dipl|med|iur|phil|rer|nat|h\\.c)\\.?){0,3}[ \\t]+({NAME_RUN})",
@@ -1302,7 +1553,9 @@
   "place_first": "^(?:{words:place_starts})[ \\t]",
   "address_street": "(?:\\b(?:{words:unit_words})[ \\t]+\\w+,?[ \\t]+)?\\b\\d{1,5}[A-Za-z]?(?:[ \\t]*[-–][ \\t]*\\d{1,5})?,?[ \\t]+{US_DIRECTION}(?:(?:{WORD}|\\d{1,3}(?:st|nd|rd|th))[ \\t]+){0,4}{STREET}(?![\\p{L}\\p{N}])\\.?{AFTER_STREET}{TAIL}",
   "address_box": "\\b(?:P\\.?\\s?O\\.?\\s?Box|Private\\s+Bag|Posbus|Privaatsak|Postfach|Case[ \\t]+postale|Casella[ \\t]+postale)[ \\t]+\\d+{TAIL}",
-  "address_labelled": "(?:^|[\\n\\t;|])[ \\t]*{labels:address_labels}[ \\t]*[:\\-–][ \\t]*([^\\n:]{4,}(?:\\n[ \\t]*[^\\n:]{2,40}(?=\\n|$)){0,3})"
+  "address_labelled": "(?:^|[\\n\\t;|])[ \\t]*{labels:address_labels}[ \\t]*[:\\-–][ \\t]*([^\\n:]{4,}(?:\\n[ \\t]*[^\\n:]{2,40}(?=\\n|$)){0,3})",
+  "company_tail": ",?[ \\t]+(?:{COMPANY_END})\\.?$",
+  "company_joiner": "[ \\t]+(of|for|and|&)[ \\t]+"
  },
  "shapes": [
   {
@@ -1327,7 +1580,7 @@
   },
   {
    "type": "card",
-   "pattern": "(?<![\\d])[3-6]\\d{3}(?:[ -]?\\d){9,15}(?!\\d)",
+   "pattern": "(?<![\\p{L}\\d])[3-6]\\d{3}(?:[ -]?\\d){9,15}(?!\\d)",
    "check": "card"
   },
   {
@@ -1411,12 +1664,12 @@
   },
   {
    "type": "card",
-   "pattern": "(?<![\\d])2[2-7]\\d{2}(?:[ -]?\\d){12}(?!\\d)",
+   "pattern": "(?<![\\p{L}\\d])2[2-7]\\d{2}(?:[ -]?\\d){12}(?!\\d)",
    "check": "luhn"
   },
   {
    "type": "card",
-   "pattern": "(?<![\\d])(?:1800|2131)(?:[ -]?\\d){11}(?!\\d)",
+   "pattern": "(?<![\\p{L}\\d])(?:1800|2131)(?:[ -]?\\d){11}(?!\\d)",
    "check": "luhn"
   },
   {
@@ -1480,6 +1733,16 @@
   },
   {
    "type": "tax_ref",
+   "labels": [
+    "nif number",
+    "nif",
+    "nipc"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[ \\t]*[:.]?[ \\t]*(\\d{3}[. ]?\\d{3}[. ]?\\d{3})(?!\\d|\\.\\d)",
+   "group": true
+  },
+  {
+   "type": "tax_ref",
    "pattern": "(?<![\\d-])\\d{2}-\\d{7}(?![\\d-])",
    "check": "us_ein",
    "weak": true
@@ -1520,6 +1783,23 @@
     "driver_license",
     "drivers_license",
     "driverlicense",
+    "my license is",
+    "my licence is",
+    "his license is",
+    "his licence is",
+    "her license is",
+    "her licence is",
+    "their license is",
+    "their licence is",
+    "driver's license is",
+    "driver’s license is",
+    "drivers license is",
+    "driver license is",
+    "driver's licence is",
+    "driver’s licence is",
+    "drivers licence is",
+    "driving licence is",
+    "driving license is",
     "dl#",
     "dl #",
     "dl:",
@@ -1555,6 +1835,10 @@
   {
    "type": "licence",
    "pattern": "(?<!\\w)[A-Z9]{5}\\d[0156]\\d[0-3]\\d\\d[A-Z9]{2}\\d[A-Z]{2}(?!\\w)"
+  },
+  {
+   "type": "licence",
+   "pattern": "(?<![\\w-])(?:[A-Z]\\d{11,14}|[A-Z]\\d{3}-\\d{3}-\\d{2}-\\d{3}-\\d|[A-Z]\\d{3}-\\d{4}-\\d{4}(?:-\\d{2})?|[A-Z]-?\\d{3}-\\d{3}-\\d{3}-\\d{3}|[A-Z] \\d{3} \\d{3} \\d{3} \\d{3}|[A-Z]\\d{4}[ -]\\d{5}[ -]\\d{5})(?![\\w-])"
   },
   {
    "type": "id",
@@ -2108,7 +2392,12 @@
   },
   {
    "type": "vehicle",
-   "pattern": "(?<![\\w-])\\d{2}[12]?-(?:CE|CN|CW|DL|KE|KK|KY|LD|LH|LM|LS|MH|MN|MO|OY|RN|SO|WH|WX|WW|C|D|G|L|T|W)-\\d{1,6}(?![\\w-])"
+   "pattern": "(?<![\\w-])\\d{2}[12]?-(?:CE|CN|CW|DL|KE|KK|KY|LD|LH|LM|LS|MH|MN|MO|OY|RN|SO|WH|WX|WW|C|D|G|L|T|W)-\\d{3,6}(?![\\w-])"
+  },
+  {
+   "type": "vehicle",
+   "pattern": "(?<![\\p{L}])(?:{labels:plate_clues})(?![\\p{L}])[^\\n\\dA-Z]{0,20}?(\\d{2}[12]?-(?:CE|CN|CW|DL|KE|KK|KY|LD|LH|LM|LS|MH|MN|MO|OY|RN|SO|WH|WX|WW|C|D|G|L|T|W)-\\d{1,2})(?![\\w-])",
+   "group": true
   },
   {
    "type": "vehicle",
@@ -2132,7 +2421,7 @@
   },
   {
    "type": "vat",
-   "pattern": "(?<!\\w)(?:ATU\\d{8}|BE[01]\\d{9}|DE\\d{9}|DK\\d{8}|ES[A-Z0-9]\\d{7}[A-Z0-9]|FR[A-HJ-NP-Z0-9]{2}\\d{9}|GB\\d{9}(?:\\d{3})?|IE\\d[A-Z0-9]\\d{5}[A-Z]{1,2}|IT\\d{11}|LU\\d{8}|NL\\d{9}B\\d{2}|PL\\d{10}|PT\\d{9}|SE\\d{12})(?!\\w)"
+   "pattern": "(?<!\\w)(?:ATU\\d{8}|BE[01]\\d{9}|BG\\d{9,10}|CY\\d{8}[A-Z]|CZ\\d{8,10}|DE\\d{9}|DK\\d{8}|EE\\d{9}|EL\\d{9}|ES[A-Z0-9]\\d{7}[A-Z0-9]|FI\\d{8}|FR[A-HJ-NP-Z0-9]{2}\\d{9}|GB\\d{9}(?:\\d{3})?|HR\\d{11}|HU\\d{8}|IE\\d[A-Z0-9]\\d{5}[A-Z]{1,2}|IT\\d{11}|LT(?:\\d{12}|\\d{9})|LU\\d{8}|LV\\d{11}|MT\\d{8}|NL\\d{9}B\\d{2}|PL\\d{10}|PT\\d{9}|RO\\d{6,10}|SE\\d{12}|SI\\d{8}|SK\\d{10})(?!\\w)"
   },
   {
    "type": "dob",
@@ -2161,7 +2450,7 @@
     "née",
     "né"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?({DATE})(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?({DATE})(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2202,7 +2491,7 @@
     "ein",
     "tin"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?(\\d[\\d ]{8,12}\\d)(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?(\\d[\\d ]{8,12}\\d)(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2221,7 +2510,7 @@
    "labels": [
     "sort code"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?(\\d{2}-\\d{2}-\\d{2}|\\d{6})(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?(\\d{2}-\\d{2}-\\d{2}|\\d{6})(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2233,7 +2522,7 @@
     "national id",
     "id"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?(\\d{6,13})(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?(\\d{6,13})(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2284,6 +2573,11 @@
    "type": "wallet",
    "pattern": "(?<![\\w])(?:bc1[02-9ac-hj-np-z]{11,71}|BC1[02-9AC-HJ-NP-Z]{11,71})(?![\\w])",
    "check": "bech32"
+  },
+  {
+   "type": "wallet",
+   "pattern": "(?<![\\w])[13][1-9A-HJ-NP-Za-km-z]{25,34}(?![\\w])",
+   "check": "base58check"
   },
   {
    "type": "wallet",
@@ -2565,9 +2859,254 @@
    "pattern": "(?<![\\d+])[1-9]\\d{10}(?!\\d)",
    "check": "tr_kimlik",
    "weak": true
+  },
+  {
+   "type": "national_id",
+   "pattern": "(?<![\\d+])[0-3]\\d[01]\\d[09]\\d{8}(?!\\d)",
+   "check": "si_emso",
+   "weak": true
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "davčna številka",
+    "Davčna številka",
+    "DAVČNA ŠTEVILKA",
+    "davcna stevilka",
+    "davčna št",
+    "Davčna št"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(?:SI[ ]?)?(\\d{8})(?!\\d)",
+   "group": true,
+   "check": "si_tax"
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "matricule national",
+    "matricule",
+    "numéro d'identification national",
+    "numéro d’identification national",
+    "numéro d'identification",
+    "numéro d’identification",
+    "nationale identifikationsnummer",
+    "luxembourg id"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?((?:18|19|20)\\d{2}[ ]?\\d{2}[ ]?\\d{2}[ ]?\\d{3}[ ]?\\d{2})(?!\\d)",
+   "group": true,
+   "check": "lu_id"
+  },
+  {
+   "type": "national_id",
+   "pattern": "(?<![\\d+])(?:18|19|20)\\d{11}(?!\\d)",
+   "check": "lu_id"
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "adóazonosító jel",
+    "Adóazonosító jel",
+    "ADÓAZONOSÍTÓ JEL",
+    "adóazonosító",
+    "Adóazonosító",
+    "adoazonosito jel",
+    "adoazonosito"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(8\\d{9})(?!\\d)",
+   "group": true,
+   "check": "hu_tax"
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "személyi azonosító",
+    "Személyi azonosító",
+    "SZEMÉLYI AZONOSÍTÓ",
+    "személyi szám",
+    "Személyi szám",
+    "szemelyi azonosito",
+    "szemelyi szam"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?([1-8][ -]?\\d{6}[ -]?\\d{4})(?!\\d)",
+   "group": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "taj szám",
+    "TAJ szám",
+    "TAJ SZÁM",
+    "taj-szám",
+    "TAJ-szám",
+    "taj szam",
+    "taj"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{3}[ -]?\\d{3}[ -]?\\d{3})(?![\\d-])",
+   "group": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "personas kods",
+    "Personas kods",
+    "PERSONAS KODS",
+    "personas kodu",
+    "personas koda",
+    "pers. kods"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{6}-?\\d{5})(?!\\d)",
+   "group": true,
+   "check": "lv_pk"
+  },
+  {
+   "type": "national_id",
+   "pattern": "(?<![\\d-])\\d{6}-\\d{5}(?![\\d-])",
+   "check": "lv_pk"
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "tax identification code",
+    "tic",
+    "αριθμός φορολογικής ταυτότητας",
+    "Αριθμός Φορολογικής Ταυτότητας",
+    "ΑΡΙΘΜΟΣ ΦΟΡΟΛΟΓΙΚΗΣ ΤΑΥΤΟΤΗΤΑΣ",
+    "α.φ.τ.",
+    "Α.Φ.Τ.",
+    "αφτ",
+    "ΑΦΤ"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{8}[ -]?[A-Za-z])(?![\\w])",
+   "group": true,
+   "check": "cy_tic"
+  },
+  {
+   "type": "tax_ref",
+   "pattern": "(?<![\\w])\\d{8}[A-Z](?![\\w])",
+   "check": "cy_tic",
+   "weak": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "αριθμός δελτίου ταυτότητας",
+    "Αριθμός Δελτίου Ταυτότητας",
+    "ΑΡΙΘΜΟΣ ΔΕΛΤΙΟΥ ΤΑΥΤΟΤΗΤΑΣ",
+    "αριθμός ταυτότητας",
+    "Αριθμός Ταυτότητας",
+    "ΑΡΙΘΜΟΣ ΤΑΥΤΟΤΗΤΑΣ",
+    "αρ. ταυτότητας",
+    "Αρ. Ταυτότητας",
+    "cyprus id",
+    "cypriot id"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?((?:[A-ZΑ-Ω]{1,2}[ -]?)?\\d{6,10})(?![\\w])",
+   "group": true
+  },
+  {
+   "type": "national_id",
+   "labels": [
+    "numru tal-karta tal-identità",
+    "karta tal-identità",
+    "Karta tal-Identità",
+    "KARTA TAL-IDENTITÀ",
+    "karta tal-identita",
+    "maltese id",
+    "malta id",
+    "identity card number",
+    "identity card no",
+    "id card number",
+    "id card no"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{3,7}[MGAPLHBZ])(?![\\w])",
+   "group": true
+  },
+  {
+   "type": "company_reg",
+   "pattern": "(?<![\\w/])(?:CK[ ]?|K)?(?:1[89]|20)\\d{2}/\\d{6}/(?:0[6-9]|1[01]|2[0-6]|3[01])(?![\\w/])"
+  },
+  {
+   "type": "vat",
+   "labels": [
+    "vat registration number",
+    "vat registration no",
+    "vat reg number",
+    "vat reg no",
+    "vat reg",
+    "vat number",
+    "vat no",
+    "vat nr",
+    "vat #",
+    "vat",
+    "btw-registrasienommer",
+    "btw-nommer",
+    "btw nommer",
+    "btw nr",
+    "btw no",
+    "btw"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(4(?:[ ]?\\d){9})(?!\\d)",
+   "group": true,
+   "check": "za_vat"
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "paye reference number",
+    "paye reference no",
+    "paye reference",
+    "paye ref no",
+    "paye ref",
+    "paye number",
+    "paye no",
+    "paye",
+    "sdl reference number",
+    "sdl reference",
+    "sdl number",
+    "sdl no",
+    "sdl",
+    "uif reference number",
+    "uif reference",
+    "uif number",
+    "uif no",
+    "uif"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?([7LU]\\d{9})(?![\\w])",
+   "group": true,
+   "check": "za_paye"
+  },
+  {
+   "type": "tax_ref",
+   "pattern": "(?<![\\w])[LU]\\d{9}(?![\\w])",
+   "check": "za_paye",
+   "weak": true
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "sars tax number",
+    "sars tax reference number",
+    "sars tax ref",
+    "sars reference number",
+    "inkomstebelastingnommer",
+    "belastingnommer",
+    "belastingverwysingsnommer"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?([01239]\\d{9})(?!\\d)",
+   "group": true,
+   "check": "za_tax"
+  },
+  {
+   "type": "company",
+   "option": "companies",
+   "pattern": "(?<![\\p{L}\\p{N}'’&-])(?<!Mr )(?<!Mr\\. )(?<!Mrs )(?<!Mrs\\. )(?<!Ms )(?<!Ms\\. )(?<!Dr )(?<!Dr\\. )(?!(?:{labels:company_not_first})(?![\\p{L}\\p{N}'’&-])){COMPANY_WORD}(?:[ \\t]+(?:{COMPANY_WORD}|&|and|of|for|de|van|der|du|la|und|et)){0,5}?,?[ \\t]+(?:{COMPANY_END})(?![\\p{L}\\p{N}])"
   }
  ],
  "address_shapes": [
+  {
+   "type": "address",
+   "pattern": "(?:(?<=\\b[Ll]ives in )|(?<=\\b[Ll]ives at )|(?<=\\b[Ll]ive in )|(?<=\\b[Ll]ive at )|(?<=\\b[Ll]ived in )|(?<=\\b[Ll]iving in )|(?<=\\b[Rr]esides in )|(?<=\\b[Rr]esiding in )|(?<=\\b[Mm]oved to )|(?<=\\b[Bb]ased in )|(?<=\\b[Aa]ddress is ))((?:{WORD}[\\t ]+){0,3}{WORD},[ \\t ]*(?:Co\\.?|County)[\\t ]+{labels:irish_counties})(?![\\w-])"
+  },
   {
    "type": "address",
    "pattern": "(?<![\\p{L}\\p{N}])(?:{WORD}[ \\t-]+){0,2}\\p{Lu}[\\p{L}-]*(?:straße|strasse|str\\.|weg|platz|allee|gasse|ring|damm|ufer|straat|laan|plein|gracht|kade|dijk|dreef)[ \\t]+\\d{1,4}[ \\t]?[a-zA-Z]?(?![\\p{L}\\p{N}]){TAIL}"

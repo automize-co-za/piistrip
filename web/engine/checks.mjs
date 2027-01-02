@@ -97,8 +97,73 @@ const CF_ODD = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12
 const VIN_WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
 // Verhoeff's tables, row after row: multiplication in the group D5, and the permutation.
 const VERHOEFF_D = [...'0123456789123406789523401789563401289567401239567859876043216598710432765982104387659321049876543210'].map(Number);
-const VERHOEFF_P = [...'01234567891576283094580379614289160437257046913258365840972146308529719431052876'].map(Number);
+const VERHOEFF_P = [...'01234567891576283094580379614289160435279453126870428657390127938064157046913258'].map(Number);
 const EIN_PREFIXES = new Set('01 02 03 04 05 06 10 11 12 13 14 15 16 20 21 22 23 24 25 26 27 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 71 72 73 74 75 76 77 80 81 82 83 84 85 86 87 88 90 91 92 93 94 95 98 99'.split(' '));
+
+const CY_ODD = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21];
+const BASE58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+
+// SHA-256's constants: the first 32 bits after the point of the square roots (8) and cube roots (64) of the first primes.
+/** @type {number[]} */
+const SHA_START = [];
+/** @type {number[]} */
+const SHA_ROUND = [];
+for (let n = 2; SHA_ROUND.length < 64; n++) {
+	let prime = true;
+	for (let f = 2; f * f <= n; f++) if (n % f === 0) prime = false;
+	if (!prime) continue;
+	if (SHA_START.length < 8) SHA_START.push(Math.floor((Math.sqrt(n) % 1) * 2 ** 32));
+	SHA_ROUND.push(Math.floor((Math.cbrt(n) % 1) * 2 ** 32));
+}
+
+/** @param {ArrayLike<number>} list @param {number} i */
+const at = (list, i) => list[i] ?? 0;
+/** @param {number} x @param {number} by */
+const rotate = (x, by) => (x >>> by) | (x << (32 - by));
+
+/**
+ * One 64-byte block of SHA-256: `w` holds the block's sixteen words and
+ * room for the 48 made from them; `hash` is changed in place.
+ *
+ * @param {Uint32Array} hash
+ * @param {Uint32Array} w
+ */
+function shaBlock(hash, w) {
+	for (let i = 16; i < 64; i++) {
+		const a = at(w, i - 15);
+		const b = at(w, i - 2);
+		w[i] = at(w, i - 16) + (rotate(a, 7) ^ rotate(a, 18) ^ (a >>> 3)) + at(w, i - 7) + (rotate(b, 17) ^ rotate(b, 19) ^ (b >>> 10));
+	}
+	let [a, b, c, d, e, f, g, h] = /** @type {[number, number, number, number, number, number, number, number]} */ (Array.from(hash));
+	for (let i = 0; i < 64; i++) {
+		const t1 = (h + (rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25)) + ((e & f) ^ (~e & g)) + at(SHA_ROUND, i) + at(w, i)) >>> 0;
+		const t2 = ((rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+		[h, g, f, e, d, c, b, a] = [g, f, e, (d + t1) >>> 0, c, b, a, (t1 + t2) >>> 0];
+	}
+	[a, b, c, d, e, f, g, h].forEach((x, i) => { hash[i] = at(hash, i) + x; });
+}
+
+/**
+ * The SHA-256 of some bytes, as 32 bytes. Written out here because a
+ * browser's own SHA-256 only answers later (it is async), and a check must
+ * answer at once.
+ *
+ * @param {number[]} bytes
+ * @returns {number[]}
+ */
+function sha256(bytes) {
+	const data = [...bytes, 0x80];
+	while (data.length % 64 !== 56) data.push(0);
+	const bits = bytes.length * 8;
+	data.push(0, 0, 0, 0, (bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+	const hash = Uint32Array.from(SHA_START);
+	const w = new Uint32Array(64);
+	for (let block = 0; block < data.length; block += 64) {
+		for (let i = 0; i < 16; i++) w[i] = (at(data, block + 4 * i) << 24) | (at(data, block + 4 * i + 1) << 16) | (at(data, block + 4 * i + 2) << 8) | at(data, block + 4 * i + 3);
+		shaBlock(hash, w);
+	}
+	return [...hash].flatMap((x) => [x >>> 24, (x >>> 16) & 255, (x >>> 8) & 255, x & 255]);
+}
 
 /** A day and a month that can be on a calendar. @param {number} day @param {number} month */
 const dayMonth = (day, month) => between(month, 1, 12) && between(day, 1, 31);
@@ -484,7 +549,8 @@ export const CHECKS = {
 		return d.length === 9 && luhn(d);
 	},
 
-	// Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), with a Luhn check.
+	// Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), as the central bank's rulebook says, with a Luhn check.
+	// The official formula for the last digit is not published; Luhn is what the open validators use, and their examples pass.
 	sa_iqama: (v) => {
 		const d = digits(v);
 		return d.length === 10 && /^[12]/.test(d) && luhn(d);
@@ -513,10 +579,10 @@ export const CHECKS = {
 		return (Math.floor(place / 10) + place % 10 * 9 + weighted(s.slice(1), [8, 7, 6, 5, 4, 3, 2, 1, 1])) % 10 === 0;
 	},
 
-	// Thailand: thirteen digits, the first twelve weighted 13 down to 2.
+	// Thailand: thirteen digits, never starting with 0 or 9; the first twelve weigh 13 down to 2.
 	th_id: (v) => {
 		const d = digits(v);
-		return d.length === 13 && (11 - weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 === Number(d[12]);
+		return d.length === 13 && !/^[09]/.test(d) && (11 - weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 === Number(d[12]);
 	},
 
 	// Australia, a business number: eleven digits; take 1 from the first and the weighted sum divides by 89.
@@ -556,5 +622,98 @@ export const CHECKS = {
 			[0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3].forEach((mask, i) => { if ((top >> i) & 1) check ^= mask; });
 		}
 		return check === 1 || check === 0x2bc830a3;
+	},
+
+	// South Africa, an income tax number: ten digits starting 0, 1, 2, 3 or 9, with SARS's "modulus 10" check, which is
+	// the Luhn check on all ten.
+	za_tax: (v) => {
+		const d = digits(v);
+		return d.length === 10 && /^[01239]/.test(d) && luhn(d);
+	},
+
+	// South Africa, a VAT number: ten digits starting with 4, with the same check as the income tax number.
+	za_vat: (v) => {
+		const d = digits(v);
+		return d.length === 10 && d[0] === '4' && luhn(d);
+	},
+
+	// South Africa, an employer's PAYE, SDL or UIF number: 7, L or U and nine digits. SARS puts a 4 in place of the first
+	// character and then applies the same check.
+	za_paye: (v) => {
+		const s = v.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+		return /^[7LU]\d{9}$/.test(s) && luhn(`4${s.slice(1)}`);
+	},
+
+	// An old-style Bitcoin address, starting 1 or 3: 25 bytes written in base 58. The first byte says which kind (0 or 5),
+	// and the last four are the start of the SHA-256 of the SHA-256 of the other 21.
+	base58check: (v) => {
+		let n = 0n;
+		for (const ch of v) {
+			const i = BASE58.indexOf(ch);
+			if (i < 0) return false;
+			n = n * 58n + BigInt(i);
+		}
+		/** @type {number[]} */
+		const raw = [];
+		for (let i = 0; i < 25; i++) {
+			raw.unshift(Number(n & 255n));
+			n >>= 8n;
+		}
+		if (n !== 0n) return false;
+		// Each leading 1 stands for one zero byte, no more and no fewer.
+		const ones = v.length - v.replace(/^1+/, '').length;
+		const zeros = raw.findIndex((byte) => byte !== 0);
+		if ((raw[0] !== 0 && raw[0] !== 5) || ones !== zeros) return false;
+		const sum = sha256(sha256(raw.slice(0, 21)));
+		return [0, 1, 2, 3].every((i) => sum[i] === raw[21 + i]);
+	},
+
+	// Slovenia (EMŠO), and the same number in the other countries that came out of Yugoslavia: thirteen digits opening with
+	// the day, the month and a three-digit year; the first twelve weigh 7 down to 2, twice.
+	si_emso: (v) => {
+		const d = digits(v);
+		if (d.length !== 13 || !dayMonth(Number(d.slice(0, 2)), Number(d.slice(2, 4)))) return false;
+		return (11 - weighted(d, [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11) % 11 % 10 === Number(d[12]);
+	},
+
+	// Slovenia, a tax number: eight digits, never starting with 0; the first seven weigh 8 down to 2. A check of 10 is
+	// written 0, and a number whose check would be 11 is not given out.
+	si_tax: (v) => {
+		const d = digits(v);
+		if (d.length !== 8 || d[0] === '0') return false;
+		const check = 11 - weighted(d, [8, 7, 6, 5, 4, 3, 2]) % 11;
+		return check !== 11 && check % 10 === Number(d[7]);
+	},
+
+	// Luxembourg: thirteen digits opening with the birth date, year first. The twelfth is a Luhn check on the first eleven
+	// and the thirteenth a Verhoeff check on the same eleven.
+	lu_id: (v) => {
+		const d = digits(v);
+		if (d.length !== 13 || !/^(?:18|19|20)/.test(d) || !dayMonth(Number(d.slice(6, 8)), Number(d.slice(4, 6)))) return false;
+		return luhn(d.slice(0, 12)) && (CHECKS.verhoeff?.(d.slice(0, 11) + d[12]) ?? false);
+	},
+
+	// Hungary, a person's tax number: ten digits starting with 8; each of the first nine times its place, modulo 11.
+	hu_tax: (v) => {
+		const d = digits(v);
+		return d.length === 10 && d[0] === '8' && weighted(d, [1, 2, 3, 4, 5, 6, 7, 8, 9]) % 11 === Number(d[9]);
+	},
+
+	// Latvia: eleven digits. An old number opens with the birth date and a digit for the century; a number given out since
+	// 2017 opens with 32. The check digit is the same for both.
+	lv_pk: (v) => {
+		const d = digits(v);
+		if (d.length !== 11) return false;
+		if (!d.startsWith('32') && !(dayMonth(Number(d.slice(0, 2)), Number(d.slice(2, 4))) && /[012]/.test(d.charAt(6)))) return false;
+		return (1 + weighted(d, [10, 5, 8, 4, 2, 1, 6, 3, 7, 9])) % 11 % 10 === Number(d[10]);
+	},
+
+	// Cyprus, a tax number: eight digits and a check letter. The first, third, fifth and seventh digit each stand for
+	// another value; the sum modulo 26 gives the letter. Numbers starting 12 are not given out.
+	cy_tic: (v) => {
+		const s = v.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+		if (!/^\d{8}[A-Z]$/.test(s) || s.startsWith('12')) return false;
+		const total = [...s.slice(0, 8)].reduce((sum, ch, i) => sum + (i % 2 === 0 ? (CY_ODD[Number(ch)] ?? 0) : Number(ch)), 0);
+		return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[total % 26] === s[8];
 	},
 };

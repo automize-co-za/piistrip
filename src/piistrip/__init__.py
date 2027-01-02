@@ -33,12 +33,13 @@ from .pseudonymise import (
     count_labels,
     entities_from,
     manual_entity,
+    matches_in,
     parse_key,
     replace_all,
     restore,
 )
 
-__version__ = "0.3.2"
+__version__ = "0.3.6"
 
 __all__ = [
     "LABELS",
@@ -47,11 +48,18 @@ __all__ = [
     "Key",
     "Restored",
     "Stripped",
+    "assign_labels",
+    "build_matchers",
+    "count_labels",
     "detect",
+    "entities_from",
     "find",
     "header_type",
     "manual_entity",
+    "matches_in",
     "parse_key",
+    "replace_all",
+    "restore",
     "restore_text",
     "strip",
     "strip_text",
@@ -77,11 +85,12 @@ class Restored:
     unknown: list[str]
 
 
-def find(
+def find(  # noqa: PLR0913 - the text and five options, each a keyword
     text: str,
     *,
     dates: bool = False,
     urls: bool = False,
+    companies: bool = False,
     always: Iterable[str] = (),
     never: Iterable[str] = (),
 ) -> list[Entity]:
@@ -91,12 +100,15 @@ def find(
     as it is, and add any that were missed with manual_entity().
 
     `dates` takes out every date, not only a date of birth; `urls` every web
-    address. `always` are your own words to take out wherever they appear (a
+    address; `companies` every company name that ends in a legal form ("Acme
+    Holdings (Pty) Ltd", "Beta Inc.") and that name where it stands without
+    the ending. `always` are your own words to take out wherever they appear (a
     client, a project); `never` are words to leave alone even when they look
     like a detail.
     """
     skip = {term.strip().lower() for term in never if term.strip()}
-    entities = [e for e in entities_from(detect(text, dates=dates, urls=urls)) if not any(v.lower() in skip for v in e.values)]
+    found = detect(text, dates=dates, urls=urls, companies=companies)
+    entities = [e for e in entities_from(found) if not any(v.lower() in skip for v in e.values)]
     for term in always:
         written = _spellings(text, term.strip())
         listed = manual_entity("custom", written[0]) if written else None
@@ -130,22 +142,23 @@ def strip(text: str, entities: list[Entity], key: Optional[Key] = None) -> Strip
 
     Pass a key from earlier and the same detail keeps the label it had.
     """
-    labels, new_key = assign_labels(entities, key)
+    labels, new_key = assign_labels(entities, key, text)
     matchers = build_matchers(entities, labels)
     return Stripped(text=replace_all(text, matchers), key=new_key, entities=entities, counts=count_labels([text], matchers))
 
 
-def strip_text(  # noqa: PLR0913 - the text, an earlier key, and the four options of find()
+def strip_text(  # noqa: PLR0913 - the text, an earlier key, and the five options of find()
     text: str,
     key: Optional[Key] = None,
     *,
     dates: bool = False,
     urls: bool = False,
+    companies: bool = False,
     always: Iterable[str] = (),
     never: Iterable[str] = (),
 ) -> Stripped:
     """find() and strip() in one step, with every find accepted. The options are find()'s."""
-    return strip(text, find(text, dates=dates, urls=urls, always=always, never=never), key)
+    return strip(text, find(text, dates=dates, urls=urls, companies=companies, always=always, never=never), key)
 
 
 def restore_text(text: str, key: Key) -> Restored:

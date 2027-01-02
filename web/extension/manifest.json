@@ -1,0 +1,23 @@
+{
+	"manifest_version": 3,
+	"name": "piistrip: strip personal data before AI",
+	"short_name": "piistrip",
+	"version": "0.1.0",
+	"description": "Paste into ChatGPT, Claude, Gemini or Copilot with names and ID numbers replaced by labels. Put them back in the answer. No AI.",
+	"homepage_url": "https://piistrip.com",
+	"minimum_chrome_version": "111",
+	"icons": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"},
+	"action": {"default_popup": "popup.html", "default_title": "piistrip: put the details back"},
+	"background": {"service_worker": "background.js"},
+	"permissions": ["storage"],
+	"content_scripts": [
+		{
+			"matches": ["https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*", "https://copilot.microsoft.com/*", "https://copilot.com/*"],
+			"js": ["content.js"],
+			"run_at": "document_start"
+		}
+	],
+	"content_security_policy": {
+		"extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+	}
+}

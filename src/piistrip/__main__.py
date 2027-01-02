@@ -77,6 +77,9 @@ def main(argv: list[str] | None = None) -> int:
     strip_command.add_argument("--dates", action="store_true", help="also take out every date, not only a date of birth")
     strip_command.add_argument("--urls", action="store_true", help="also take out every web address")
     strip_command.add_argument(
+        "--companies", action="store_true", help="also take out company names that end in a legal form, such as (Pty) Ltd or Inc."
+    )
+    strip_command.add_argument(
         "--always", metavar="FILE", help="a file of your own words to take out wherever they appear, one on each line"
     )
     strip_command.add_argument("--never", metavar="FILE", help="a file of words to leave alone, one on each line")
@@ -93,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.command == "strip":
-        done = strip_text(text, earlier, dates=args.dates, urls=args.urls, always=always, never=never)
+        done = strip_text(text, earlier, dates=args.dates, urls=args.urls, companies=args.companies, always=always, never=never)
         _save_key(key_path, done.key)
         _write(args.output, done.text)
         print(

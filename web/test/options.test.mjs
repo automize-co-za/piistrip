@@ -17,6 +17,17 @@ describe('options', () => {
 		expect((await stripText(TEXT, null, {urls: true})).text).toContain('at [Web address 1].');
 	});
 
+	it('leaves company names unless asked for, and puts them back as written', async () => {
+		const text = 'Acme Holdings (Pty) Ltd signed, and Beta Inc. was paid.';
+		expect((await stripText(text)).text).toBe(text);
+		const stripped = await stripText(text, null, {companies: true});
+		expect(stripped.text).toBe('[Company 1] signed, and [Company 2] was paid.');
+		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
+		// Without its legal ending, and in capitals, it is the same company.
+		const again = await stripText('Acme Holdings (Pty) Ltd signed. Later ACME HOLDINGS paid Beta Inc.', null, {companies: true});
+		expect(again.text).toBe('[Company 1] signed. Later [Company 1] paid [Company 2].');
+	});
+
 	it('takes out your own words in any case, and puts them back as written', async () => {
 		const text = TEXT + ' PROJECT KESTREL is late.';
 		const done = await stripText(text, null, {always: ['project kestrel', 'Acme Holdings', 'not in the text']});
@@ -40,7 +51,7 @@ describe('options', () => {
 		['ca_sin', '130 692 544', '130 692 545'],
 		['au_tfn', '123 456 782', '123 456 783'],
 		['au_medicare', '2123 45670 1', '2123 45671 1'],
-		['verhoeff', '2341 2341 2340', '2341 2341 2341'],
+		['verhoeff', '2341 2341 2346', '2341 2341 2341'],
 		['vin', '1HGCM82633A004352', '1HGCM82633A004353'],
 	])('%s takes a good number and refuses the one next to it', (name, good, bad) => {
 		expect(CHECKS[name](good)).toBe(true);

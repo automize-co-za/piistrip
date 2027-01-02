@@ -451,3 +451,16 @@ describe('the newer kinds', () => {
 		expect(CHECKS[name]?.(bad)).toBe(false);
 	});
 });
+
+describe('text made to be slow', () => {
+	it('takes the marks off the end of a long line at once', async () => {
+		const { withoutEndMarks } = await import('../engine/find-addresses.mjs');
+		const line = '!'.repeat(200_000) + 'x' + '!'.repeat(200_000);
+		const start = performance.now();
+		// With the pattern /[,.!]+$/ this took many seconds; the loop in its place takes none.
+		expect(withoutEndMarks(line)).toBe('!'.repeat(200_000) + 'x');
+		expect(performance.now() - start).toBeLessThan(500);
+		expect(withoutEndMarks('kind regards,!.')).toBe('kind regards');
+		expect(withoutEndMarks('')).toBe('');
+	});
+});

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>piistrip</title>
+	<link rel="stylesheet" href="popup.css">
+	<script type="module" src="popup.js"></script>
+</head>
+<body>
+	<h1>[piistrip]</h1>
+	<p id="state" role="status"></p>
+
+	<label for="answer"><strong>Put the details back</strong><br>Select the answer in the chat before you open this, or paste it here.</label>
+	<textarea id="answer" rows="5" placeholder="Text with labels like [Name 1]"></textarea>
+	<button type="button" id="restore" class="main">Put the details back</button>
+	<div id="result" hidden>
+		<p id="note"></p>
+		<pre id="restored"></pre>
+		<button type="button" id="copy">Copy</button>
+	</div>
+
+	<div class="row">
+		<button type="button" id="download">Download the key</button>
+		<button type="button" id="forget">Forget the key</button>
+	</div>
+	<p class="small">The key holds the real details. It stays in this browser's memory and is gone when you close the browser. Nothing is sent anywhere.</p>
+	<p class="small">Long text, or want to check each detail? <a href="https://piistrip.com/" target="_blank" rel="noreferrer">piistrip.com</a><br>
+	Word, Excel or PDF file? <a href="https://automize.co.za/strip-personal-data?utm_source=piistrip-extension&amp;utm_medium=referral&amp;utm_campaign=files" target="_blank" rel="noreferrer">Free file tool by our sponsor, Automize</a></p>
+</body>
+</html>

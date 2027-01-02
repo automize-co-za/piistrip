@@ -20,7 +20,7 @@
  *
  */
 
-import { LABELS } from './base.mjs';
+import { escapeRe, fill, LABELS } from './base.mjs';
 import RULES from './rules.json' with { type: 'json' };
 
 /** @typedef {import('./base.mjs').PiiType} PiiType */
@@ -57,6 +57,7 @@ export function keyOf(type, value) {
 
 /** @param {string} v lower case, with dots, commas and runs of spaces as one space */
 const looseKey = (v) => v.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
+const COMPANY_TAIL = new RegExp(fill(RULES.patterns.company_tail), 'u');
 /** @param {string} v */
 const oneSpace = (v) => v.replace(/\s+/g, ' ');
 /** @param {string} v every character counts, and so does its case */
@@ -82,6 +83,8 @@ const KEY_OF = {
 		return looseKey(first?.trim() && !rest.length ? first + ' ' + last : v);
 	},
 	address: looseKey,
+	// "Acme Holdings (Pty) Ltd" is "Acme Holdings": the legal ending does not count.
+	company: (v) => looseKey(v.replace(COMPANY_TAIL, '')),
 	email: (v) => v.toLowerCase(),
 	dob: oneSpace,
 	date: oneSpace,
@@ -246,10 +249,13 @@ function addValues(entry, e) {
  * @param {KeyEntry[]} entries
  * @param {Map<string, KeyEntry>} byId
  * @param {Map<string, number>} next
+ * @param {string} text
  * @returns {KeyEntry} the next plain label of its kind, [Type N]
  */
-function topEntry(e, entries, byId, next) {
-	const n = (next.get(e.type) ?? 0) + 1;
+function topEntry(e, entries, byId, next, text) {
+	let n = (next.get(e.type) ?? 0) + 1;
+	// A label the text already holds is passed over: putting back must not fill in one that was there from the start.
+	while (text.includes(`[${LABELS[e.type]} ${n}]`)) n++;
 	next.set(e.type, n);
 	/** @type {KeyEntry} */
 	const entry = {label: `[${LABELS[e.type]} ${n}]`, type: e.type, key: e.key, values: []};
@@ -277,15 +283,18 @@ function usedPartLetters(entries, parentLabel) {
  * @param {Map<string, KeyEntry>} byId
  * @param {Map<string, string>} labels
  * @param {Set<string>} used
+ * @param {string} text
  */
-function addPartLabel(child, parentLabel, entries, byId, labels, used) {
+function addPartLabel(child, parentLabel, entries, byId, labels, used, text) {
 	const existing = byId.get(child.id);
 	if (existing !== undefined) {
 		addValues(existing, child);
 		labels.set(child.id, existing.label);
 		return;
 	}
-	const letter = 'abcdefghijklmnopqrstuvwxyz'.split('').find((candidate) => !used.has(candidate));
+	const letter = 'abcdefghijklmnopqrstuvwxyz'
+		.split('')
+		.find((candidate) => !used.has(candidate) && !text.includes(`${parentLabel.slice(0, -1)}${candidate}]`));
 	if (letter === undefined) return;
 	used.add(letter);
 	/** @type {KeyEntry} */
@@ -293,6 +302,27 @@ function addPartLabel(child, parentLabel, entries, byId, labels, used) {
 	byId.set(child.id, entry);
 	entries.push(entry);
 	labels.set(child.id, entry.label);
+}
+
+/**
+ * @param {Entity[]} top
+ * @param {Entity[]} accepted
+ * @param {KeyEntry[]} entries
+ * @param {Map<string, KeyEntry>} byId
+ * @param {Map<string, string>} labels
+ * @param {string} text
+ */
+function linkPartLabels(top, accepted, entries, byId, labels, text) {
+	for (const parent of top) {
+		const parentLabel = labels.get(parent.id);
+		if (!parentLabel) continue;
+		const order = new Map(orderedNameParts(parent).map(([word], index) => [word, index]));
+		const children = accepted
+			.filter((each) => each.parent === parent.id)
+			.sort((a, b) => (order.get(a.key) ?? order.size) - (order.get(b.key) ?? order.size));
+		const used = usedPartLetters(entries, parentLabel);
+		for (const child of children) addPartLabel(child, parentLabel, entries, byId, labels, used, text);
+	}
 }
 
 /**
@@ -304,9 +334,10 @@ function addPartLabel(child, parentLabel, entries, byId, labels, used) {
  *
  * @param {Entity[]} entities
  * @param {KeyFile|null} [key]
+ * @param {string} [text] the text the labels go into: a label it already holds is passed over
  * @returns {{labels: Map<string, string>, key: KeyFile}}
  */
-export function assignLabels(entities, key = null) {
+export function assignLabels(entities, key = null, text = '') {
 	/** @type {KeyEntry[]} */
 	const entries = (key?.entries ?? []).map((e) => ({...e, values: [...e.values]}));
 	/** @type {Map<string, KeyEntry>} */
@@ -318,26 +349,14 @@ export function assignLabels(entities, key = null) {
 	const accepted = entities.filter((each) => each.accepted);
 	const top = accepted.filter((each) => !each.parent);
 	for (const e of top) {
-		const entry = byId.get(e.id) ?? topEntry(e, entries, byId, next);
+		const entry = byId.get(e.id) ?? topEntry(e, entries, byId, next, text);
 		addValues(entry, e);
 		labels.set(e.id, entry.label);
 	}
-	for (const parent of top) {
-		const parentLabel = labels.get(parent.id);
-		if (!parentLabel) continue;
-		const order = new Map(orderedNameParts(parent).map(([word], index) => [word, index]));
-		const children = accepted
-			.filter((each) => each.parent === parent.id)
-			.sort((a, b) => (order.get(a.key) ?? order.size) - (order.get(b.key) ?? order.size));
-		const used = usedPartLetters(entries, parentLabel);
-		for (const child of children) addPartLabel(child, parentLabel, entries, byId, labels, used);
-	}
+	linkPartLabels(top, accepted, entries, byId, labels, text);
 
 	return {labels, key: {kind: KEY_KIND, version: 1, created: key ? key.created : new Date().toISOString(), entries}};
 }
-
-/** @param {string} s */
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * A pattern for one way of writing a detail: any run of spaces matches any
@@ -405,19 +424,22 @@ export function buildMatchers(entities, labels) {
  */
 export function matchesIn(text, matchers) {
 	/** @type {Array<{start: number, end: number, label: string}>} */
-	const found = [];
+	const every = [];
 	for (const {re, lookup} of matchers) {
 		re.lastIndex = 0;
 		for (const m of text.matchAll(re)) {
 			if (m.index === undefined) continue;
 			const norm = m[0].replace(/\s+/g, ' ');
 			const label = lookup.get(norm) ?? lookup.get(norm.toLowerCase());
-			if (!label) continue;
-			const start = m.index;
-			const end = start + m[0].length;
-			if (found.some((f) => start < f.end && f.start < end)) continue;
-			found.push({start, end, label});
+			if (label) every.push({start: m.index, end: m.index + m[0].length, label});
 		}
+	}
+	// Where two overlap the longer one is kept, so a company ("Martinez Holdings Ltd")
+	// wins over a person's surname inside it. sort() keeps the order among equals.
+	/** @type {Array<{start: number, end: number, label: string}>} */
+	const found = [];
+	for (const m of every.sort((a, b) => (b.end - b.start) - (a.end - a.start))) {
+		if (!found.some((f) => m.start < f.end && f.start < m.end)) found.push(m);
 	}
 	return found.sort((a, b) => a.start - b.start);
 }

@@ -1,6 +1,7 @@
 import json
 import os
 import stat
+from importlib.resources import files
 
 import pytest
 
@@ -239,3 +240,8 @@ def test_a_secret_is_only_the_same_secret_when_every_letter_matches():
 def test_each_check_accepts_the_real_thing_and_rejects_one_off(name, good, bad):
     assert CHECKS[name](good) is True
     assert CHECKS[name](bad) is False
+
+
+def test_the_package_says_it_is_typed():
+    # py.typed is what tells a type checker to read piistrip's own types.
+    assert files("piistrip").joinpath("py.typed").is_file()

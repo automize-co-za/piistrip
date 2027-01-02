@@ -754,7 +754,7 @@
     "0825551234"
    ]
   ],
-  "stripped": "[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; [Phone 1] not"
+  "stripped": "[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; [Phone 2] not"
  },
  {
   "text": "gives a first name found alone the label of the one full name it is part of",
@@ -3025,21 +3025,21 @@
   "stripped": "Medicare 2123 45671 1"
  },
  {
-  "text": "Aadhaar 2341 2341 2340",
+  "text": "Aadhaar 2341 2341 2346",
   "findings": [
    [
     "national_id",
-    "2341 2341 2340"
+    "2341 2341 2346"
    ]
   ],
   "stripped": "Aadhaar [National ID 1]"
  },
  {
-  "text": "Her number 2341 2341 2340 is on the form.",
+  "text": "Her number 2341 2341 2346 is on the form.",
   "findings": [
    [
     "national_id",
-    "2341 2341 2340"
+    "2341 2341 2346"
    ]
   ],
   "stripped": "Her number [National ID 1] is on the form."
@@ -4188,6 +4188,66 @@
   "stripped": "Charity Registration Number: 111111"
  },
  {
+  "text": "She lives in Ballymore, Co. Kildare.",
+  "findings": [
+   [
+    "address",
+    "Ballymore, Co. Kildare"
+   ]
+  ],
+  "stripped": "She lives in [Address 1]."
+ },
+ {
+  "text": "We moved to Clonmel, Co. Tipperary last year.",
+  "findings": [
+   [
+    "address",
+    "Clonmel, Co. Tipperary"
+   ]
+  ],
+  "stripped": "We moved to [Address 1] last year."
+ },
+ {
+  "text": "She lives in Ballymore, County Kildare.",
+  "findings": [
+   [
+    "address",
+    "Ballymore, County Kildare"
+   ]
+  ],
+  "stripped": "She lives in [Address 1]."
+ },
+ {
+  "text": "They live in Ballina, Co. Mayo F26 D8R0.",
+  "findings": [
+   [
+    "address",
+    "Ballina, Co. Mayo F26 D8R0"
+   ]
+  ],
+  "stripped": "They live in [Address 1]."
+ },
+ {
+  "text": "The county of Kildare is large.",
+  "findings": [],
+  "stripped": "The county of Kildare is large."
+ },
+ {
+  "text": "He lives in Dublin now.",
+  "findings": [],
+  "stripped": "He lives in Dublin now."
+ },
+ {
+  "text": "Her address is Ballymore, Co. Kildare.",
+  "findings": [
+   [
+    "address",
+    "Ballymore, Co. Kildare"
+   ]
+  ],
+  "stripped": "Her address is [Address 1]."
+ },
+ {
   "text": "Version 123.456.7890 is not out.",
   "findings": [],
   "stripped": "Version 123.456.7890 is not out."
@@ -4269,13 +4329,23 @@
  },
  {
   "text": "NIF: 123456788",
-  "findings": [],
-  "stripped": "NIF: 123456788"
+  "findings": [
+   [
+    "tax_ref",
+    "123456788"
+   ]
+  ],
+  "stripped": "NIF: [Tax number 1]"
  },
  {
   "text": "NIF 111111111",
-  "findings": [],
-  "stripped": "NIF 111111111"
+  "findings": [
+   [
+    "tax_ref",
+    "111111111"
+   ]
+  ],
+  "stripped": "NIF [Tax number 1]"
  },
  {
   "text": "Order 123456789 was shipped",
@@ -4866,12 +4936,7 @@
  },
  {
   "text": "The hash 0x52908400098527886E0F7030069857D2E4169EE is one short.",
-  "findings": [
-   [
-    "card",
-    "52908400098527886"
-   ]
-  ],
+  "findings": [],
   "stripped": "The hash 0x52908400098527886E0F7030069857D2E4169EE is one short."
  },
  {
@@ -4933,6 +4998,1703 @@
   "text": "Item 120685-100A is back in stock.",
   "findings": [],
   "stripped": "Item 120685-100A is back in stock."
+ },
+ {
+  "text": "He moved to Acme Holdings, Co. Director of sales.",
+  "findings": [],
+  "stripped": "He moved to Acme Holdings, Co. Director of sales."
+ },
+ {
+  "text": "She lives in New York, County Clerk said.",
+  "findings": [],
+  "stripped": "She lives in New York, County Clerk said."
+ },
+ {
+  "text": "I live in Ballymore, Co. Kildare.",
+  "findings": [
+   [
+    "address",
+    "Ballymore, Co. Kildare"
+   ]
+  ],
+  "stripped": "I live in [Address 1]."
+ },
+ {
+  "text": "They live in Ballina, Co. Mayo.",
+  "findings": [
+   [
+    "address",
+    "Ballina, Co. Mayo"
+   ]
+  ],
+  "stripped": "They live in [Address 1]."
+ },
+ {
+  "text": "She is based in Ballymore, Co. Kildare.",
+  "findings": [
+   [
+    "address",
+    "Ballymore, Co. Kildare"
+   ]
+  ],
+  "stripped": "She is based in [Address 1]."
+ },
+ {
+  "text": "My license is D1234567.",
+  "findings": [
+   [
+    "licence",
+    "D1234567"
+   ]
+  ],
+  "stripped": "My license is [Driver's license 1]."
+ },
+ {
+  "text": "License #: D1234567",
+  "findings": [],
+  "stripped": "License #: D1234567"
+ },
+ {
+  "text": "DL D1234567",
+  "findings": [],
+  "stripped": "DL D1234567"
+ },
+ {
+  "text": "License is D1234567",
+  "findings": [],
+  "stripped": "License is D1234567"
+ },
+ {
+  "text": "The dl folder holds notes.",
+  "findings": [],
+  "stripped": "The dl folder holds notes."
+ },
+ {
+  "text": "My licence is AB1234567.",
+  "findings": [
+   [
+    "licence",
+    "AB1234567"
+   ]
+  ],
+  "stripped": "My licence is [Driver's license 1]."
+ },
+ {
+  "text": "The license is MIT-2024 compatible.",
+  "findings": [],
+  "stripped": "The license is MIT-2024 compatible."
+ },
+ {
+  "text": "The software license is ABC12345 per seat.",
+  "findings": [],
+  "stripped": "The software license is ABC12345 per seat."
+ },
+ {
+  "text": "Her licence is AB1234567.",
+  "findings": [
+   [
+    "licence",
+    "AB1234567"
+   ]
+  ],
+  "stripped": "Her licence is [Driver's license 1]."
+ },
+ {
+  "text": "Driver's license is XY9876543.",
+  "findings": [
+   [
+    "licence",
+    "XY9876543"
+   ]
+  ],
+  "stripped": "Driver's license is [Driver's license 1]."
+ },
+ {
+  "text": "The score was 21-D-5 in the log.",
+  "findings": [],
+  "stripped": "The score was 21-D-5 in the log."
+ },
+ {
+  "text": "Reg: 231-D-12345 is on the car.",
+  "findings": [
+   [
+    "vehicle",
+    "231-D-12345"
+   ]
+  ],
+  "stripped": "Reg: [Vehicle 1] is on the car."
+ },
+ {
+  "text": "231-D-12345 was parked outside.",
+  "findings": [
+   [
+    "vehicle",
+    "231-D-12345"
+   ]
+  ],
+  "stripped": "[Vehicle 1] was parked outside."
+ },
+ {
+  "text": "87-D-12345 is an older plate.",
+  "findings": [
+   [
+    "vehicle",
+    "87-D-12345"
+   ]
+  ],
+  "stripped": "[Vehicle 1] is an older plate."
+ },
+ {
+  "text": "12-D-3 and 12-D-4 were both wrong.",
+  "findings": [],
+  "stripped": "12-D-3 and 12-D-4 were both wrong."
+ },
+ {
+  "text": "The plate 211-D-9 is short.",
+  "findings": [
+   [
+    "vehicle",
+    "211-D-9"
+   ]
+  ],
+  "stripped": "The plate [Vehicle 1] is short."
+ },
+ {
+  "text": "Reg: 211-D-9",
+  "findings": [
+   [
+    "vehicle",
+    "211-D-9"
+   ]
+  ],
+  "stripped": "Reg: [Vehicle 1]"
+ },
+ {
+  "text": "Her car is 12-LM-45, a Leitrim plate.",
+  "findings": [
+   [
+    "vehicle",
+    "12-LM-45"
+   ]
+  ],
+  "stripped": "Her car is [Vehicle 1], a Leitrim plate."
+ },
+ {
+  "text": "The cargo bay 21-D-5 is full.",
+  "findings": [],
+  "stripped": "The cargo bay 21-D-5 is full."
+ },
+ {
+  "text": "Our regular score 12-D-3 stands.",
+  "findings": [],
+  "stripped": "Our regular score 12-D-3 stands."
+ },
+ {
+  "text": "The carpet code 21-D-5 is blue.",
+  "findings": [],
+  "stripped": "The carpet code 21-D-5 is blue."
+ },
+ {
+  "text": "EMŠO: 0101006500006",
+  "findings": [
+   [
+    "national_id",
+    "0101006500006"
+   ]
+  ],
+  "stripped": "EMŠO: [National ID 1]"
+ },
+ {
+  "text": "Rojena v Ljubljani, 0101006500006, stanuje v Mariboru.",
+  "findings": [
+   [
+    "national_id",
+    "0101006500006"
+   ]
+  ],
+  "stripped": "Rojena v Ljubljani, [National ID 1], stanuje v Mariboru."
+ },
+ {
+  "text": "Davčna številka: 50223054",
+  "findings": [
+   [
+    "tax_ref",
+    "50223054"
+   ]
+  ],
+  "stripped": "Davčna številka: [Tax number 1]"
+ },
+ {
+  "text": "Davčna številka: 50223055",
+  "findings": [],
+  "stripped": "Davčna številka: 50223055"
+ },
+ {
+  "text": "Invoice 50223054 was paid on Friday.",
+  "findings": [],
+  "stripped": "Invoice 50223054 was paid on Friday."
+ },
+ {
+  "text": "Matricule: 1893 12 01 057 32",
+  "findings": [
+   [
+    "national_id",
+    "1893 12 01 057 32"
+   ]
+  ],
+  "stripped": "Matricule: [National ID 1]"
+ },
+ {
+  "text": "Son matricule national est 1893120105732.",
+  "findings": [
+   [
+    "national_id",
+    "1893120105732"
+   ]
+  ],
+  "stripped": "Son matricule national est [National ID 1]."
+ },
+ {
+  "text": "Dossier 1893120105732 reçu.",
+  "findings": [
+   [
+    "national_id",
+    "1893120105732"
+   ]
+  ],
+  "stripped": "Dossier [National ID 1] reçu."
+ },
+ {
+  "text": "Dossier 1893120105733 reçu.",
+  "findings": [],
+  "stripped": "Dossier 1893120105733 reçu."
+ },
+ {
+  "text": "Adóazonosító jel: 8071592153",
+  "findings": [
+   [
+    "tax_ref",
+    "8071592153"
+   ]
+  ],
+  "stripped": "Adóazonosító jel: [Tax number 1]"
+ },
+ {
+  "text": "Adóazonosító jel: 8071592154",
+  "findings": [],
+  "stripped": "Adóazonosító jel: 8071592154"
+ },
+ {
+  "text": "Személyi azonosító: 2 850612 1234",
+  "findings": [
+   [
+    "national_id",
+    "2 850612 1234"
+   ]
+  ],
+  "stripped": "Személyi azonosító: [National ID 1]"
+ },
+ {
+  "text": "TAJ szám: 123 456 789",
+  "findings": [
+   [
+    "national_id",
+    "123 456 789"
+   ]
+  ],
+  "stripped": "TAJ szám: [National ID 1]"
+ },
+ {
+  "text": "The Taj Mahal opened at 9.",
+  "findings": [],
+  "stripped": "The Taj Mahal opened at 9."
+ },
+ {
+  "text": "Personas kods: 161175-19997",
+  "findings": [
+   [
+    "national_id",
+    "161175-19997"
+   ]
+  ],
+  "stripped": "Personas kods: [National ID 1]"
+ },
+ {
+  "text": "Viņas personas kods ir 32867300679.",
+  "findings": [
+   [
+    "national_id",
+    "32867300679"
+   ]
+  ],
+  "stripped": "Viņas personas kods ir [National ID 1]."
+ },
+ {
+  "text": "Jānis, 161175-19997, Rīga.",
+  "findings": [
+   [
+    "name",
+    "Jānis"
+   ],
+   [
+    "national_id",
+    "161175-19997"
+   ]
+  ],
+  "stripped": "[Name 1], [National ID 1], Rīga."
+ },
+ {
+  "text": "Kods 328673-00679 ir jauns.",
+  "findings": [
+   [
+    "national_id",
+    "328673-00679"
+   ]
+  ],
+  "stripped": "Kods [National ID 1] ir jauns."
+ },
+ {
+  "text": "Order 161375-19997 shipped.",
+  "findings": [],
+  "stripped": "Order 161375-19997 shipped."
+ },
+ {
+  "text": "Ticket 328673-00677 closed.",
+  "findings": [],
+  "stripped": "Ticket 328673-00677 closed."
+ },
+ {
+  "text": "TIC: 00123123T",
+  "findings": [
+   [
+    "tax_ref",
+    "00123123T"
+   ]
+  ],
+  "stripped": "TIC: [Tax number 1]"
+ },
+ {
+  "text": "Α.Φ.Τ.: 99652156X",
+  "findings": [
+   [
+    "national_id",
+    "99652156X"
+   ]
+  ],
+  "stripped": "Α.Φ.Τ.: [National ID 1]"
+ },
+ {
+  "text": "Cyprus tax file 10259033P is open.",
+  "findings": [
+   [
+    "tax_ref",
+    "10259033P"
+   ]
+  ],
+  "stripped": "Cyprus tax file [Tax number 1] is open."
+ },
+ {
+  "text": "Part 10259033Z is out of stock.",
+  "findings": [],
+  "stripped": "Part 10259033Z is out of stock."
+ },
+ {
+  "text": "Αριθμός Ταυτότητας: 876543",
+  "findings": [
+   [
+    "national_id",
+    "876543"
+   ]
+  ],
+  "stripped": "Αριθμός Ταυτότητας: [National ID 1]"
+ },
+ {
+  "text": "Cyprus ID 1234567 was shown at the desk.",
+  "findings": [
+   [
+    "national_id",
+    "1234567"
+   ]
+  ],
+  "stripped": "Cyprus ID [National ID 1] was shown at the desk."
+ },
+ {
+  "text": "ID card no: 0123456M",
+  "findings": [
+   [
+    "national_id",
+    "0123456M"
+   ]
+  ],
+  "stripped": "ID card no: [National ID 1]"
+ },
+ {
+  "text": "Karta tal-Identità 45678G",
+  "findings": [
+   [
+    "national_id",
+    "45678G"
+   ]
+  ],
+  "stripped": "Karta tal-Identità [National ID 1]"
+ },
+ {
+  "text": "ID card number: 1234567W",
+  "findings": [],
+  "stripped": "ID card number: 1234567W"
+ },
+ {
+  "text": "Seat 0123456M is by the window.",
+  "findings": [],
+  "stripped": "Seat 0123456M is by the window."
+ },
+ {
+  "text": "TIC: 10259033 P",
+  "findings": [
+   [
+    "tax_ref",
+    "10259033 P"
+   ]
+  ],
+  "stripped": "TIC: [Tax number 1]"
+ },
+ {
+  "text": "VAT number CY10259033P",
+  "findings": [
+   [
+    "vat",
+    "CY10259033P"
+   ]
+  ],
+  "stripped": "VAT number [VAT number 1]"
+ },
+ {
+  "text": "VAT: BG123456789, CZ12345678, EE123456789, EL123456789, FI12345678, HR12345678901, HU12345678.",
+  "findings": [
+   [
+    "vat",
+    "BG123456789"
+   ],
+   [
+    "vat",
+    "CZ12345678"
+   ],
+   [
+    "vat",
+    "EE123456789"
+   ],
+   [
+    "vat",
+    "EL123456789"
+   ],
+   [
+    "vat",
+    "FI12345678"
+   ],
+   [
+    "vat",
+    "HR12345678901"
+   ],
+   [
+    "vat",
+    "HU12345678"
+   ]
+  ],
+  "stripped": "VAT: [VAT number 1], [VAT number 2], [VAT number 3], [VAT number 4], [VAT number 5], [VAT number 6], [VAT number 7]."
+ },
+ {
+  "text": "VAT: LT123456789012, LT123456789, LV12345678901, MT12345678, RO1234567890, SI50223054, SK1234567890.",
+  "findings": [
+   [
+    "vat",
+    "LT123456789012"
+   ],
+   [
+    "vat",
+    "LT123456789"
+   ],
+   [
+    "vat",
+    "LV12345678901"
+   ],
+   [
+    "vat",
+    "MT12345678"
+   ],
+   [
+    "vat",
+    "RO1234567890"
+   ],
+   [
+    "vat",
+    "SI50223054"
+   ],
+   [
+    "vat",
+    "SK1234567890"
+   ]
+  ],
+  "stripped": "VAT: [VAT number 1], [VAT number 2], [VAT number 3], [VAT number 4], [VAT number 5], [VAT number 6], [VAT number 7]."
+ },
+ {
+  "text": "Seat MT12 and gate SI5 are close, and CZ1234 is a flight.",
+  "findings": [],
+  "stripped": "Seat MT12 and gate SI5 are close, and CZ1234 is a flight."
+ },
+ {
+  "text": "In Florida she showed M625-481-79-203-0 at the counter.",
+  "findings": [
+   [
+    "licence",
+    "M625-481-79-203-0"
+   ]
+  ],
+  "stripped": "In Florida she showed [Driver's license 1] at the counter."
+ },
+ {
+  "text": "Illinois: K530-4417-9026 on file.",
+  "findings": [
+   [
+    "licence",
+    "K530-4417-9026"
+   ]
+  ],
+  "stripped": "Illinois: [Driver's license 1] on file."
+ },
+ {
+  "text": "Wisconsin J525-4209-0465-07 expired in March.",
+  "findings": [
+   [
+    "licence",
+    "J525-4209-0465-07"
+   ]
+  ],
+  "stripped": "Wisconsin [Driver's license 1] expired in March."
+ },
+ {
+  "text": "Maryland S-514-778-616-977 was scanned.",
+  "findings": [
+   [
+    "licence",
+    "S-514-778-616-977"
+   ]
+  ],
+  "stripped": "Maryland [Driver's license 1] was scanned."
+ },
+ {
+  "text": "Michigan B 450 621 870 334 is suspended.",
+  "findings": [
+   [
+    "licence",
+    "B 450 621 870 334"
+   ]
+  ],
+  "stripped": "Michigan [Driver's license 1] is suspended."
+ },
+ {
+  "text": "Minnesota T512-040-915-660 was renewed.",
+  "findings": [
+   [
+    "licence",
+    "T512-040-915-660"
+   ]
+  ],
+  "stripped": "Minnesota [Driver's license 1] was renewed."
+ },
+ {
+  "text": "New Jersey D6101 40706 02415 is valid.",
+  "findings": [
+   [
+    "licence",
+    "D6101 40706 02415"
+   ]
+  ],
+  "stripped": "New Jersey [Driver's license 1] is valid."
+ },
+ {
+  "text": "The clerk typed W2031557301284 twice.",
+  "findings": [
+   [
+    "licence",
+    "W2031557301284"
+   ]
+  ],
+  "stripped": "The clerk typed [Driver's license 1] twice."
+ },
+ {
+  "text": "Flight A320 1200 1300 lands late.",
+  "findings": [],
+  "stripped": "Flight A320 1200 1300 lands late."
+ },
+ {
+  "text": "Model B1234567890 ships Monday.",
+  "findings": [],
+  "stripped": "Model B1234567890 ships Monday."
+ },
+ {
+  "text": "Part A123-4567 is in bin 8901.",
+  "findings": [],
+  "stripped": "Part A123-4567 is in bin 8901."
+ },
+ {
+  "text": "Bus K 100 200 runs every 30 minutes.",
+  "findings": [],
+  "stripped": "Bus K 100 200 runs every 30 minutes."
+ },
+ {
+  "text": "Paid with X4111111111111111 today.",
+  "findings": [],
+  "stripped": "Paid with X4111111111111111 today."
+ },
+ {
+  "text": "Paid with card_4111111111111111 today.",
+  "findings": [
+   [
+    "card",
+    "4111111111111111"
+   ]
+  ],
+  "stripped": "Paid with card_[Card 1] today."
+ },
+ {
+  "text": "Florida R300-114-65-820-2 is the second card.",
+  "findings": [
+   [
+    "licence",
+    "R300-114-65-820-2"
+   ]
+  ],
+  "stripped": "Florida [Driver's license 1] is the second card."
+ },
+ {
+  "text": "Send it to 1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU7 today.",
+  "findings": [
+   [
+    "wallet",
+    "1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU7"
+   ]
+  ],
+  "stripped": "Send it to [Crypto wallet 1] today."
+ },
+ {
+  "text": "The shared wallet 3CSTcAx4TNqhJLwUYQbzaqhz1oYHsK5YbJ holds the deposit.",
+  "findings": [
+   [
+    "wallet",
+    "3CSTcAx4TNqhJLwUYQbzaqhz1oYHsK5YbJ"
+   ]
+  ],
+  "stripped": "The shared wallet [Crypto wallet 1] holds the deposit."
+ },
+ {
+  "text": "Address 111epkTAVXP4oSHiwit7zKEehfTF386W2 starts with three ones.",
+  "findings": [
+   [
+    "wallet",
+    "111epkTAVXP4oSHiwit7zKEehfTF386W2"
+   ]
+  ],
+  "stripped": "Address [Crypto wallet 1] starts with three ones."
+ },
+ {
+  "text": "Token 1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU8 has a typo in it.",
+  "findings": [],
+  "stripped": "Token 1i7PzNZFayquwNKgS3iQtM2TVeX9tuRU8 has a typo in it."
+ },
+ {
+  "text": "The code 3AbCdEfGhJkLmNpQrStUvWxYz12345678 is made up.",
+  "findings": [],
+  "stripped": "The code 3AbCdEfGhJkLmNpQrStUvWxYz12345678 is made up."
+ },
+ {
+  "text": "NIF: 045123454",
+  "findings": [
+   [
+    "tax_ref",
+    "045123454"
+   ]
+  ],
+  "stripped": "NIF: [Tax number 1]"
+ },
+ {
+  "text": "NIPC 999 999 999 consta da fatura.",
+  "findings": [
+   [
+    "tax_ref",
+    "999 999 999"
+   ]
+  ],
+  "stripped": "NIPC [Tax number 1] consta da fatura."
+ },
+ {
+  "text": "O NIF mudou em 2020 e o pedido 045123454 seguiu.",
+  "findings": [
+   [
+    "phone",
+    "045123454"
+   ]
+  ],
+  "stripped": "O NIF mudou em 2020 e o pedido [Phone 1] seguiu."
+ },
+ {
+  "text": "O contribuinte pagou 123 456 788 euros em maio.",
+  "findings": [],
+  "stripped": "O contribuinte pagou 123 456 788 euros em maio."
+ },
+ {
+  "text": "Número de contribuinte: 123456788",
+  "findings": [],
+  "stripped": "Número de contribuinte: 123456788"
+ },
+ {
+  "text": "Meeting 4155550123 was moved.",
+  "findings": [],
+  "stripped": "Meeting 4155550123 was moved."
+ },
+ {
+  "text": "Routine check 1234567890 done.",
+  "findings": [],
+  "stripped": "Routine check 1234567890 done."
+ },
+ {
+  "text": "He paid 1234567 for the car.",
+  "findings": [],
+  "stripped": "He paid 1234567 for the car."
+ },
+ {
+  "text": "The stubborn 12/03/1998 record stays.",
+  "findings": [],
+  "stripped": "The stubborn 12/03/1998 record stays."
+ },
+ {
+  "text": "Valid 123456 tickets were sold.",
+  "findings": [],
+  "stripped": "Valid 123456 tickets were sold."
+ },
+ {
+  "text": "Resort code 445566 gets a discount.",
+  "findings": [],
+  "stripped": "Resort code 445566 gets a discount."
+ },
+ {
+  "text": "Subaccount number 12345678 is closed.",
+  "findings": [
+   [
+    "bank_account",
+    "12345678"
+   ]
+  ],
+  "stripped": "Subaccount number [Bank account 1] is closed."
+ },
+ {
+  "text": "Registration number: 2015/123456/07",
+  "findings": [
+   [
+    "company_reg",
+    "2015/123456/07"
+   ]
+  ],
+  "stripped": "Registration number: [Company number 1]"
+ },
+ {
+  "text": "Acme Holdings (Pty) Ltd, 2019/482113/07, Sandton.",
+  "findings": [
+   [
+    "company_reg",
+    "2019/482113/07"
+   ]
+  ],
+  "stripped": "Acme Holdings (Pty) Ltd, [Company number 1], Sandton."
+ },
+ {
+  "text": "The close corporation CK 1998/051207/23 was converted.",
+  "findings": [
+   [
+    "company_reg",
+    "CK 1998/051207/23"
+   ]
+  ],
+  "stripped": "The close corporation [Company number 1] was converted."
+ },
+ {
+  "text": "Enterprise K2012/099871/08 is a non-profit company.",
+  "findings": [
+   [
+    "company_reg",
+    "K2012/099871/08"
+   ]
+  ],
+  "stripped": "Enterprise [Company number 1] is a non-profit company."
+ },
+ {
+  "text": "Ratio 2015/123456/99 is not a company.",
+  "findings": [],
+  "stripped": "Ratio 2015/123456/99 is not a company."
+ },
+ {
+  "text": "See pages 2015/123456/078 of the file.",
+  "findings": [],
+  "stripped": "See pages 2015/123456/078 of the file."
+ },
+ {
+  "text": "VAT number: 4555012345",
+  "findings": [
+   [
+    "vat",
+    "4555012345"
+   ]
+  ],
+  "stripped": "VAT number: [VAT number 1]"
+ },
+ {
+  "text": "VAT no 4100009879 appears on the tax invoice.",
+  "findings": [
+   [
+    "vat",
+    "4100009879"
+   ]
+  ],
+  "stripped": "VAT no [VAT number 1] appears on the tax invoice."
+ },
+ {
+  "text": "BTW-nommer: 4298765001",
+  "findings": [
+   [
+    "vat",
+    "4298765001"
+   ]
+  ],
+  "stripped": "BTW-nommer: [VAT number 1]"
+ },
+ {
+  "text": "VAT reg 4 555 012 345",
+  "findings": [
+   [
+    "vat",
+    "4 555 012 345"
+   ]
+  ],
+  "stripped": "VAT reg [VAT number 1]"
+ },
+ {
+  "text": "VAT number: 4555012346",
+  "findings": [],
+  "stripped": "VAT number: 4555012346"
+ },
+ {
+  "text": "VAT of 15% on 4555012345 units.",
+  "findings": [],
+  "stripped": "VAT of 15% on 4555012345 units."
+ },
+ {
+  "text": "PAYE reference number: 7555012345",
+  "findings": [
+   [
+    "tax_ref",
+    "7555012345"
+   ]
+  ],
+  "stripped": "PAYE reference number: [Tax number 1]"
+ },
+ {
+  "text": "SDL number L555012345 and UIF number U555012345 are on the EMP201.",
+  "findings": [
+   [
+    "tax_ref",
+    "L555012345"
+   ],
+   [
+    "tax_ref",
+    "U555012345"
+   ]
+  ],
+  "stripped": "SDL number [Tax number 1] and UIF number [Tax number 2] are on the EMP201."
+ },
+ {
+  "text": "The levy number L555012345 was paid late.",
+  "findings": [
+   [
+    "tax_ref",
+    "L555012345"
+   ]
+  ],
+  "stripped": "The levy number [Tax number 1] was paid late."
+ },
+ {
+  "text": "PAYE ref 7555012346",
+  "findings": [],
+  "stripped": "PAYE ref 7555012346"
+ },
+ {
+  "text": "Part U555012346 is on back order.",
+  "findings": [],
+  "stripped": "Part U555012346 is on back order."
+ },
+ {
+  "text": "SARS reference number: 2555012349",
+  "findings": [
+   [
+    "tax_ref",
+    "2555012349"
+   ]
+  ],
+  "stripped": "SARS reference number: [Tax number 1]"
+ },
+ {
+  "text": "Belastingnommer 9123004567",
+  "findings": [
+   [
+    "tax_ref",
+    "9123004567"
+   ]
+  ],
+  "stripped": "Belastingnommer [Tax number 1]"
+ },
+ {
+  "text": "Belastingnommer 9123004568",
+  "findings": [],
+  "stripped": "Belastingnommer 9123004568"
+ },
+ {
+  "text": "Acme Holdings (Pty) Ltd signed on Monday. Later Acme Holdings paid the deposit.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Acme Holdings (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Acme Holdings"
+   ]
+  ],
+  "stripped": "[Company 1] signed on Monday. Later [Company 1] paid the deposit."
+ },
+ {
+  "text": "The invoice from Beta Inc. is due, and Smith & Jones LLP will check it.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Beta Inc."
+   ],
+   [
+    "company",
+    "Smith & Jones LLP"
+   ]
+  ],
+  "stripped": "The invoice from [Company 1] is due, and [Company 2] will check it."
+ },
+ {
+  "text": "Dear Gamma GmbH, we met Delta B.V. and Société Générale S.A. in Paris.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Gamma GmbH"
+   ],
+   [
+    "company",
+    "Delta B.V."
+   ],
+   [
+    "company",
+    "Société Générale S.A."
+   ]
+  ],
+  "stripped": "Dear [Company 1], we met [Company 2] and [Company 3] in Paris."
+ },
+ {
+  "text": "Karoo Plumbing CC and the Ubuntu Trust NPC share an office.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Karoo Plumbing CC"
+   ],
+   [
+    "company",
+    "Ubuntu Trust NPC"
+   ]
+  ],
+  "stripped": "[Company 1] and the [Company 2] share an office."
+ },
+ {
+  "text": "NORTHWIND TRADERS (PTY) LTD is the seller; Northwind Traders is not.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "NORTHWIND TRADERS (PTY) LTD"
+   ],
+   [
+    "company",
+    "Northwind Traders"
+   ]
+  ],
+  "stripped": "[Company 1] is the seller; [Company 1] is not."
+ },
+ {
+  "text": "4Sight Holdings Ltd and Bank of Springfield Limited were both named.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "4Sight Holdings Ltd"
+   ],
+   [
+    "company",
+    "Bank of Springfield Limited"
+   ]
+  ],
+  "stripped": "[Company 1] and [Company 2] were both named."
+ },
+ {
+  "text": "Please CC: Maria on this, and send it to the Parent Company today.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Maria"
+   ]
+  ],
+  "stripped": "Please CC: [Name 1] on this, and send it to the Parent Company today."
+ },
+ {
+  "text": "We are limited by time, and the corporation tax is due.",
+  "options": {
+   "companies": true
+  },
+  "findings": [],
+  "stripped": "We are limited by time, and the corporation tax is due."
+ },
+ {
+  "text": "The Inc. magazine ran it, and Ltd is short for limited.",
+  "options": {
+   "companies": true
+  },
+  "findings": [],
+  "stripped": "The Inc. magazine ran it, and Ltd is short for limited."
+ },
+ {
+  "text": "Blood type AG was a typo, said the nurse.",
+  "options": {
+   "companies": true
+  },
+  "findings": [],
+  "stripped": "Blood type AG was a typo, said the nurse."
+ },
+ {
+  "text": "Contoso Pte. Ltd. (c/o Fabrikam Sdn. Bhd.) wrote to Adatum Corp about Acme.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Contoso Pte. Ltd."
+   ],
+   [
+    "company",
+    "Fabrikam Sdn. Bhd."
+   ],
+   [
+    "company",
+    "Adatum Corp"
+   ]
+  ],
+  "stripped": "[Company 1] (c/o [Company 2]) wrote to [Company 3] about Acme."
+ },
+ {
+  "text": "Yesterday Contoso Ltd called, and Monday Fabrikam Inc. replied.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Contoso Ltd"
+   ],
+   [
+    "company",
+    "Fabrikam Inc."
+   ]
+  ],
+  "stripped": "Yesterday [Company 1] called, and Monday [Company 2] replied."
+ },
+ {
+  "text": "Mr Smith of Litware LLC sent it To Adatum Corporation.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Smith"
+   ],
+   [
+    "company",
+    "Litware LLC"
+   ],
+   [
+    "company",
+    "Adatum Corporation"
+   ]
+  ],
+  "stripped": "Mr [Name 1] of [Company 1] sent it To [Company 2]."
+ },
+ {
+  "text": "Pay Acme Holdings (Pty) Ltd today. Then Contoso Ltd will ship.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Acme Holdings (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Contoso Ltd"
+   ]
+  ],
+  "stripped": "Pay [Company 1] today. Then [Company 2] will ship."
+ },
+ {
+  "text": "Quarterly Fabrikam Inc. reports are late.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Quarterly Fabrikam Inc."
+   ]
+  ],
+  "stripped": "[Company 1] reports are late."
+ },
+ {
+  "text": "Forward it to Maria Lopez CC: Finance.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Maria Lopez C"
+   ]
+  ],
+  "stripped": "Forward it to [Name 1a] [Name 1b] CC: Finance."
+ },
+ {
+  "text": "Veldt Mining (Proprietary) Limited and Kalahari Foods Pty Ltd supply Umgeni Power SOC Ltd.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Veldt Mining (Proprietary) Limited"
+   ],
+   [
+    "company",
+    "Kalahari Foods Pty Ltd"
+   ],
+   [
+    "company",
+    "Umgeni Power SOC Ltd"
+   ]
+  ],
+  "stripped": "[Company 1] and [Company 2] supply [Company 3]."
+ },
+ {
+  "text": "Müller Maschinenbau GmbH & Co. KG sold it to Cementos Azteca S.A. de C.V. last year.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Müller Maschinenbau GmbH & Co. KG"
+   ],
+   [
+    "company",
+    "Cementos Azteca S.A. de C.V."
+   ]
+  ],
+  "stripped": "[Company 1] sold it to [Company 2] last year."
+ },
+ {
+  "text": "OAKFIELD LIMITED, BLUEBIRD INC. and Harbor Freightways Incorporated are listed.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "OAKFIELD LIMITED"
+   ],
+   [
+    "company",
+    "BLUEBIRD INC."
+   ],
+   [
+    "company",
+    "Harbor Freightways Incorporated"
+   ]
+  ],
+  "stripped": "[Company 1], [Company 2] and [Company 3] are listed."
+ },
+ {
+  "text": "Pine Ridge L.L.C. bought shares in Thornbury PLC and Ashdown plc.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Pine Ridge L.L.C."
+   ],
+   [
+    "company",
+    "Thornbury PLC"
+   ],
+   [
+    "company",
+    "Ashdown plc"
+   ]
+  ],
+  "stripped": "[Company 1] bought shares in [Company 2] and [Company 3]."
+ },
+ {
+  "text": "Helvetia Werke AG, Brandt KG and Sportverein Nord e.V. are in Germany.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Helvetia Werke AG"
+   ],
+   [
+    "company",
+    "Brandt KG"
+   ],
+   [
+    "company",
+    "Sportverein Nord e.V."
+   ]
+  ],
+  "stripped": "[Company 1], [Company 2] and [Company 3] are in Germany."
+ },
+ {
+  "text": "Tulip Logistics BV, Brouwerij Zuid N.V. and Antwerp Staal NV ship by sea.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Tulip Logistics BV"
+   ],
+   [
+    "company",
+    "Brouwerij Zuid N.V."
+   ],
+   [
+    "company",
+    "Antwerp Staal NV"
+   ]
+  ],
+  "stripped": "[Company 1], [Company 2] and [Company 3] ship by sea."
+ },
+ {
+  "text": "Lumière S.A.S. works with Boulangerie Dupont SAS, Garage Martin SARL and Fonds Luxor S.à r.l.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Lumière S.A.S."
+   ],
+   [
+    "company",
+    "Boulangerie Dupont SAS"
+   ],
+   [
+    "company",
+    "Garage Martin SARL"
+   ],
+   [
+    "company",
+    "Fonds Luxor S.à r.l."
+   ]
+  ],
+  "stripped": "[Company 1] works with [Company 2], [Company 3] and [Company 4]"
+ },
+ {
+  "text": "Olivar S.L. buys from Ferrovia S.p.A., Pasta Bella SpA, Vetro S.r.l. and Moda Srl.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Olivar S.L."
+   ],
+   [
+    "company",
+    "Ferrovia S.p.A."
+   ],
+   [
+    "company",
+    "Pasta Bella SpA"
+   ],
+   [
+    "company",
+    "Vetro S.r.l."
+   ],
+   [
+    "company",
+    "Moda Srl"
+   ]
+  ],
+  "stripped": "[Company 1] buys from [Company 2], [Company 3], [Company 4] and [Company 5]."
+ },
+ {
+  "text": "Vinhos Lda. trades with Nordhavn A/S, Fjord ApS, Koski Oyj, Lumi Oy and Sakura K.K.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Vinhos Lda."
+   ],
+   [
+    "company",
+    "Nordhavn A/S"
+   ],
+   [
+    "company",
+    "Fjord ApS"
+   ],
+   [
+    "company",
+    "Koski Oyj"
+   ],
+   [
+    "company",
+    "Lumi Oy"
+   ],
+   [
+    "company",
+    "Sakura K.K."
+   ]
+  ],
+  "stripped": "[Company 1] trades with [Company 2], [Company 3], [Company 4], [Company 5] and [Company 6]"
+ },
+ {
+  "text": "XY Ltd wrote the deed. See clause XY of it.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "XY Ltd"
+   ]
+  ],
+  "stripped": "[Company 1] wrote the deed. See clause XY of it."
+ },
+ {
+  "text": "Kalahari Foods Pty Ltd is late. Kalahari Foods must pay.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Kalahari Foods Pty Ltd"
+   ],
+   [
+    "company",
+    "Kalahari Foods"
+   ]
+  ],
+  "stripped": "[Company 1] is late. [Company 1] must pay."
+ },
+ {
+  "text": "Umgeni Power SOC Ltd is late. Umgeni Power must pay.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Umgeni Power SOC Ltd"
+   ],
+   [
+    "company",
+    "Umgeni Power"
+   ]
+  ],
+  "stripped": "[Company 1] is late. [Company 1] must pay."
+ },
+ {
+  "text": "REDWOOD LTD owes us.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "REDWOOD LTD"
+   ]
+  ],
+  "stripped": "[Company 1] owes us."
+ },
+ {
+  "text": "Fabrikam Inc. is due, so Fabrikam will pay.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Fabrikam Inc."
+   ],
+   [
+    "company",
+    "Fabrikam"
+   ]
+  ],
+  "stripped": "[Company 1] is due, so [Company 1] will pay."
+ },
+ {
+  "text": "See [Name 1] and Jennifer Martinez.",
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ]
+  ],
+  "stripped": "See [Name 1] and [Name 2]."
+ },
+ {
+  "text": "Dear Jennifer Martinez, [US SSN 1] and [US SSN 2] are old labels; 536-22-8726 is new.",
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "us_ssn",
+    "536-22-8726"
+   ]
+  ],
+  "stripped": "Dear [Name 1], [US SSN 1] and [US SSN 2] are old labels; [US SSN 3] is new."
+ },
+ {
+  "text": "Stel-Tech (Pty) Ltd signed. Later Stel-Tech paid A/B Foods Ltd, and A/B Foods thanked them.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Stel-Tech"
+   ],
+   [
+    "company",
+    "B Foods Ltd"
+   ],
+   [
+    "company",
+    "B Foods"
+   ]
+  ],
+  "stripped": "[Company 1] signed. Later [Company 1] paid A/[Company 2], and A/[Company 2] thanked them."
+ },
+ {
+  "text": "Jennifer Martinez of Stel-Tech (Pty) Ltd called. Later Stel-Tech paid, said Jennifer Martinez.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Stel-Tech"
+   ],
+   [
+    "name",
+    "Jennifer Martinez"
+   ]
+  ],
+  "stripped": "[Name 1] of [Company 1] called. Later [Company 1] paid, said [Name 1]."
+ },
+ {
+  "text": "The Director of Stel-Tech (Pty) Ltd called. Stel-Tech paid.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Stel-Tech"
+   ]
+  ],
+  "stripped": "The Director of [Company 1] called. [Company 1] paid."
+ },
+ {
+  "text": "Signed by Jennifer Martinez for Stel-Tech (Pty) Ltd and Acme Inc.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Acme Inc"
+   ]
+  ],
+  "stripped": "Signed by [Name 1] for [Company 1] and [Company 2]."
+ },
+ {
+  "text": "Bank of Springfield Ltd called. Springfield is a town.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Bank of Springfield Ltd"
+   ]
+  ],
+  "stripped": "[Company 1] called. Springfield is a town."
+ },
+ {
+  "text": "This contract is between Jennifer Martinez and Stel-Tech (Pty) Ltd.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ]
+  ],
+  "stripped": "This contract is between [Name 1] and [Company 1]."
+ },
+ {
+  "text": "Jennifer Martinez and Sons Ltd wrote to Smith & Jones LLP.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Jennifer Martinez and Sons Ltd"
+   ],
+   [
+    "company",
+    "Smith & Jones LLP"
+   ]
+  ],
+  "stripped": "[Company 1] wrote to [Company 2]."
+ },
+ {
+  "text": "Martinez Holdings Ltd paid Jennifer Martinez.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Martinez Holdings Ltd"
+   ],
+   [
+    "name",
+    "Jennifer Martinez"
+   ]
+  ],
+  "stripped": "[Company 1] paid [Name 1]."
+ },
+ {
+  "text": "The Managing Director of Contoso Ltd resigned; Contoso is hiring.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Contoso Ltd"
+   ],
+   [
+    "company",
+    "Contoso"
+   ]
+  ],
+  "stripped": "The Managing Director of [Company 1] resigned; [Company 1] is hiring."
+ },
+ {
+  "text": "Centre for Advanced Studies NPC and Invoice for Fabrikam Inc. were both filed.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Centre for Advanced Studies NPC"
+   ],
+   [
+    "company",
+    "Fabrikam Inc."
+   ]
+  ],
+  "stripped": "[Company 1] and Invoice for [Company 2] were both filed."
  },
  {
   "text": "Dan Johnson called. Johnson, Dan",

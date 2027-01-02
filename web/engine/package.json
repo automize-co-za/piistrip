@@ -1,6 +1,6 @@
 {
   "name": "piistrip",
-  "version": "0.3.2",
+  "version": "0.3.6",
   "description": "Take the personal details out of text, and put them back later from a key. No AI model, no other packages, and nothing is sent anywhere.",
   "keywords": ["pii", "redaction", "pseudonymisation", "privacy", "gdpr", "popia", "ccpa", "hipaa", "anonymise", "llm", "secrets", "browser"],
   "license": "MIT",
@@ -10,11 +10,12 @@
   "bugs": "https://github.com/automize-co-za/piistrip/issues",
   "type": "module",
   "main": "./index.mjs",
-  "exports": {".": "./index.mjs", "./package.json": "./package.json"},
-  "files": ["*.mjs", "names.json", "rules.json", "README.md", "LICENSE", "NOTICE.md"],
+  "types": "./index.d.mts",
+  "exports": {".": {"types": "./index.d.mts", "default": "./index.mjs"}, "./package.json": "./package.json"},
+  "files": ["*.mjs", "*.d.mts", "names.json", "rules.json", "README.md", "LICENSE", "NOTICE.md"],
   "sideEffects": false,
   "engines": {"node": ">=20.10"},
   "scripts": {
-    "prepack": "node ../scripts/sync-data.mjs && cp ../../LICENSE ../../NOTICE.md ."
+    "prepack": "node ../scripts/sync-data.mjs && cp ../../LICENSE ../../NOTICE.md . && node ../node_modules/typescript/bin/tsc index.mjs --ignoreConfig --allowJs --declaration --emitDeclarationOnly --outDir . --resolveJsonModule --module nodenext --moduleResolution nodenext --target es2023 --skipLibCheck"
   }
 }

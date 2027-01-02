@@ -45,7 +45,7 @@ class _Shape:
     pattern: re.Pattern[str]
     read: Callable[[str, re.Pattern[str]], list[Span]]  # tail_spans when its last group is the detail
     weak: bool
-    option: Optional[str]  # only when the caller asks for it: "dates", "urls"
+    option: Optional[str]  # only when the caller asks for it: "dates", "urls", "companies"
     check: Optional[Callable[[str], bool]]
 
 
@@ -68,7 +68,9 @@ _SHAPES = [_shape(rule) for rule in RULES["shapes"]]
 _HAS_LETTER_OR_NUMBER = compile_js(r"[\p{L}\p{N}]")
 
 
-def detect(text: str, hint: Optional[str] = None, *, dates: bool = False, urls: bool = False) -> list[Finding]:
+def detect(
+    text: str, hint: Optional[str] = None, *, dates: bool = False, urls: bool = False, companies: bool = False
+) -> list[Finding]:
     """Every personal detail found in `text`, without overlaps, in order.
 
     `hint` says what the whole text is, when the caller knows (a table cell
@@ -77,7 +79,9 @@ def detect(text: str, hint: Optional[str] = None, *, dates: bool = False, urls: 
     cell = _whole_cell(text, hint) if hint else None
     if cell is not None:
         return cell
-    return resolve_overlaps([*_find_shapes(text, {"dates": dates, "urls": urls}), *find_addresses(text), *find_names(text)])
+    names = find_names(text)
+    shapes = [_company_proper(f, names) for f in _find_shapes(text, {"dates": dates, "urls": urls, "companies": companies})]
+    return resolve_overlaps([*shapes, *_company_mentions(text, shapes), *find_addresses(text), *names])
 
 
 def _whole_cell(text: str, hint: str) -> Optional[list[Finding]]:
@@ -107,6 +111,52 @@ def _find_shapes(text: str, options: dict[str, bool]) -> list[Finding]:
         for s, e, v in shape.read(text, shape.pattern):
             if shape.check is None or shape.check(v):
                 out.append(Finding(s, e, shape.type, v, weak=shape.weak))
+    return out
+
+
+_COMPANY_TAIL = compile_js(fill(RULES["patterns"]["company_tail"]))
+_COMPANY_JOINER = compile_js(RULES["patterns"]["company_joiner"])
+_COMPANY_ROLES = frozenset(RULES["words"]["company_roles"])
+_COMPANY_FAMILY = frozenset(RULES["words"]["company_family"])
+
+
+def _company_proper(f: Finding, names: list[Finding]) -> Finding:
+    """A company find without a person or a role in front of it.
+
+    "Jennifer Martinez of Acme Ltd" and "Director of Acme Ltd" are "Acme
+    Ltd"; "Bank of Springfield Ltd" stays whole. After "and" only a person
+    found as a name is cut off ("Jennifer Martinez and Acme Ltd"), and not
+    before "Sons" or "Co".
+    """
+    if f.type != "company":
+        return f
+    start, value = f.start, f.value
+    while True:
+        m = _COMPANY_JOINER.search(value)
+        if m is None:
+            break
+        lead, rest = value[: m.start()], value[m.end() :]
+        a_person = any(n.start == start and n.end == start + len(lead) for n in names)
+        if m.group(1) in ("of", "for"):
+            cut = a_person or all(word.lower() in _COMPANY_ROLES for word in lead.split())
+        else:
+            cut = a_person and rest.split()[0].rstrip(",.").lower() not in _COMPANY_FAMILY
+        if not cut:
+            break
+        start, value = start + m.end(), rest
+    return f if start == f.start else Finding(start, f.end, "company", value)
+
+
+def _company_mentions(text: str, shapes: list[Finding]) -> list[Finding]:
+    """A company found with its legal ending, where it is written without it: "Acme Holdings" after "Acme Holdings (Pty) Ltd"."""
+    found = [f for f in shapes if f.type == "company"]
+    out: list[Finding] = []
+    for name in {_COMPANY_TAIL.sub("", f.value) for f in found}:
+        if len(name) < 3:
+            continue
+        for m in re.finditer(rf"(?<![^\W_]){re.escape(name)}(?![^\W_])", text, re.IGNORECASE):
+            if not any(f.start <= m.start() < f.end for f in found):
+                out.append(Finding(m.start(), m.end(), "company", m.group()))
     return out
 
 

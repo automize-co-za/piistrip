@@ -30,7 +30,7 @@ from typing import Any, Callable, Optional
 
 from ._jsre import compile_js, one_space, split_ws, trim
 from ._rules import RULES
-from ._base import LABELS, Finding
+from ._base import LABELS, Finding, fill
 
 
 @dataclass
@@ -94,6 +94,14 @@ def _loose_key(v: str) -> str:
     return trim(one_space(_DOTS_COMMAS.sub(" ", v.lower())))
 
 
+_COMPANY_TAIL = compile_js(fill(RULES["patterns"]["company_tail"]))
+
+
+def _company_key(v: str) -> str:
+    # "Acme Holdings (Pty) Ltd" is "Acme Holdings": the legal ending does not count.
+    return _loose_key(_COMPANY_TAIL.sub("", v))
+
+
 def _as_written(v: str) -> str:
     # Every character counts, and so does its case.
     return v
@@ -104,6 +112,7 @@ _KEY_OF: dict[str, Callable[[str], str]] = {
     "phone": _phone_key,
     "name": _name_key,
     "address": _loose_key,
+    "company": _company_key,
     "email": str.lower,
     "dob": one_space,
     "date": one_space,
@@ -230,8 +239,11 @@ def _add_values(entry: dict[str, Any], entity: Entity) -> None:
             entry["values"].append(v)
 
 
-def _top_entry(entity: Entity, book: _LabelBook, next_number: dict[str, int]) -> dict[str, Any]:
+def _top_entry(entity: Entity, book: _LabelBook, next_number: dict[str, int], text: str) -> dict[str, Any]:
     n = next_number.get(entity.type, 0) + 1
+    # A label the text already holds is passed over: putting back must not fill in one that was there from the start.
+    while f"[{LABELS[entity.type]} {n}]" in text:
+        n += 1
     next_number[entity.type] = n
     entry: dict[str, Any] = {"label": f"[{LABELS[entity.type]} {n}]", "type": entity.type, "key": entity.key, "values": []}
     book.by_id[entity.id] = entry
@@ -249,13 +261,16 @@ def _used_part_letters(entries: list[dict[str, Any]], parent_label: str) -> set[
     return used
 
 
-def _add_part_label(child: Entity, parent_label: str, book: _LabelBook, used: set[str]) -> None:
+def _add_part_label(child: Entity, parent_label: str, book: _LabelBook, used: set[str], text: str) -> None:
     existing = book.by_id.get(child.id)
     if existing is not None:
         _add_values(existing, child)
         book.labels[child.id] = existing["label"]
         return
-    letter = next((c for c in "abcdefghijklmnopqrstuvwxyz" if c not in used), None)
+    letter = next(
+        (c for c in "abcdefghijklmnopqrstuvwxyz" if c not in used and parent_label[:-1] + c + "]" not in text),
+        None,
+    )
     if letter is None:
         return
     used.add(letter)
@@ -271,13 +286,15 @@ def _add_part_label(child: Entity, parent_label: str, book: _LabelBook, used: se
     book.labels[child.id] = entry["label"]
 
 
-def assign_labels(entities: list[Entity], key: Optional[Key] = None) -> tuple[dict[str, str], Key]:
+def assign_labels(entities: list[Entity], key: Optional[Key] = None, text: str = "") -> tuple[dict[str, str], Key]:
     """Labels for the accepted details, and the key that holds them.
 
     A detail the key already has keeps its label; a new one gets the next
     number of its kind, in the order given. A single name part grouped with
     a full name gets a linked label such as [Name 1a], in the order the parts
-    appear in that full name.
+    appear in that full name. A label that `text` already holds ("[Name 1]"
+    in text that was stripped before, without its key) is passed over, so
+    that putting back never fills in a label that was there from the start.
     """
     entries: list[dict[str, Any]] = [{**old, "values": list(old["values"])} for old in key["entries"]] if key else []
     book = _LabelBook(entries=entries, by_id={old["type"] + ":" + old["key"]: old for old in entries}, labels={})
@@ -289,7 +306,7 @@ def assign_labels(entities: list[Entity], key: Optional[Key] = None) -> tuple[di
     accepted = [e for e in entities if e.accepted]
     top = [e for e in accepted if not e.parent]
     for entity in top:
-        entry = book.by_id.get(entity.id) or _top_entry(entity, book, next_number)
+        entry = book.by_id.get(entity.id) or _top_entry(entity, book, next_number, text)
         _add_values(entry, entity)
         book.labels[entity.id] = entry["label"]
 
@@ -302,7 +319,7 @@ def assign_labels(entities: list[Entity], key: Optional[Key] = None) -> tuple[di
         children.sort(key=lambda e: order.get(e.key, len(order)))
         used = _used_part_letters(book.entries, parent_label)
         for child in children:
-            _add_part_label(child, parent_label, book, used)
+            _add_part_label(child, parent_label, book, used, text)
 
     created = key["created"] if key else _now()
     return book.labels, {"kind": KEY_KIND, "version": 1, "created": created, "entries": entries}
@@ -351,17 +368,21 @@ def build_matchers(entities: list[Entity], labels: dict[str, str]) -> list[Match
 
 
 def matches_in(text: str, matchers: list[Matcher]) -> list[Match]:
-    """The places in `text` a matcher finds, without overlaps: (start, end, label)."""
-    found: list[Match] = []
+    """The places in `text` a matcher finds, without overlaps: (start, end, label).
+
+    Where two overlap the longer one is kept, so a company ("Martinez
+    Holdings Ltd") wins over a person's surname inside it.
+    """
+    every: list[Match] = []
     for pattern, lookup in matchers:
         for m in pattern.finditer(text):
             norm = one_space(m.group())
             label = lookup.get(norm) or lookup.get(norm.lower())
-            if not label:
-                continue
-            start, end = m.start(), m.end()
-            if any(start < f_end and f_start < end for f_start, f_end, _ in found):
-                continue
+            if label:
+                every.append((m.start(), m.end(), label))
+    found: list[Match] = []
+    for start, end, label in sorted(every, key=lambda f: f[0] - f[1]):  # longest first; sorted() keeps the order among equals
+        if not any(start < f_end and f_start < end for f_start, f_end, _ in found):
             found.append((start, end, label))
     return sorted(found, key=lambda f: f[0])
 
