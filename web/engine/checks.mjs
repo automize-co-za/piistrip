@@ -486,7 +486,8 @@ export const CHECKS = {
 		return d.length === 9 && luhn(d);
 	},
 
-	// Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), with a Luhn check.
+	// Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), as the central bank's rulebook says, with a Luhn check.
+	// The official formula for the last digit is not published; Luhn is what the open validators use, and their examples pass.
 	sa_iqama: (v) => {
 		const d = digits(v);
 		return d.length === 10 && /^[12]/.test(d) && luhn(d);
@@ -515,10 +516,10 @@ export const CHECKS = {
 		return (Math.floor(place / 10) + place % 10 * 9 + weighted(s.slice(1), [8, 7, 6, 5, 4, 3, 2, 1, 1])) % 10 === 0;
 	},
 
-	// Thailand: thirteen digits, the first twelve weighted 13 down to 2.
+	// Thailand: thirteen digits, never starting with 0 or 9; the first twelve weigh 13 down to 2.
 	th_id: (v) => {
 		const d = digits(v);
-		return d.length === 13 && (11 - weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 === Number(d[12]);
+		return d.length === 13 && !/^[09]/.test(d) && (11 - weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 === Number(d[12]);
 	},
 
 	// Australia, a business number: eleven digits; take 1 from the first and the weighted sum divides by 89.

@@ -526,7 +526,8 @@ def _luhn_9(v: str) -> bool:
 
 
 def _sa_iqama(v: str) -> bool:
-    # Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), with a Luhn check.
+    # Saudi Arabia: ten digits starting 1 (citizen) or 2 (resident), as the central bank's rulebook says, with a Luhn check.
+    # The official formula for the last digit is not published; Luhn is what the open validators use, and their examples pass.
     d = _digits(v)
     return len(d) == 10 and d[0] in "12" and luhn(d)
 
@@ -555,9 +556,9 @@ def _tw_id(v: str) -> bool:
 
 
 def _th_id(v: str) -> bool:
-    # Thailand: thirteen digits, the first twelve weighted 13 down to 2.
+    # Thailand: thirteen digits, never starting with 0 or 9; the first twelve weigh 13 down to 2.
     d = _digits(v)
-    return len(d) == 13 and (11 - _weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 == int(d[12])
+    return len(d) == 13 and d[0] not in "09" and (11 - _weighted(d, [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]) % 11) % 10 == int(d[12])
 
 
 def _au_abn(v: str) -> bool:

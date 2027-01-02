@@ -14,6 +14,7 @@ The newest release is first. Dates are year-month-day.
   - **Malta:** an identity card number after its label.
   - **Slovenia:** the EMŠO by its check digit, and the tax number after its label. The same 13-digit number is used in Bosnia and Herzegovina, Montenegro, North Macedonia and Serbia, and is found there too.
   - VAT numbers of every EU country are found by their country letters; before, 14 countries were.
+- The check digits of Japan, Thailand, Israel and Saudi Arabia were compared with outside sources, and their example numbers are now part of the tests. One change came of it: a Thai ID never starts with 0 or 9, so such a number is no longer taken.
 - Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
 
 ## 0.3.2 (2027-01-01)
