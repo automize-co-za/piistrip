@@ -1,6 +1,6 @@
 {
   "name": "piistrip-web",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "The piistrip website and the browser version of its rules.",
   "keywords": [
     "pii",

@@ -1,6 +1,6 @@
 {
   "name": "piistrip",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Take the personal details out of text, and put them back later from a key. No AI model, no other packages, and nothing is sent anywhere.",
   "keywords": ["pii", "redaction", "pseudonymisation", "privacy", "gdpr", "popia", "ccpa", "hipaa", "anonymise", "llm", "secrets", "browser"],
   "license": "MIT",

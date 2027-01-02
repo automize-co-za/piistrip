@@ -33,12 +33,13 @@ from .pseudonymise import (
     count_labels,
     entities_from,
     manual_entity,
+    matches_in,
     parse_key,
     replace_all,
     restore,
 )
 
-__version__ = "0.3.5"
+__version__ = "0.3.6"
 
 __all__ = [
     "LABELS",
@@ -47,11 +48,18 @@ __all__ = [
     "Key",
     "Restored",
     "Stripped",
+    "assign_labels",
+    "build_matchers",
+    "count_labels",
     "detect",
+    "entities_from",
     "find",
     "header_type",
     "manual_entity",
+    "matches_in",
     "parse_key",
+    "replace_all",
+    "restore",
     "restore_text",
     "strip",
     "strip_text",

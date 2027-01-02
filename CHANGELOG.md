@@ -2,6 +2,10 @@
 
 The newest release is first. Dates are year-month-day.
 
+## 0.3.6 (2027-01-02)
+
+- Both packages now hand out the parts that `find()` and `strip()` are made of, so a tool can strip several texts or the cells of a table with one key: `detect` with a hint, `headerType`, `entitiesFrom`, `assignLabels`, `buildMatchers`, `matchesIn`, `replaceAll`, `countLabels`, `restoreMatches`, and `useNameData` for name lists you load yourself. The Python names are the same in snake case. Nothing changes in what is found.
+
 ## 0.3.5 (2027-01-02)
 
 - Fixed, with company names switched on: a company could be left in the text.

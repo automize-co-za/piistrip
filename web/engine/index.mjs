@@ -15,18 +15,36 @@
  *	  find()          the details found in the text, each one accepted
  *	  strip()         the text with the accepted details replaced
  *
+ *	To strip several texts with one key, or the cells of a table, use the
+ *	parts those four are made of (the website for files at automize.co.za
+ *	does):
+ *
+ *	  detect()         the finds in one text; with a hint ("name"), the whole
+ *	                   text is one find of that kind
+ *	  headerType()     what a column header says its cells hold, or null
+ *	  entitiesFrom()   finds, grouped into details
+ *	  assignLabels()   a label for each accepted detail, and the key
+ *	  buildMatchers()  the patterns that find every way a detail is written
+ *	  matchesIn()      where those are in a text
+ *	  replaceAll()     a text with them replaced
+ *	  countLabels()    how often each label was written
+ *	  restoreMatches() where a key's labels are in a text
+ *	  useNameData() / hasNameData()  the name lists, when you load them yourself
+ *
  *	Nothing here sends anything anywhere: there is no network code in this
  *	package, and it uses no other package.
  *
  */
 
-import { detect, LABELS } from './detect.mjs';
+import { detect, headerType, LABELS } from './detect.mjs';
 import { hasNameData, useNameData } from './names.mjs';
 import { assignLabels, buildMatchers, countLabels, entitiesFrom, manualEntity, matchesIn, parseKey, replaceAll, restoreMatches } from './pseudonymise.mjs';
 
 /** @typedef {import('./pseudonymise.mjs').KeyFile} KeyFile */
 /** @typedef {import('./pseudonymise.mjs').Entity} Entity */
 /** @typedef {import('./pseudonymise.mjs').Matcher} Matcher */
+/** @typedef {import('./base.mjs').Finding} Finding */
+/** @typedef {import('./base.mjs').PiiType} PiiType */
 /**
  * What to look for beyond the usual.
  *
@@ -135,4 +153,7 @@ export function restoreText(text, key) {
 	return {text: out + text.slice(at), restored: matches.length, unknown};
 }
 
-export { detect, LABELS, manualEntity, matchesIn, parseKey };
+export {
+	assignLabels, buildMatchers, countLabels, detect, entitiesFrom, hasNameData, headerType, LABELS,
+	manualEntity, matchesIn, parseKey, replaceAll, restoreMatches, useNameData,
+};
