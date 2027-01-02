@@ -5745,5 +5745,45 @@
   "text": "Número de contribuinte: 123456788",
   "findings": [],
   "stripped": "Número de contribuinte: 123456788"
+ },
+ {
+  "text": "Meeting 4155550123 was moved.",
+  "findings": [],
+  "stripped": "Meeting 4155550123 was moved."
+ },
+ {
+  "text": "Routine check 1234567890 done.",
+  "findings": [],
+  "stripped": "Routine check 1234567890 done."
+ },
+ {
+  "text": "He paid 1234567 for the car.",
+  "findings": [],
+  "stripped": "He paid 1234567 for the car."
+ },
+ {
+  "text": "The stubborn 12/03/1998 record stays.",
+  "findings": [],
+  "stripped": "The stubborn 12/03/1998 record stays."
+ },
+ {
+  "text": "Valid 123456 tickets were sold.",
+  "findings": [],
+  "stripped": "Valid 123456 tickets were sold."
+ },
+ {
+  "text": "Resort code 445566 gets a discount.",
+  "findings": [],
+  "stripped": "Resort code 445566 gets a discount."
+ },
+ {
+  "text": "Subaccount number 12345678 is closed.",
+  "findings": [
+   [
+    "bank_account",
+    "12345678"
+   ]
+  ],
+  "stripped": "Subaccount number [Bank account 1] is closed."
  }
 ]

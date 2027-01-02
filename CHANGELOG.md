@@ -23,6 +23,7 @@ The newest release is first. Dates are year-month-day.
 - Ireland: an address with no house number and no Eircode is found after a clue such as "lives in" or "moved to" ("lives in Ballymore, Co. Kildare"). Thanks to @SaltGardenia (#11).
 - Ireland: a short code such as `21-D-5` is no longer taken as a number plate; a plate needs three digits after the county. Thanks to @SaltGardenia (#9).
 - A driver's license number is found after the words a sentence uses ("My license is D1234567"), not only after a form's label. Thanks to @SaltGardenia (#12).
+- Fixed: four labels were also matched inside a longer word, so "He paid 1234567" gave an ID number ("id" in "paid"), "Meeting 4155550123" a tax number ("tin" in "meeting") and "Resort code 445566" a sort code. These labels must now start a word: a date of birth, a sort code, a plain ID number and a tax number.
 - Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
 
 ## 0.3.2 (2027-01-01)

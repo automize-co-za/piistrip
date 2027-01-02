@@ -2241,7 +2241,7 @@
     "née",
     "né"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?({DATE})(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?({DATE})(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2282,7 +2282,7 @@
     "ein",
     "tin"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?(\\d[\\d ]{8,12}\\d)(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?(\\d[\\d ]{8,12}\\d)(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2301,7 +2301,7 @@
    "labels": [
     "sort code"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?(\\d{2}-\\d{2}-\\d{2}|\\d{6})(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?(\\d{2}-\\d{2}-\\d{2}|\\d{6})(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
@@ -2313,7 +2313,7 @@
     "national id",
     "id"
    ],
-   "pattern": "{labels}[^\\n\\d]{0,30}?(\\d{6,13})(?![\\p{L}\\p{N}])",
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,30}?(\\d{6,13})(?![\\p{L}\\p{N}])",
    "group": true
   },
   {
