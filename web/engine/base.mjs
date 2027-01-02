@@ -119,6 +119,13 @@ export const pattern = (name) => named(name, 'gu');
 export const tester = (name) => named(name, 'u');
 
 /**
+ * `s` with every character that means something in a pattern escaped, so it is matched as written.
+ *
+ * @param {string} s
+ */
+export const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
  * Every match of `re` in `text`, as [start, end, matched text].
  *
  * @param {string} text

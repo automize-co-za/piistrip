@@ -20,7 +20,7 @@
  *
  */
 
-import { fill, LABELS } from './base.mjs';
+import { escapeRe, fill, LABELS } from './base.mjs';
 import RULES from './rules.json' with { type: 'json' };
 
 /** @typedef {import('./base.mjs').PiiType} PiiType */
@@ -245,9 +245,6 @@ export function assignLabels(entities, key = null, text = '') {
 
 	return {labels, key: {kind: KEY_KIND, version: 1, created: key ? key.created : new Date().toISOString(), entries}};
 }
-
-/** @param {string} s */
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * A pattern for one way of writing a detail: any run of spaces matches any
