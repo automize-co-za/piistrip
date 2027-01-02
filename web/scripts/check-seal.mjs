@@ -41,7 +41,7 @@ for (const name of Object.keys(parts)) {
 	if (name !== 'script-src' && !(name in MUST)) wrong.push('Unexpected part in the rule: ' + name);
 }
 
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)];
 if (scripts.length !== 1) wrong.push(`The page must hold one script, found ${scripts.length}`);
 for (const [, attributes, code] of scripts) {
 	if (/\bsrc=/.test(attributes)) wrong.push('A script is loaded from a file');
@@ -56,7 +56,7 @@ for (const [, attributes, code] of scripts) {
  * @param {string} page
  */
 function checkLoads(name, page) {
-	const tags = page.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+	const tags = page.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, '').replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, '');
 	for (const [tag] of tags.matchAll(/<(?:link|img|iframe|source|video|audio|embed|object|script)\b[^>]*>/gi)) {
 		const target = /\b(?:href|src|srcset|data)="([^"]*)"/i.exec(tag)?.[1];
 		if (target !== undefined && !target.startsWith('data:') && !/rel="canonical"/.test(tag)) wrong.push(`${name} loads a file: ` + tag.slice(0, 120));
@@ -68,13 +68,13 @@ checkLoads('The page', html);
 for (const {slug} of GUIDES) {
 	const guide = readFileSync(new URL(slug + '.html', dist), 'utf8');
 	if (!guide.includes(`<meta http-equiv="Content-Security-Policy" content="${GUIDE_POLICY}">`)) wrong.push(slug + ' does not carry the rule for guides');
-	if (/<script\b|\son[a-z]+=/i.test(guide.replace(/<style\b[\s\S]*?<\/style>/gi, ''))) wrong.push(slug + ' holds a script');
+	if (/<script\b|\son[a-z]+=/i.test(guide.replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ''))) wrong.push(slug + ' holds a script');
 	checkLoads(slug, guide);
 }
 for (const [, target] of html.matchAll(/url\(\s*["']?([^"')]*)/g)) {
 	if (!target.startsWith('data:') && !target.startsWith('#')) wrong.push('The styles load a file: ' + target.slice(0, 80));
 }
-if (/@import\b/.test(html.match(/<style\b[\s\S]*?<\/style>/)?.[0] ?? '')) wrong.push('The styles import another style sheet');
+if (/@import\b/.test(html.match(/<style\b[\s\S]*?<\/style\b[^>]*>/)?.[0] ?? '')) wrong.push('The styles import another style sheet');
 
 if (html.includes('__VITE_')) wrong.push('The script holds a build marker that was never filled in, so it will fail when it runs');
 
