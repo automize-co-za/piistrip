@@ -74,6 +74,10 @@
 						<div class="ps-samples-buttons" role="group" aria-labelledby="ps-samples-label"></div>
 						<p class="ps-samples-note">Every click makes up new names and numbers. None of them belongs to a real person.</p>
 					</div>
+					<div class="form-check mt-3">
+						<input class="form-check-input" type="checkbox" id="ps-companies" data-ps-companies>
+						<label class="form-check-label" for="ps-companies">Also take out company names that end in a legal form, such as (Pty) Ltd, Inc. or GmbH</label>
+					</div>
 					<p class="ps-files"><strong>Have a Word, Excel or PDF file?</strong> This page takes text only. <a href="https://automize.co.za/strip-personal-data?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=files" rel="noopener">Use the free file tool at automize.co.za</a>, our sponsor. It also works in your browser.</p>
 					<details class="mt-3 small">
 						<summary>Stripped text before? Carry on from that key</summary>
@@ -229,7 +233,7 @@
 							<p class="law-where">South Africa</p>
 							<p>The Act asks for minimal processing and reasonable safeguards, and sets conditions for sending personal information out of the country (sections 10, 19 and 72). Unlike the GDPR it also protects companies, so a company's registration and tax numbers count as personal information (section 1).</p>
 							<p><strong>Takes out:</strong> South African ID numbers, names, addresses, phone numbers, emails, bank account numbers; company registration numbers; and, by their check digit, VAT, PAYE and income tax numbers after their label and an employer's SDL and UIF numbers.</p>
-							<p class="law-gap"><strong>Not yet:</strong> trust registration numbers, and passport numbers without a label in front of them. Company names are left in unless you ask (the <code>companies</code> switch of the library and the command line), and then only a name that ends in a legal form such as (Pty) Ltd. <a href="/popia-and-ai">What POPIA says about AI chats</a>.</p>
+							<p class="law-gap"><strong>Not yet:</strong> trust registration numbers, and passport numbers without a label in front of them. Company names are left in unless you ask (the tick box under the text, or the <code>companies</code> switch of the library and the command line), and then only a name that ends in a legal form such as (Pty) Ltd. <a href="/popia-and-ai">What POPIA says about AI chats</a>.</p>
 						</div></article>
 					</div>
 				</div>

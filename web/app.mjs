@@ -270,7 +270,7 @@ function initStrip(pane, state) {
 		}
 		try {
 			state.text = input.value;
-			state.entities = await find(state.text);
+			state.entities = await find(state.text, {companies: companies.checked});
 			state.filter = '';
 			showErrors(errors, []);
 			state.render();
