@@ -22,6 +22,7 @@
   "national_id": "National ID",
   "licence": "Driver's license",
   "vat": "VAT number",
+  "company_reg": "Company number",
   "routing": "Routing number",
   "gps": "Location",
   "mac": "MAC address",
@@ -48,6 +49,7 @@
   "vehicle",
   "tax_ref",
   "vat",
+  "company_reg",
   "routing",
   "bank_account",
   "sort_code",
@@ -2811,6 +2813,81 @@
    ],
    "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(\\d{3,7}[MGAPLHBZ])(?![\\w])",
    "group": true
+  },
+  {
+   "type": "company_reg",
+   "pattern": "(?<![\\w/])(?:CK[ ]?|K)?(?:1[89]|20)\\d{2}/\\d{6}/(?:0[6-9]|1[01]|2[0-6]|3[01])(?![\\w/])"
+  },
+  {
+   "type": "vat",
+   "labels": [
+    "vat registration number",
+    "vat registration no",
+    "vat reg number",
+    "vat reg no",
+    "vat reg",
+    "vat number",
+    "vat no",
+    "vat nr",
+    "vat #",
+    "vat",
+    "btw-registrasienommer",
+    "btw-nommer",
+    "btw nommer",
+    "btw nr",
+    "btw no",
+    "btw"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?(4(?:[ ]?\\d){9})(?!\\d)",
+   "group": true,
+   "check": "za_vat"
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "paye reference number",
+    "paye reference no",
+    "paye reference",
+    "paye ref no",
+    "paye ref",
+    "paye number",
+    "paye no",
+    "paye",
+    "sdl reference number",
+    "sdl reference",
+    "sdl number",
+    "sdl no",
+    "sdl",
+    "uif reference number",
+    "uif reference",
+    "uif number",
+    "uif no",
+    "uif"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?([7LU]\\d{9})(?![\\w])",
+   "group": true,
+   "check": "za_paye"
+  },
+  {
+   "type": "tax_ref",
+   "pattern": "(?<![\\w])[LU]\\d{9}(?![\\w])",
+   "check": "za_paye",
+   "weak": true
+  },
+  {
+   "type": "tax_ref",
+   "labels": [
+    "sars tax number",
+    "sars tax reference number",
+    "sars tax ref",
+    "sars reference number",
+    "inkomstebelastingnommer",
+    "belastingnommer",
+    "belastingverwysingsnommer"
+   ],
+   "pattern": "(?<![\\p{L}]){labels}[^\\n\\d]{0,20}?([01239]\\d{9})(?!\\d)",
+   "group": true,
+   "check": "za_tax"
   }
  ],
  "address_shapes": [

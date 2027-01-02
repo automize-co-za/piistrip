@@ -5785,5 +5785,174 @@
    ]
   ],
   "stripped": "Subaccount number [Bank account 1] is closed."
+ },
+ {
+  "text": "Registration number: 2015/123456/07",
+  "findings": [
+   [
+    "company_reg",
+    "2015/123456/07"
+   ]
+  ],
+  "stripped": "Registration number: [Company number 1]"
+ },
+ {
+  "text": "Acme Holdings (Pty) Ltd, 2019/482113/07, Sandton.",
+  "findings": [
+   [
+    "company_reg",
+    "2019/482113/07"
+   ]
+  ],
+  "stripped": "Acme Holdings (Pty) Ltd, [Company number 1], Sandton."
+ },
+ {
+  "text": "The close corporation CK 1998/051207/23 was converted.",
+  "findings": [
+   [
+    "company_reg",
+    "CK 1998/051207/23"
+   ]
+  ],
+  "stripped": "The close corporation [Company number 1] was converted."
+ },
+ {
+  "text": "Enterprise K2012/099871/08 is a non-profit company.",
+  "findings": [
+   [
+    "company_reg",
+    "K2012/099871/08"
+   ]
+  ],
+  "stripped": "Enterprise [Company number 1] is a non-profit company."
+ },
+ {
+  "text": "Ratio 2015/123456/99 is not a company.",
+  "findings": [],
+  "stripped": "Ratio 2015/123456/99 is not a company."
+ },
+ {
+  "text": "See pages 2015/123456/078 of the file.",
+  "findings": [],
+  "stripped": "See pages 2015/123456/078 of the file."
+ },
+ {
+  "text": "VAT number: 4555012345",
+  "findings": [
+   [
+    "vat",
+    "4555012345"
+   ]
+  ],
+  "stripped": "VAT number: [VAT number 1]"
+ },
+ {
+  "text": "VAT no 4100009879 appears on the tax invoice.",
+  "findings": [
+   [
+    "vat",
+    "4100009879"
+   ]
+  ],
+  "stripped": "VAT no [VAT number 1] appears on the tax invoice."
+ },
+ {
+  "text": "BTW-nommer: 4298765001",
+  "findings": [
+   [
+    "vat",
+    "4298765001"
+   ]
+  ],
+  "stripped": "BTW-nommer: [VAT number 1]"
+ },
+ {
+  "text": "VAT reg 4 555 012 345",
+  "findings": [
+   [
+    "vat",
+    "4 555 012 345"
+   ]
+  ],
+  "stripped": "VAT reg [VAT number 1]"
+ },
+ {
+  "text": "VAT number: 4555012346",
+  "findings": [],
+  "stripped": "VAT number: 4555012346"
+ },
+ {
+  "text": "VAT of 15% on 4555012345 units.",
+  "findings": [],
+  "stripped": "VAT of 15% on 4555012345 units."
+ },
+ {
+  "text": "PAYE reference number: 7555012345",
+  "findings": [
+   [
+    "tax_ref",
+    "7555012345"
+   ]
+  ],
+  "stripped": "PAYE reference number: [Tax number 1]"
+ },
+ {
+  "text": "SDL number L555012345 and UIF number U555012345 are on the EMP201.",
+  "findings": [
+   [
+    "tax_ref",
+    "L555012345"
+   ],
+   [
+    "tax_ref",
+    "U555012345"
+   ]
+  ],
+  "stripped": "SDL number [Tax number 1] and UIF number [Tax number 2] are on the EMP201."
+ },
+ {
+  "text": "The levy number L555012345 was paid late.",
+  "findings": [
+   [
+    "tax_ref",
+    "L555012345"
+   ]
+  ],
+  "stripped": "The levy number [Tax number 1] was paid late."
+ },
+ {
+  "text": "PAYE ref 7555012346",
+  "findings": [],
+  "stripped": "PAYE ref 7555012346"
+ },
+ {
+  "text": "Part U555012346 is on back order.",
+  "findings": [],
+  "stripped": "Part U555012346 is on back order."
+ },
+ {
+  "text": "SARS reference number: 2555012349",
+  "findings": [
+   [
+    "tax_ref",
+    "2555012349"
+   ]
+  ],
+  "stripped": "SARS reference number: [Tax number 1]"
+ },
+ {
+  "text": "Belastingnommer 9123004567",
+  "findings": [
+   [
+    "tax_ref",
+    "9123004567"
+   ]
+  ],
+  "stripped": "Belastingnommer [Tax number 1]"
+ },
+ {
+  "text": "Belastingnommer 9123004568",
+  "findings": [],
+  "stripped": "Belastingnommer 9123004568"
  }
 ]

@@ -607,6 +607,26 @@ def _bech32(v: str) -> bool:
     return check in (1, 0x2BC830A3)
 
 
+def _za_tax(v: str) -> bool:
+    # South Africa, an income tax number: ten digits starting 0, 1, 2, 3 or 9, with SARS's "modulus 10" check, which is
+    # the Luhn check on all ten.
+    d = _digits(v)
+    return len(d) == 10 and d[0] in "01239" and luhn(d)
+
+
+def _za_vat(v: str) -> bool:
+    # South Africa, a VAT number: ten digits starting with 4, with the same check as the income tax number.
+    d = _digits(v)
+    return len(d) == 10 and d[0] == "4" and luhn(d)
+
+
+def _za_paye(v: str) -> bool:
+    # South Africa, an employer's PAYE, SDL or UIF number: 7, L or U and nine digits. SARS puts a 4 in place of the first
+    # character and then applies the same check.
+    s = re.sub(r"[^0-9A-Za-z]", "", v).upper()
+    return re.fullmatch(r"[7LU]\d{9}", s) is not None and luhn("4" + s[1:])
+
+
 _BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
@@ -753,6 +773,9 @@ CHECKS: dict[str, Callable[[str], bool]] = {
     "us_routing": _us_routing,
     "bech32": _bech32,
     "base58check": _base58check,
+    "za_tax": _za_tax,
+    "za_vat": _za_vat,
+    "za_paye": _za_paye,
     "si_emso": _si_emso,
     "si_tax": _si_tax,
     "lu_id": _lu_id,

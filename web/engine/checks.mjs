@@ -624,6 +624,26 @@ export const CHECKS = {
 		return check === 1 || check === 0x2bc830a3;
 	},
 
+	// South Africa, an income tax number: ten digits starting 0, 1, 2, 3 or 9, with SARS's "modulus 10" check, which is
+	// the Luhn check on all ten.
+	za_tax: (v) => {
+		const d = digits(v);
+		return d.length === 10 && /^[01239]/.test(d) && luhn(d);
+	},
+
+	// South Africa, a VAT number: ten digits starting with 4, with the same check as the income tax number.
+	za_vat: (v) => {
+		const d = digits(v);
+		return d.length === 10 && d[0] === '4' && luhn(d);
+	},
+
+	// South Africa, an employer's PAYE, SDL or UIF number: 7, L or U and nine digits. SARS puts a 4 in place of the first
+	// character and then applies the same check.
+	za_paye: (v) => {
+		const s = v.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+		return /^[7LU]\d{9}$/.test(s) && luhn(`4${s.slice(1)}`);
+	},
+
 	// An old-style Bitcoin address, starting 1 or 3: 25 bytes written in base 58. The first byte says which kind (0 or 5),
 	// and the last four are the start of the SHA-256 of the SHA-256 of the other 21.
 	base58check: (v) => {
