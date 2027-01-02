@@ -190,7 +190,7 @@
 						<article class="card info-card law-card"><div class="card-body">
 							<h3 class="info-card-title">CCPA and CPRA</h3>
 							<p class="law-where">California, and the US state laws modelled on it</p>
-							<p>These laws treat Social Security numbers, driver's license numbers, account numbers and precise location as sensitive personal information.</p>
+							<p>California's law counts a Social Security, driver's license, state ID or passport number, a card or account number together with its access code, and precise location as sensitive personal information (Civil Code 1798.140(ae)).</p>
 							<p><strong>Takes out:</strong> Social Security numbers (also masked, or only the last four digits, after their label), taxpayer numbers (ITIN), driver's license numbers after their label, bank routing numbers (by their check digit, with or without a label) and account numbers, card numbers with their last four digits and security code, GPS coordinates, names, addresses with state and ZIP, phone numbers, emails, usernames after their label.</p>
 							<p class="law-gap"><strong>Not yet:</strong> what a person looked at or bought, and other details that are not a name or a number.</p>
 						</div></article>
@@ -199,7 +199,7 @@
 						<article class="card info-card law-card"><div class="card-body">
 							<h3 class="info-card-title">HIPAA</h3>
 							<p class="law-where">United States, health information</p>
-							<p>Its Safe Harbor method lists 18 kinds of identifier to remove. piistrip removes most of the ones that appear in text, but not all, so it is a first pass and not a full HIPAA de-identification.</p>
+							<p>Its Safe Harbor method lists 18 kinds of identifier to remove (45 CFR 164.514(b)(2)). piistrip removes most of the ones that appear in text, but not all, so it is a first pass and not a full HIPAA de-identification.</p>
 							<p><strong>Takes out:</strong> names, street addresses, phone numbers, emails, Social Security numbers, Medicare numbers, prescriber (DEA) numbers, and medical record, member, Medicaid, policy, group and provider (NPI) numbers after their label, account and license numbers, vehicle numbers and number plates, phone handset numbers (IMEI), IP and MAC addresses, dates of birth after their label.</p>
 							<p class="law-gap"><strong>With a switch in the code:</strong> every other date (admission, discharge) and website addresses. <strong>Not yet:</strong> anything in a scan or photo.</p>
 						</div></article>
@@ -208,7 +208,7 @@
 						<article class="card info-card law-card"><div class="card-body">
 							<h3 class="info-card-title">FADP</h3>
 							<p class="law-where">Switzerland</p>
-							<p>The Federal Act on Data Protection (in German DSG, in French LPD) asks, like the GDPR, that no more personal data is handled than the purpose needs.</p>
+							<p>The Federal Act on Data Protection (in German DSG, in French LPD) asks that handling personal data is proportionate to its purpose, and that the data is destroyed or made anonymous once the purpose no longer needs it (Article 6).</p>
 							<p><strong>Takes out:</strong> AHV / AVS numbers, company numbers (UID, also as a VAT number), health insurance card numbers, Swiss IBANs and phone numbers, addresses written the German, French and Italian way, post office boxes, number plates and passport and identity card numbers after their label, names after Herr, Frau, Madame and Signora.</p>
 							<p class="law-gap"><strong>Not yet:</strong> Romansh, and Swiss German written as it is spoken.</p>
 						</div></article>
@@ -217,7 +217,7 @@
 						<article class="card info-card law-card"><div class="card-body">
 							<h3 class="info-card-title">GDPR and UK GDPR</h3>
 							<p class="law-where">European Union, with Ireland, and United Kingdom</p>
-							<p>The law asks you to send no more personal data than the job needs, and names pseudonymisation, which is what piistrip does, as a safeguard (Articles 4(5), 5, 25 and 32).</p>
+							<p>The law asks you to send no more personal data than the job needs, and names pseudonymisation, which is what piistrip does, as a safeguard (Articles 4(5), 5(1)(c), 25 and 32).</p>
 							<p><strong>Takes out:</strong> names, addresses, emails, phone numbers, IBANs and card numbers, IP addresses and locations; UK National Insurance and NHS numbers; ID or tax numbers of all 27 EU countries (for Cyprus, Hungary and Malta some only after their label), and of Iceland and Norway; the machine-readable lines of a passport or ID card; VAT numbers of every EU country. For Ireland also PPS numbers, Eircodes, addresses that end in a county, number plates, and names such as Ó Briain, Ní Bhriain and McCarthy.</p>
 							<p class="law-gap"><strong>Not yet:</strong> languages beyond English, German, French, Spanish, Italian and Dutch.</p>
 						</div></article>
