@@ -4329,13 +4329,23 @@
  },
  {
   "text": "NIF: 123456788",
-  "findings": [],
-  "stripped": "NIF: 123456788"
+  "findings": [
+   [
+    "tax_ref",
+    "123456788"
+   ]
+  ],
+  "stripped": "NIF: [Tax number 1]"
  },
  {
   "text": "NIF 111111111",
-  "findings": [],
-  "stripped": "NIF 111111111"
+  "findings": [
+   [
+    "tax_ref",
+    "111111111"
+   ]
+  ],
+  "stripped": "NIF [Tax number 1]"
  },
  {
   "text": "Order 123456789 was shipped",
@@ -5695,5 +5705,45 @@
   "text": "The code 3AbCdEfGhJkLmNpQrStUvWxYz12345678 is made up.",
   "findings": [],
   "stripped": "The code 3AbCdEfGhJkLmNpQrStUvWxYz12345678 is made up."
+ },
+ {
+  "text": "NIF: 045123454",
+  "findings": [
+   [
+    "tax_ref",
+    "045123454"
+   ]
+  ],
+  "stripped": "NIF: [Tax number 1]"
+ },
+ {
+  "text": "NIPC 999 999 999 consta da fatura.",
+  "findings": [
+   [
+    "tax_ref",
+    "999 999 999"
+   ]
+  ],
+  "stripped": "NIPC [Tax number 1] consta da fatura."
+ },
+ {
+  "text": "O NIF mudou em 2020 e o pedido 045123454 seguiu.",
+  "findings": [
+   [
+    "phone",
+    "045123454"
+   ]
+  ],
+  "stripped": "O NIF mudou em 2020 e o pedido [Phone 1] seguiu."
+ },
+ {
+  "text": "O contribuinte pagou 123 456 788 euros em maio.",
+  "findings": [],
+  "stripped": "O contribuinte pagou 123 456 788 euros em maio."
+ },
+ {
+  "text": "Número de contribuinte: 123456788",
+  "findings": [],
+  "stripped": "Número de contribuinte: 123456788"
  }
 ]

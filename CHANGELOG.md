@@ -19,6 +19,7 @@ The newest release is first. Dates are year-month-day.
 - **United States:** a driver's license number of Florida, Illinois, Maryland, Michigan, Minnesota, New Jersey or Wisconsin is found without a label: a letter and 11 to 14 digits, written solid or in the groups those states print. Other states' numbers are too short to tell from an order number and still need their label.
 - A card number is no longer "found" in the middle of a longer code (right after a letter). It was reported but never replaced there, which made the list of finds say more than the stripped text did.
 - Old-style Bitcoin addresses (starting 1 or 3) are found, by the checksum in their last four bytes. Before, only the newer `bc1` kind was.
+- Portugal: a number written right after "NIF" or "NIPC" is now taken as a tax number even when its check digit is wrong, for example a mistyped one. Before, such a number was left in the text, or taken as a phone number when it began with 0. After a looser word such as "contribuinte" the check digit must still be right.
 - Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
 
 ## 0.3.2 (2027-01-01)
