@@ -12,12 +12,15 @@
  *	and from a file on disk) and as a response header in dist/_headers
  *	(Cloudflare Pages and Netlify read that file). A browser enforces both.
  *	scripts/check-seal.mjs checks the built page; CI runs it.
+ *
+ *	The guides (pages/) are written beside it. They hold no script at all.
  */
 
 import { createHash } from 'node:crypto';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
+import { GUIDES, guidePage, sitemap } from './pages/guides.mjs';
 import { syncData } from './scripts/sync-data.mjs';
 
 // Fresh copies of the name lists and rules for the build, the dev server and the tests.
@@ -73,6 +76,8 @@ function sealed() {
 			html = html.replace(/href="[^"]*favicon\.svg"/, () => `href="data:image/svg+xml,${encodeURIComponent(icon)}"`);
 			// The rule goes in only now that the script it names is final.
 			const rule = policy(script);
+			for (const guide of GUIDES) writeFileSync(join(dir, guide.slug + '.html'), guidePage(guide, html));
+			writeFileSync(join(dir, 'sitemap.xml'), sitemap());
 			writeFileSync(join(dir, 'index.html'), html.replace('<!-- sealed -->', `<meta http-equiv="Content-Security-Policy" content="${rule}">`));
 			// frame-ancestors only works as a header, so it is not in the <meta> tag.
 			writeFileSync(join(dir, '_headers'), `/*\n  Content-Security-Policy: ${rule}; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n`);

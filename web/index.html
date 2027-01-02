@@ -175,7 +175,7 @@
 					</div>
 				</div>
 				<p class="stat-note">A name is found from a clue around it (Dear, Mr, Name:, a sign-off, an email address) or from lists of known names; much of this test set is a bare first name with no clue. <a href="https://github.com/automize-co-za/piistrip/blob/main/bench/RESULTS.md" rel="noopener">See the full results and run the test yourself</a>.</p>
-				<p class="stat-note">Use the same rules in your own code: <code>pip install piistrip</code> for Python, <code>npm install piistrip</code> for JavaScript.</p>
+				<p class="stat-note">Use the same rules in your own code: <code>pip install piistrip</code> for Python, <code>npm install piistrip</code> for JavaScript. <a href="/redact-pii-in-python">How to use it in Python</a>.</p>
 			</div>
 		</section>
 
@@ -229,7 +229,7 @@
 							<p class="law-where">South Africa</p>
 							<p>The Act asks for minimal processing and reasonable safeguards, and sets conditions for sending personal information out of the country (sections 10, 19 and 72).</p>
 							<p><strong>Takes out:</strong> South African ID numbers, names, addresses, phone numbers, emails, bank account and tax numbers.</p>
-							<p class="law-gap"><strong>Not yet:</strong> passport and company registration numbers without a label in front of them.</p>
+							<p class="law-gap"><strong>Not yet:</strong> passport and company registration numbers without a label in front of them. <a href="/popia-and-ai">What POPIA says about AI chats</a>.</p>
 						</div></article>
 					</div>
 				</div>
@@ -256,7 +256,7 @@
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>How do I use it with an AI chat?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
-							<div class="accordion-body"><p>Strip your text here and paste the stripped copy into the chat. When the answer comes back with [Name 1] and [Address 2] in it, paste it under "Put the details back". This tab remembers the key until you close it; download the key if you will come back later.</p></div>
+							<div class="accordion-body"><p>Strip your text here and paste the stripped copy into the chat. When the answer comes back with [Name 1] and [Address 2] in it, paste it under "Put the details back". This tab remembers the key until you close it; download the key if you will come back later. <a href="/remove-personal-data-before-chatgpt">See a worked example</a>.</p></div>
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>Is the stripped text anonymous?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
@@ -283,9 +283,18 @@
 	<footer class="site-footer">
 		<div class="container">
 			<div class="row g-4">
-				<div class="col-md-6">
+				<div class="col-md-3">
 					<h4>piistrip</h4>
 					<p class="mb-0">Take the personal details out of text, and put them back from a key. Nothing is sent anywhere.</p>
+				</div>
+				<div class="col-md-3">
+					<h4>Guides</h4>
+					<ul class="list-unstyled mb-0">
+						<li><a href="/remove-personal-data-before-chatgpt">Remove personal data before ChatGPT</a></li>
+						<li><a href="/popia-and-ai">POPIA and AI</a></li>
+						<li><a href="/redact-pii-in-python">Redact PII in Python</a></li>
+						<li><a href="/piistrip-vs-presidio">piistrip vs Presidio</a></li>
+					</ul>
 				</div>
 				<div class="col-md-3">
 					<h4>Open source</h4>

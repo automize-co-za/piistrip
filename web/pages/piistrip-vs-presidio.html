@@ -1,0 +1,50 @@
+			<p class="guide-lead">Pick Presidio when you must catch names and places in free-flowing text, or work with images. Pick piistrip when you want something small that runs anywhere, a browser included, and puts the details back afterwards. We make piistrip, so here is the real output of both for you to judge.</p>
+
+			<h2>The same six sentences</h2>
+			<p>Both tools as they come: piistrip 0.3.2, and Presidio 2.2.366 with the language model its install page names (<code>en_core_web_lg</code>), run in January 2027. The details are made up.</p>
+			<div class="table-responsive">
+			<table class="table guide-table">
+				<thead><tr><th scope="col">Text</th><th scope="col">piistrip</th><th scope="col">Presidio</th></tr></thead>
+				<tbody>
+					<tr><td data-example="ssn">Dear Jennifer Martinez, your Social Security number is 536-22-8726.</td><td data-result="ssn">Dear [Name 1], your Social Security number is [US SSN 1].</td><td>Dear &lt;PERSON&gt;, your Social Security number is &lt;US_SSN&gt;.</td></tr>
+					<tr><td data-example="iban">Please pay IBAN DE89 3704 0044 0532 0130 00 and email jordan.okafor@example.com.</td><td data-result="iban">Please pay IBAN [IBAN 1] and email [Email 1].</td><td>Please pay IBAN &lt;IBAN_CODE&gt; and email &lt;EMAIL_ADDRESS&gt;.</td></tr>
+					<tr><td data-example="jordan">Jordan said the parcel went to Denver last week.</td><td data-result="jordan">Jordan said the parcel went to Denver last week.</td><td>&lt;PERSON&gt; said the parcel went to &lt;LOCATION&gt; &lt;DATE_TIME&gt;.</td></tr>
+					<tr><td data-example="lindiwe">I spoke to Lindiwe about the refund.</td><td data-result="lindiwe">I spoke to [Name 1] about the refund.</td><td>I spoke to Lindiwe about the refund.</td></tr>
+					<tr><td data-example="card">Call (312) 555-0180 about card 4111 1111 1111 1111.</td><td data-result="card">Call [Phone 1] about card [Card 1].</td><td>Call &lt;PHONE_NUMBER&gt; about card &lt;CREDIT_CARD&gt;.</td></tr>
+					<tr><td data-example="za">My South African ID number is 8001015009087.</td><td data-result="za">My South African ID number is [SA ID 1].</td><td>My &lt;NRP&gt; ID number is &lt;US_BANK_NUMBER&gt;.</td></tr>
+				</tbody>
+			</table>
+			</div>
+			<p>What that shows:</p>
+			<ul>
+				<li><strong>Numbers:</strong> both are good at them.</li>
+				<li><strong>Names:</strong> each missed one the other caught. piistrip leaves "Jordan" because it is also a place. Presidio's model did not know "Lindiwe".</li>
+				<li><strong>Places and dates:</strong> Presidio takes them out. piistrip leaves places, and takes every date only when you ask.</li>
+				<li><strong>The South African ID:</strong> Presidio can recognise it, but that recognizer is off until you switch it on. Here the number came out under the wrong name.</li>
+			</ul>
+			<p>Six sentences are an illustration, not a score. Run both on your own text before you choose.</p>
+
+			<h2>Side by side</h2>
+			<div class="table-responsive">
+			<table class="table guide-table">
+				<thead><tr><th scope="col"></th><th scope="col">piistrip</th><th scope="col">Presidio</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">How it finds details</th><td>Patterns, check digits, name lists</td><td>Patterns and check digits, plus a language model</td></tr>
+					<tr><th scope="row">What you install</th><td>One package, under 1 MB</td><td>About 630 MB in our test, 430 MB of it the language model</td></tr>
+					<tr><th scope="row">Python</th><td>3.9 or newer</td><td>3.11 to 3.14</td></tr>
+					<tr><th scope="row">In a web page</th><td>Yes, from npm</td><td>No</td></tr>
+					<tr><th scope="row">Puts details back</th><td>Yes, from a key you keep</td><td>Yes, if you use its encrypt step and keep the encryption key</td></tr>
+					<tr><th scope="row">What the AI sees</th><td>[Name 1], [Name 2]: who is who stays clear</td><td>&lt;PERSON&gt; for everyone, unless you write your own step</td></tr>
+					<tr><th scope="row">Images and tables</th><td>No</td><td>Yes, with its other modules</td></tr>
+					<tr><th scope="row">Other languages</th><td>Partly: German, French, Spanish, Italian, Dutch</td><td>Yes, with a language model for each</td></tr>
+					<tr><th scope="row">License</th><td>MIT</td><td>MIT</td></tr>
+				</tbody>
+			</table>
+			</div>
+
+			<h2>Who runs Presidio now?</h2>
+			<p>Presidio began at Microsoft. It is now <a href="https://presidio.dataprivacystack.org/faq/" rel="noopener">a community project under the Data Privacy Stack organization</a>, so older links to Microsoft's pages redirect.</p>
+
+			<h2>Use both</h2>
+			<p>Run piistrip first for the numbers and the names it is sure of, then a model for what is left. Neither finds everything, and both projects say so. Someone should still read what you send.</p>
+			<p>Something here wrong or out of date? <a href="https://github.com/automize-co-za/piistrip/issues" rel="noopener">Tell us</a> and we will fix it. To start with piistrip, read <a href="/redact-pii-in-python">Redact PII in Python</a>.</p>

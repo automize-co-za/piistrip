@@ -233,6 +233,7 @@ Names and addresses are the weak spot, and languages other than English are weak
 | `src/piistrip/` | The Python package |
 | `tests/` | Its tests |
 | `web/` | The website, and the same rules written for the browser (`web/engine/`) |
+| `web/pages/` | The website's guides; the tests run every example in them |
 | `src/piistrip/rules.json` | Every rule, written once: both versions read it |
 | `cases/` | Shared test cases and check values: both versions must give these answers, so they cannot drift apart |
 | `bench/` | The accuracy measure and its results |

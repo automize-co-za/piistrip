@@ -604,3 +604,17 @@ html {
 
 /* Under the text box: where to go with a file instead of text. */
 .ps-files { margin: 1rem 0 0; padding: .6rem .9rem; border: 1px solid var(--bs-border-color); border-radius: var(--radius-md); background: var(--surface-card); }
+
+/* The guides (pages/): one column of text to read. */
+.guide { padding: 3.5rem 0 4.5rem; font-size: var(--fs-16); line-height: 1.65; }
+.guide > .container { max-width: 50rem; }
+.guide .hero-title { margin: 0 0 1.25rem; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); }
+.guide-lead { font-size: var(--fs-18); color: rgba(38, 38, 38, 0.8); }
+.guide h2 { margin: 2.25rem 0 .75rem; font-size: 1.5rem; font-weight: 700; color: var(--brand-primary); }
+.guide li + li { margin-top: .35rem; }
+.guide dd { margin: 0 0 1rem; }
+.guide pre { padding: .9rem 1.1rem; border: 1px solid var(--bs-border-color); border-radius: var(--radius-md); background: var(--surface-page); font-size: var(--fs-14); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.guide pre[data-result] { border-left: 4px solid var(--brand-secondary); }
+.guide code { color: inherit; }
+.guide-table { min-width: 38rem; font-size: var(--fs-14); }
+.guide-try { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2.5rem; padding: 1.25rem; border-radius: var(--radius-lg); background: #fdf1e3; }
