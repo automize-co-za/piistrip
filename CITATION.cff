@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use piistrip in your work, please cite it as below."
+title: piistrip
+abstract: "Strips personal details from text before it is given to an AI, and puts them back in the answer. Fixed rules and check digits, no AI inside, nothing is sent anywhere."
+type: software
+authors:
+  - name: "Capitol Hill Consulting (Proprietary) Limited"
+repository-code: "https://github.com/automize-co-za/piistrip"
+url: "https://piistrip.com"
+license: MIT
+keywords:
+  - personal data
+  - PII
+  - pseudonymization
+  - privacy

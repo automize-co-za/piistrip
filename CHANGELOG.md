@@ -2,6 +2,10 @@
 
 The newest release is first. Dates are year-month-day.
 
+## Not released yet
+
+- For the repository only, no change to what piistrip does: a weekly security grade (OpenSSF Scorecard) with a badge in the readme, code scanning, a "Cite this repository" file, and a code owners file.
+
 ## 0.3.3 (2027-01-02)
 
 - Both packages now carry their types: the Python package is marked as typed (`py.typed`), and the npm package has TypeScript type files, written from the code's own comments.

@@ -11,6 +11,7 @@ No AI inside. Nothing is sent anywhere. No dependencies.</p>
 <img alt="Node 20 or newer" src="https://img.shields.io/badge/node-20%2B-blue">
 <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-brightgreen">
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/automize-co-za/piistrip"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/automize-co-za/piistrip/badge"></a>
 </p>
 
 <p align="center"><a href="https://piistrip.com"><strong>Try it at piistrip.com</strong></a> · <a href="#quick-start">Quick start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#piistrip-presidio-or-privacy-filter">Compare</a> · <a href="#how-accurate-it-is">Accuracy</a> · <a href="#limits">Limits</a></p>
