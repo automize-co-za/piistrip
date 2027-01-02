@@ -312,19 +312,22 @@ export function buildMatchers(entities, labels) {
  */
 export function matchesIn(text, matchers) {
 	/** @type {Array<{start: number, end: number, label: string}>} */
-	const found = [];
+	const every = [];
 	for (const {re, lookup} of matchers) {
 		re.lastIndex = 0;
 		for (const m of text.matchAll(re)) {
 			if (m.index === undefined) continue;
 			const norm = m[0].replace(/\s+/g, ' ');
 			const label = lookup.get(norm) ?? lookup.get(norm.toLowerCase());
-			if (!label) continue;
-			const start = m.index;
-			const end = start + m[0].length;
-			if (found.some((f) => start < f.end && f.start < end)) continue;
-			found.push({start, end, label});
+			if (label) every.push({start: m.index, end: m.index + m[0].length, label});
 		}
+	}
+	// Where two overlap the longer one is kept, so a company ("Martinez Holdings Ltd")
+	// wins over a person's surname inside it. sort() keeps the order among equals.
+	/** @type {Array<{start: number, end: number, label: string}>} */
+	const found = [];
+	for (const m of every.sort((a, b) => (b.end - b.start) - (a.end - a.start))) {
+		if (!found.some((f) => m.start < f.end && f.start < m.end)) found.push(m);
 	}
 	return found.sort((a, b) => a.start - b.start);
 }

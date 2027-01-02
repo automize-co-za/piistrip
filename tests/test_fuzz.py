@@ -17,14 +17,16 @@ import string
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from piistrip import restore_text, strip_text
+from piistrip import find, restore_text, strip, strip_text
 from piistrip._rules import RULES
 from piistrip.detect import LABELS, detect
+from piistrip.pseudonymise import build_matchers, matches_in
 
 _WORDS = sorted({label for shape in RULES["shapes"] for label in shape.get("labels", [])})
 _PIECES = st.one_of(
     st.sampled_from(_WORDS),
     st.sampled_from(["Jennifer Martinez", "Dear", "Mr", "Cher", "536-22-8726", "jen@example.com", "Acme Holdings (Pty) Ltd"]),
+    st.sampled_from(["Martinez Holdings Ltd", "Stel-Tech Inc.", "Director", " of ", " for ", " and ", "Acme Holdings"]),
     st.sampled_from(["[Name 1]", "[US SSN 1]", "[Email 2]", "[", "]", "14 Main Street", "@", "."]),
     st.text(string.digits + " -/.", min_size=1, max_size=16),
     st.text(string.ascii_letters + string.digits, min_size=1, max_size=12),
@@ -68,3 +70,24 @@ def test_a_label_already_in_the_text_is_not_given_out_again(text):
     done = strip_text(text)
     for entry in done.key["entries"]:
         assert entry["label"] not in text
+
+
+def _stands_alone(text, f):
+    """Not glued to a letter or digit: such a find is listed but left in the text, by design."""
+    before = text[f.start - 1] if f.start else " "
+    after = text[f.end] if f.end < len(text) else " "
+    return not (before.isalnum() or after.isalnum())
+
+
+@FUZZ
+@given(TEXT, st.booleans())
+def test_whatever_is_found_is_replaced(text, switches):
+    options = {"dates": switches, "urls": switches, "companies": switches}
+    done = strip(text, find(text, **options))
+    labels = {entry["type"] + ":" + entry["key"]: entry["label"] for entry in done.key["entries"]}  # an entity's id is type:key
+    gone = [False] * len(text)
+    for start, end, _label in matches_in(text, build_matchers(done.entities, labels)):
+        gone[start:end] = [True] * (end - start)
+    for f in detect(text, **options):
+        if _stands_alone(text, f) and len(f.value.strip()) >= 2:
+            assert all(gone[i] or text[i].isspace() for i in range(f.start, f.end)), f

@@ -281,17 +281,21 @@ def build_matchers(entities: list[Entity], labels: dict[str, str]) -> list[Match
 
 
 def matches_in(text: str, matchers: list[Matcher]) -> list[Match]:
-    """The places in `text` a matcher finds, without overlaps: (start, end, label)."""
-    found: list[Match] = []
+    """The places in `text` a matcher finds, without overlaps: (start, end, label).
+
+    Where two overlap the longer one is kept, so a company ("Martinez
+    Holdings Ltd") wins over a person's surname inside it.
+    """
+    every: list[Match] = []
     for pattern, lookup in matchers:
         for m in pattern.finditer(text):
             norm = one_space(m.group())
             label = lookup.get(norm) or lookup.get(norm.lower())
-            if not label:
-                continue
-            start, end = m.start(), m.end()
-            if any(start < f_end and f_start < end for f_start, f_end, _ in found):
-                continue
+            if label:
+                every.append((m.start(), m.end(), label))
+    found: list[Match] = []
+    for start, end, label in sorted(every, key=lambda f: f[0] - f[1]):  # longest first; sorted() keeps the order among equals
+        if not any(start < f_end and f_start < end for f_start, f_end, _ in found):
             found.append((start, end, label))
     return sorted(found, key=lambda f: f[0])
 

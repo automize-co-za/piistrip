@@ -6534,5 +6534,166 @@
    ]
   ],
   "stripped": "[Company 1] signed. Later [Company 1] paid A/[Company 2], and A/[Company 2] thanked them."
+ },
+ {
+  "text": "Jennifer Martinez of Stel-Tech (Pty) Ltd called. Later Stel-Tech paid, said Jennifer Martinez.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Stel-Tech"
+   ],
+   [
+    "name",
+    "Jennifer Martinez"
+   ]
+  ],
+  "stripped": "[Name 1] of [Company 1] called. Later [Company 1] paid, said [Name 1]."
+ },
+ {
+  "text": "The Director of Stel-Tech (Pty) Ltd called. Stel-Tech paid.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Stel-Tech"
+   ]
+  ],
+  "stripped": "The Director of [Company 1] called. [Company 1] paid."
+ },
+ {
+  "text": "Signed by Jennifer Martinez for Stel-Tech (Pty) Ltd and Acme Inc.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ],
+   [
+    "company",
+    "Acme Inc"
+   ]
+  ],
+  "stripped": "Signed by [Name 1] for [Company 1] and [Company 2]."
+ },
+ {
+  "text": "Bank of Springfield Ltd called. Springfield is a town.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Bank of Springfield Ltd"
+   ]
+  ],
+  "stripped": "[Company 1] called. Springfield is a town."
+ },
+ {
+  "text": "This contract is between Jennifer Martinez and Stel-Tech (Pty) Ltd.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "name",
+    "Jennifer Martinez"
+   ],
+   [
+    "company",
+    "Stel-Tech (Pty) Ltd"
+   ]
+  ],
+  "stripped": "This contract is between [Name 1] and [Company 1]."
+ },
+ {
+  "text": "Jennifer Martinez and Sons Ltd wrote to Smith & Jones LLP.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Jennifer Martinez and Sons Ltd"
+   ],
+   [
+    "company",
+    "Smith & Jones LLP"
+   ]
+  ],
+  "stripped": "[Company 1] wrote to [Company 2]."
+ },
+ {
+  "text": "Martinez Holdings Ltd paid Jennifer Martinez.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Martinez Holdings Ltd"
+   ],
+   [
+    "name",
+    "Jennifer Martinez"
+   ]
+  ],
+  "stripped": "[Company 1] paid [Name 1]."
+ },
+ {
+  "text": "The Managing Director of Contoso Ltd resigned; Contoso is hiring.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Contoso Ltd"
+   ],
+   [
+    "company",
+    "Contoso"
+   ]
+  ],
+  "stripped": "The Managing Director of [Company 1] resigned; [Company 1] is hiring."
+ },
+ {
+  "text": "Centre for Advanced Studies NPC and Invoice for Fabrikam Inc. were both filed.",
+  "options": {
+   "companies": true
+  },
+  "findings": [
+   [
+    "company",
+    "Centre for Advanced Studies NPC"
+   ],
+   [
+    "company",
+    "Fabrikam Inc."
+   ]
+  ],
+  "stripped": "[Company 1] and Invoice for [Company 2] were both filed."
  }
 ]

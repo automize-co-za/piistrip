@@ -65,8 +65,9 @@ const SHAPES = RULES.shapes.map((/** @type {{type: string, pattern: string, labe
 export function detect(text, hint = null, options = {}) {
 	const cell = hint ? wholeCell(text, hint) : null;
 	if (cell) return cell;
-	const shapes = findShapes(text, options);
-	return resolveOverlaps([...shapes, ...companyMentions(text, shapes), ...findAddresses(text), ...findNames(text)]);
+	const names = findNames(text);
+	const shapes = findShapes(text, options).map((f) => companyProper(f, names));
+	return resolveOverlaps([...shapes, ...companyMentions(text, shapes), ...findAddresses(text), ...names]);
 }
 
 /**
@@ -90,6 +91,50 @@ function wholeCell(text, hint) {
 }
 
 const COMPANY_TAIL = new RegExp(fill(RULES.patterns.company_tail), 'u');
+const COMPANY_JOINER = new RegExp(RULES.patterns.company_joiner, 'u');
+const COMPANY_ROLES = new Set(RULES.words.company_roles);
+const COMPANY_FAMILY = new Set(RULES.words.company_family);
+
+/**
+ * Whether the words in front of a joining word are not part of the company:
+ * a person found as a name, or (before "of" and "for") a role such as
+ * "Director". After "and" only a person is cut off, and not before "Sons" or "Co".
+ *
+ * @param {string} lead the words in front
+ * @param {string} joiner "of", "for", "and" or "&"
+ * @param {string} rest the words after
+ * @param {boolean} aPerson `lead` is a name that was found
+ */
+function leadIsNotCompany(lead, joiner, rest, aPerson) {
+	if (joiner === 'of' || joiner === 'for') return aPerson || lead.split(/\s+/).every((word) => COMPANY_ROLES.has(word.toLowerCase()));
+	const next = (rest.split(/\s+/)[0] ?? '').replace(/[,.]+$/, '').toLowerCase();
+	return aPerson && !COMPANY_FAMILY.has(next);
+}
+
+/**
+ * A company find without a person or a role in front of it: "Jennifer
+ * Martinez of Acme Ltd" and "Director of Acme Ltd" are "Acme Ltd"; "Bank of
+ * Springfield Ltd" stays whole.
+ *
+ * @param {Finding} f
+ * @param {Finding[]} names the names found in the text
+ * @returns {Finding}
+ */
+function companyProper(f, names) {
+	if (f.type !== 'company') return f;
+	let start = f.start;
+	let value = f.value;
+	for (let m = COMPANY_JOINER.exec(value); m; m = COMPANY_JOINER.exec(value)) {
+		const lead = value.slice(0, m.index);
+		const rest = value.slice(m.index + m[0].length);
+		const leadEnd = start + lead.length;
+		const aPerson = names.some((n) => n.start === start && n.end === leadEnd);
+		if (!leadIsNotCompany(lead, m[1] ?? '', rest, aPerson)) break;
+		start += m.index + m[0].length;
+		value = rest;
+	}
+	return start === f.start ? f : {start, end: f.end, type: 'company', value};
+}
 
 /**
  * A company found with its legal ending, where it is written without it:
