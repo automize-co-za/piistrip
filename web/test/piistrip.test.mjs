@@ -204,14 +204,14 @@ describe('labels', () => {
 		]);
 		e[0].accepted = false;
 		const first = assignLabels(e);
-		expect([...first.labels.values()]).toEqual(['[Name 1]', '[Email 1]']);
+		expect([...first.labels.values()]).toEqual(['[Name 1]', '[Email 1]', '[Name 1a]', '[Name 1b]']);
 
 		e[0].accepted = true;
 		const second = assignLabels(e, first.key);
 		expect(second.labels.get(e[1].id)).toBe('[Name 1]'); // kept from the key
 		expect(second.labels.get(e[0].id)).toBe('[Name 2]'); // next free number
-		expect(second.key.entries).toHaveLength(3);
-		expect(first.key.entries).toHaveLength(2); // the loaded key is not changed
+		expect(second.key.entries).toHaveLength(7);
+		expect(first.key.entries).toHaveLength(4); // the loaded key is not changed
 	});
 
 	it('replaces every place a detail appears, longest first, as whole words, in any case for names', () => {
@@ -219,17 +219,19 @@ describe('labels', () => {
 		const {labels} = assignLabels(e);
 		const m = buildMatchers(e, labels);
 		expect(replaceAll('JOHN SMITH rang from 082 555 1234; Smith again; Smithson not; 0825551234 not', m))
-			.toBe('[Name 1] rang from [Phone 1]; [Name 1] again; Smithson not; 0825551234 not');
+			.toBe('[Name 1] rang from [Phone 1]; [Name 1b] again; Smithson not; 0825551234 not');
 	});
 
-	it('gives a first name found alone the label of the one full name it is part of', () => {
+	it('links a first name found alone to the one full name it is part of', () => {
 		const e = entitiesFrom(detect('Dear Refilwe\nRe: Refilwe Mabaso and Sipho Dlamini, Sipho Nkosi. Hi Sipho'));
-		expect(e.filter((x) => x.type === 'name').map((x) => x.values)).toEqual([['Refilwe Mabaso', 'Refilwe'], ['Sipho Dlamini'], ['Sipho Nkosi'], ['Sipho']]);
+		expect(e.filter((x) => x.type === 'name').map((x) => x.values)).toEqual([['Refilwe'], ['Refilwe Mabaso'], ['Sipho Dlamini'], ['Sipho Nkosi'], ['Sipho'], ['Mabaso'], ['Dlamini'], ['Nkosi']]);
+		expect(e[0].parent).toBe(e[1].id);
+		expect(e[4].parent).toBeUndefined();
 	});
 
 	it('keeps a name column cell its own label, so it comes back exactly', () => {
 		const e = entitiesFrom([...detect('Dear Sarah Jones'), ...detect('Sarah', 'name')]);
-		expect(e.map((x) => x.values)).toEqual([['Sarah Jones'], ['Sarah']]);
+		expect(e.map((x) => x.values)).toEqual([['Sarah Jones'], ['Sarah'], ['Jones']]);
 	});
 
 	it('does not use a name part two people share', () => {
@@ -252,10 +254,62 @@ describe('labels', () => {
 		expect(parseKey(JSON.stringify({...key, entries: [...key.entries, {label: 1}, {label: '[X 1]', type: 'evil', key: 'k', values: []}]})).entries).toHaveLength(1);
 	});
 
-	it('keeps reversed name parts distinct so restoring is exact', async () => {
+	it('gives a name part a linked label and restores it exactly', async () => {
+		const text = 'Dear Dan Johnson,\nThank you, Dan. We will write to Mr Johnson next week.';
+		const stripped = await stripText(text);
+		expect(stripped.text).toBe('Dear [Name 1],\nThank you, [Name 1a]. We will write to Mr [Name 1b] next week.');
+		const names = new Map(stripped.key.entries.filter((e) => e.type === 'name').map((e) => [e.label, e]));
+		expect(names.get('[Name 1a]').of).toBe('[Name 1]');
+		expect(names.get('[Name 1a]').values).toEqual(['Dan']);
+		expect(names.get('[Name 1b]').values).toEqual(['Johnson']);
+		expect(restoreText(stripped.text, JSON.parse(JSON.stringify(stripped.key))).text).toBe(text);
+	});
+
+	it('keeps reversed name parts linked so restoring is exact', async () => {
 		const text = 'Dan Johnson called. Johnson, Dan';
 		const stripped = await stripText(text);
-		expect(stripped.text).toBe('[Name 1] called. [Name 2], [Name 3]');
+		expect(stripped.text).toBe('[Name 1] called. [Name 1b], [Name 1a]');
+		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
+	});
+
+	it('links a part that appears before the full name', async () => {
+		const text = 'Dan said yes. Dan Johnson called.';
+		const stripped = await stripText(text);
+		expect(stripped.text).toBe('[Name 1a] said yes. [Name 1] called.');
+		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
+	});
+
+	it('shares one linked label for a part in any case', async () => {
+		const stripped = await stripText('Dan Johnson called. DAN said yes. dan agreed.');
+		expect(stripped.text).toBe('[Name 1] called. [Name 1a] said yes. [Name 1a] agreed.');
+		expect(stripped.key.entries.filter((e) => e.type === 'name').map((e) => e.label)).toEqual(['[Name 1]', '[Name 1a]', '[Name 1b]']);
+	});
+
+	it('keeps a plain label for a part with no full name', async () => {
+		const stripped = await stripText('Dear Thabo Mokoena, Thabo replied.');
+		expect(stripped.text).toBe('Dear [Name 1], [Name 1a] replied.');
+		const alone = await stripText('Thabo replied.');
+		expect(alone.text).toBe('[Name 1] replied.');
+		expect(alone.key.entries.map((e) => e.label)).toEqual(['[Name 1]']);
+	});
+
+	it('leaves a part shared by two people alone', async () => {
+		const text = 'Dan Johnson and Dan Smith met Dan.';
+		const stripped = await stripText(text);
+		expect(stripped.text).toBe('[Name 1] and [Name 2] met Dan.');
+		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
+	});
+
+	it('still restores a key written before linked parts', async () => {
+		const oldKey = {kind: 'automize-pseudonym-key', version: 1, created: '2027-01-01T00:00:00.000Z', entries: [
+			{label: '[Name 1]', type: 'name', key: 'dan johnson', values: ['Dan Johnson', 'Dan', 'Johnson']},
+		]};
+		const back = restoreText('Dear [Name 1], thank you [Name 1].', JSON.parse(JSON.stringify(oldKey)));
+		expect(back.text).toBe('Dear Dan Johnson, thank you Dan Johnson.');
+		expect(back.unknown).toEqual([]);
+		const text = 'Dear Dan Johnson, thank you Dan.';
+		const stripped = await stripText(text, JSON.parse(JSON.stringify(oldKey)));
+		expect(stripped.text).toBe('Dear [Name 1], thank you [Name 1a].');
 		expect(restoreText(stripped.text, stripped.key).text).toBe(text);
 	});
 
@@ -278,7 +332,8 @@ describe('labels', () => {
 		const people = Array.from({length: 12}, (_, i) => ({start: 0, end: 1, type: 'name', value: 'Person' + String.fromCharCode(65 + i) + ' Surname' + String.fromCharCode(65 + i)}));
 		const {key} = assignLabels(entitiesFrom(people));
 		const more = entitiesFrom([{start: 0, end: 1, type: 'name', value: 'Ann Lee'}]);
-		expect([...assignLabels(more, key).labels.values()]).toEqual(['[Name 13]']);
+		expect(assignLabels(more, key).labels.get(more[0].id)).toBe('[Name 13]');
+		expect(assignLabels(more, key).labels.get('name:ann')).toBe('[Name 13a]');
 		expect(assignLabels(more, key).key.created).toBe(key.created);
 		const text = 'Dear [Name 12]';
 		expect(restoreText(text, key).text).toBe('Dear PersonL SurnameL');

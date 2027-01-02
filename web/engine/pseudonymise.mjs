@@ -30,10 +30,10 @@ import RULES from './rules.json' with { type: 'json' };
  * One detail found: a person's name, an address, an ID number. `values` are
  * the ways it is written ("(312) 555-0180", "312-555-0180").
  *
- * @typedef {{id: string, type: PiiType, key: string, values: string[], count: number, accepted: boolean, manual: boolean, cell?: boolean}} Entity
+ * @typedef {{id: string, type: PiiType, key: string, values: string[], count: number, accepted: boolean, manual: boolean, cell?: boolean, parent?: string}} Entity
  */
 
-/** @typedef {{label: string, type: PiiType, key: string, values: string[]}} KeyEntry */
+/** @typedef {{label: string, type: PiiType, key: string, values: string[], of?: string}} KeyEntry */
 /** @typedef {{kind: 'automize-pseudonym-key', version: 1, created: string, entries: KeyEntry[]}} KeyFile */
 
 const KEY_KIND = 'automize-pseudonym-key';
@@ -117,41 +117,63 @@ export function entitiesFrom(findings) {
 }
 
 /**
- * A name found on its own ("Dear Refilwe") that is part of exactly one
- * full name found ("Refilwe Mabaso") is that person: one detail, so one
- * label. buildMatchers does the same for the places it was not found.
+ * Link a name part ("Dan", "Refilwe") to the one full name it belongs to,
+ * so its label shows who it belongs to ("[Name 1a]") and restoring puts back
+ * the part's own words.
  *
- * Not a whole cell under a name column ("Sarah" under "First name"): a
- * label puts back its detail's first spelling, so that cell would come
- * back as "Sarah Jones". Its own label puts back exactly what it was.
+ * Not a whole cell under a name column ("Sarah" under "First name"), and
+ * not a word two people share: each keeps the plain label it has today.
  *
  * @param {Entity[]} list
  * @returns {Entity[]}
  */
 function foldNameParts(list) {
 	const parts = nameParts(list);
-	const byId = new Map(list.map((e) => [e.id, e]));
-	/** @param {Entity} e @returns {string|null} */
-	const singleName = (e) => {
-		const [only] = e.values;
-		return e.type === 'name' && !e.cell && e.values.length === 1 && only !== undefined && !/\s/.test(only.trim()) ? only : null;
-	};
-	const singleParts = new Map();
+	const byKey = new Map(list.filter((e) => e.type === 'name').map((e) => [e.key, e]));
+	/** @type {Entity[]} */
+	const added = [];
 	for (const e of list) {
-		const only = singleName(e);
-		if (only === null) continue;
-		const ownerId = parts.get(only.trim().toLowerCase());
-		if (ownerId && ownerId !== e.id) singleParts.set(ownerId, (singleParts.get(ownerId) ?? 0) + 1);
+		if (e.type !== 'name' || !e.accepted) continue;
+		for (const [word, spelling] of orderedNameParts(e)) {
+			if (parts.get(word) !== e.id) continue;
+			const existing = byKey.get(word);
+			if (existing !== undefined) {
+				if (existing === e || existing.cell || existing.parent !== undefined) continue;
+				existing.parent = e.id;
+				continue;
+			}
+			/** @type {Entity} */
+			const part = {id: `name:${word}`, type: 'name', key: word, values: [spelling], count: 0, accepted: true, manual: false, parent: e.id};
+			byKey.set(word, part);
+			added.push(part);
+		}
 	}
-	return list.filter((e) => {
-		const only = singleName(e);
-		if (only === null) return true;
-		const owner = byId.get(parts.get(only.trim().toLowerCase()) ?? '');
-		if (!owner || owner === e || (singleParts.get(owner.id) ?? 0) > 1) return true;
-		owner.values.push(only);
-		owner.count += e.count;
-		return false;
-	});
+	return [...list, ...added];
+}
+
+/**
+ * The words of a full name that can stand as parts: lower case and as
+ * written, in the order they appear in the first spelling with two or more.
+ *
+ * @param {Entity} e
+ * @returns {Array<[string, string]>}
+ */
+function orderedNameParts(e) {
+	for (const value of e.values) {
+		const words = value.split(/\s+/).filter((w) => w.replace(/\./g, '').length > 2 && /^\p{Lu}/u.test(w));
+		if (words.length < 2) continue;
+		/** @type {Array<[string, string]>} */
+		const out = [];
+		const seen = new Set();
+		for (const w of words) {
+			const low = w.toLowerCase();
+			if (seen.has(low)) continue;
+			seen.add(low);
+			out.push([low, w]);
+		}
+		return out;
+	}
+	return [];
 }
 
 /**
@@ -214,10 +236,71 @@ function highestNumbers(entries) {
 	return next;
 }
 
+/** @param {KeyEntry} entry @param {Entity} e */
+function addValues(entry, e) {
+	for (const v of e.values) if (!entry.values.includes(v)) entry.values.push(v);
+}
+
+/**
+ * @param {Entity} e
+ * @param {KeyEntry[]} entries
+ * @param {Map<string, KeyEntry>} byId
+ * @param {Map<string, number>} next
+ * @returns {KeyEntry} the next plain label of its kind, [Type N]
+ */
+function topEntry(e, entries, byId, next) {
+	const n = (next.get(e.type) ?? 0) + 1;
+	next.set(e.type, n);
+	/** @type {KeyEntry} */
+	const entry = {label: `[${LABELS[e.type]} ${n}]`, type: e.type, key: e.key, values: []};
+	byId.set(e.id, entry);
+	entries.push(entry);
+	return entry;
+}
+
+/** @param {KeyEntry[]} entries @param {string} parentLabel @returns {Set<string>} */
+function usedPartLetters(entries, parentLabel) {
+	/** @type {Set<string>} */
+	const used = new Set();
+	for (const entry of entries) {
+		if (entry.of !== parentLabel) continue;
+		const m = entry.label.match(/([a-z])\]$/);
+		if (m?.[1]) used.add(m[1]);
+	}
+	return used;
+}
+
+/**
+ * @param {Entity} child
+ * @param {string} parentLabel
+ * @param {KeyEntry[]} entries
+ * @param {Map<string, KeyEntry>} byId
+ * @param {Map<string, string>} labels
+ * @param {Set<string>} used
+ */
+function addPartLabel(child, parentLabel, entries, byId, labels, used) {
+	const existing = byId.get(child.id);
+	if (existing !== undefined) {
+		addValues(existing, child);
+		labels.set(child.id, existing.label);
+		return;
+	}
+	const letter = 'abcdefghijklmnopqrstuvwxyz'.split('').find((candidate) => !used.has(candidate));
+	if (letter === undefined) return;
+	used.add(letter);
+	/** @type {KeyEntry} */
+	const entry = {label: `${parentLabel.slice(0, -1)}${letter}]`, type: child.type, key: child.key, values: [...child.values], of: parentLabel};
+	byId.set(child.id, entry);
+	entries.push(entry);
+	labels.set(child.id, entry.label);
+}
+
 /**
  * Labels for the accepted details. A detail the key already has keeps its
  * label; a new one gets the next number of its kind, in the order given
- * (the order the details were first found).
+ * (the order the details were first found). A single name part grouped with
+ * a full name gets a linked label such as [Name 1a], in the order the parts
+ * appear in that full name.
  *
  * @param {Entity[]} entities
  * @param {KeyFile|null} [key]
@@ -230,23 +313,24 @@ export function assignLabels(entities, key = null) {
 	const byId = new Map(entries.map((e) => [e.type + ':' + e.key, e]));
 	const next = highestNumbers(entries);
 
-	/** @param {Entity} e a detail the key does not have yet: it gets the next number of its kind */
-	const added = (e) => {
-		const n = (next.get(e.type) ?? 0) + 1;
-		next.set(e.type, n);
-		/** @type {KeyEntry} */
-		const entry = {label: `[${LABELS[e.type]} ${n}]`, type: e.type, key: e.key, values: []};
-		byId.set(e.id, entry);
-		entries.push(entry);
-		return entry;
-	};
-
 	/** @type {Map<string, string>} */
 	const labels = new Map();
-	for (const e of entities.filter((each) => each.accepted)) {
-		const entry = byId.get(e.id) ?? added(e);
-		for (const v of e.values) if (!entry.values.includes(v)) entry.values.push(v);
+	const accepted = entities.filter((each) => each.accepted);
+	const top = accepted.filter((each) => !each.parent);
+	for (const e of top) {
+		const entry = byId.get(e.id) ?? topEntry(e, entries, byId, next);
+		addValues(entry, e);
 		labels.set(e.id, entry.label);
+	}
+	for (const parent of top) {
+		const parentLabel = labels.get(parent.id);
+		if (!parentLabel) continue;
+		const order = new Map(orderedNameParts(parent).map(([word], index) => [word, index]));
+		const children = accepted
+			.filter((each) => each.parent === parent.id)
+			.sort((a, b) => (order.get(a.key) ?? order.size) - (order.get(b.key) ?? order.size));
+		const used = usedPartLetters(entries, parentLabel);
+		for (const child of children) addPartLabel(child, parentLabel, entries, byId, labels, used);
 	}
 
 	return {labels, key: {kind: KEY_KIND, version: 1, created: key ? key.created : new Date().toISOString(), entries}};
@@ -396,10 +480,13 @@ export function parseKey(json) {
  */
 function keyEntry(e) {
 	if (!e || typeof e !== 'object') return null;
-	const {label, type, key, values} = /** @type {Record<string, unknown>} */ (e);
+	const {label, type, key, values, of} = /** @type {Record<string, unknown>} */ (e);
 	if (typeof label !== 'string' || typeof type !== 'string' || !(type in LABELS)) return null;
 	if (typeof key !== 'string' || !Array.isArray(values)) return null;
-	return {label, type: /** @type {PiiType} */ (type), key, values: values.filter((v) => typeof v === 'string')};
+	/** @type {KeyEntry} */
+	const entry = {label, type: /** @type {PiiType} */ (type), key, values: values.filter((v) => typeof v === 'string')};
+	if (typeof of === 'string') entry.of = of;
+	return entry;
 }
 
 /**
@@ -417,7 +504,7 @@ export function restoreMatches(text, key) {
 	/** @type {Set<string>} */
 	const unknown = new Set();
 	// A model often turns the straight apostrophe of "[Driver's license 1]" into a curly one.
-	for (const m of text.matchAll(/\[[\p{L}'’ ]+ \d+\]/gu)) {
+	for (const m of text.matchAll(/\[[\p{L}'’ ]+ \d+[a-z]?\]/gu)) {
 		const value = byLabel.get(m[0]) ?? byLabel.get(m[0].replaceAll('’', "'"));
 		if (value === undefined) { unknown.add(m[0]); continue; }
 		const start = /** @type {number} */ (m.index);

@@ -49,6 +49,7 @@ class Entity:
     accepted: bool = True
     manual: bool = False
     cell: bool = False
+    parent: Optional[str] = None
 
 
 # A key is plain data, so it can be saved as JSON and read by the browser
@@ -68,9 +69,8 @@ _DOTS_COMMAS = re.compile(r"[.,]")
 _SPACE_DASH = compile_js(r"[\s-]")
 _STARTS_UPPER = compile_js(r"^\p{Lu}")
 # A label as written in text. A model often turns the straight apostrophe of "[Driver's license 1]" into a curly one.
-_LABEL = compile_js(r"\[[\p{L}'’ ]+ \d+\]")
+_LABEL = compile_js(r"\[[\p{L}'’ ]+ \d+[a-z]?\]")
 _LABEL_NUMBER = compile_js(r" (\d+)\]$")
-_HAS_SPACE = compile_js(r"\s")
 
 
 def _phone_key(v: str) -> str:
@@ -144,38 +144,49 @@ def entities_from(findings: list[Finding]) -> list[Entity]:
     return _fold_name_parts(list(by_id.values()))
 
 
-def _single_name_part(e: Entity) -> Optional[str]:
-    only = e.values[0] if e.values else None
-    if e.type != "name" or e.cell or len(e.values) != 1 or only is None or _HAS_SPACE.search(trim(only)):
-        return None
-    return only
+def _ordered_name_parts(e: Entity) -> list[tuple[str, str]]:
+    """The words of a full name that can stand as parts: lower case and as written, in order."""
+    for value in e.values:
+        words = [w for w in split_ws(value) if len(w.replace(".", "")) > 2 and _STARTS_UPPER.search(w)]
+        if len(words) < 2:
+            continue
+        out: list[tuple[str, str]] = []
+        seen: set[str] = set()
+        for w in words:
+            low = w.lower()
+            if low not in seen:
+                seen.add(low)
+                out.append((low, w))
+        return out
+    return []
 
 
 def _fold_name_parts(entities: list[Entity]) -> list[Entity]:
-    """A name found on its own ("Dear Refilwe") that is part of exactly one full name found is that person."""
+    """Link a name part ("Dan", "Refilwe") to the one full name it belongs to.
+
+    The part keeps its own entity, label and words; its key entry points at the
+    full name's label so restoring puts back the words that were there. Not a
+    whole cell under a name column, and not a word two people share.
+    """
     parts = name_parts(entities)
-    by_id = {e.id: e for e in entities}
-    single_parts: dict[str, int] = {}
+    by_key = {e.key: e for e in entities if e.type == "name"}
+    added: list[Entity] = []
     for e in entities:
-        only = _single_name_part(e)
-        if only is None:
+        if e.type != "name" or not e.accepted:
             continue
-        owner_id = parts.get(trim(only).lower())
-        if owner_id and owner_id != e.id:
-            single_parts[owner_id] = single_parts.get(owner_id, 0) + 1
-    kept: list[Entity] = []
-    for e in entities:
-        only = _single_name_part(e)
-        if only is None:
-            kept.append(e)
-            continue
-        owner = by_id.get(parts.get(trim(only).lower(), ""))
-        if owner is None or owner is e or single_parts.get(owner.id, 0) > 1:
-            kept.append(e)
-            continue
-        owner.values.append(only)
-        owner.count += e.count
-    return kept
+        for word, spelling in _ordered_name_parts(e):
+            if parts.get(word) != e.id:
+                continue
+            existing = by_key.get(word)
+            if existing is not None:
+                if existing is e or existing.cell or existing.parent is not None:
+                    continue
+                existing.parent = e.id
+                continue
+            part = Entity(id="name:" + word, type="name", key=word, values=[spelling], count=0, accepted=True, parent=e.id)
+            by_key[word] = part
+            added.append(part)
+    return [*entities, *added]
 
 
 def manual_entity(kind: str, value: str) -> Optional[Entity]:
@@ -206,37 +217,95 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+@dataclass
+class _LabelBook:
+    entries: list[dict[str, Any]]
+    by_id: dict[str, dict[str, Any]]
+    labels: dict[str, str]
+
+
+def _add_values(entry: dict[str, Any], entity: Entity) -> None:
+    for v in entity.values:
+        if v not in entry["values"]:
+            entry["values"].append(v)
+
+
+def _top_entry(entity: Entity, book: _LabelBook, next_number: dict[str, int]) -> dict[str, Any]:
+    n = next_number.get(entity.type, 0) + 1
+    next_number[entity.type] = n
+    entry: dict[str, Any] = {"label": f"[{LABELS[entity.type]} {n}]", "type": entity.type, "key": entity.key, "values": []}
+    book.by_id[entity.id] = entry
+    book.entries.append(entry)
+    return entry
+
+
+def _used_part_letters(entries: list[dict[str, Any]], parent_label: str) -> set[str]:
+    used: set[str] = set()
+    for entry in entries:
+        if entry.get("of") == parent_label:
+            m = re.search(r"([a-z])\]$", entry["label"])
+            if m:
+                used.add(m.group(1))
+    return used
+
+
+def _add_part_label(child: Entity, parent_label: str, book: _LabelBook, used: set[str]) -> None:
+    existing = book.by_id.get(child.id)
+    if existing is not None:
+        _add_values(existing, child)
+        book.labels[child.id] = existing["label"]
+        return
+    letter = next((c for c in "abcdefghijklmnopqrstuvwxyz" if c not in used), None)
+    if letter is None:
+        return
+    used.add(letter)
+    entry: dict[str, Any] = {
+        "label": parent_label[:-1] + letter + "]",
+        "type": child.type,
+        "key": child.key,
+        "values": list(child.values),
+        "of": parent_label,
+    }
+    book.by_id[child.id] = entry
+    book.entries.append(entry)
+    book.labels[child.id] = entry["label"]
+
+
 def assign_labels(entities: list[Entity], key: Optional[Key] = None) -> tuple[dict[str, str], Key]:
     """Labels for the accepted details, and the key that holds them.
 
     A detail the key already has keeps its label; a new one gets the next
-    number of its kind, in the order given.
+    number of its kind, in the order given. A single name part grouped with
+    a full name gets a linked label such as [Name 1a], in the order the parts
+    appear in that full name.
     """
     entries: list[dict[str, Any]] = [{**old, "values": list(old["values"])} for old in key["entries"]] if key else []
-    by_id = {old["type"] + ":" + old["key"]: old for old in entries}
+    book = _LabelBook(entries=entries, by_id={old["type"] + ":" + old["key"]: old for old in entries}, labels={})
     next_number: dict[str, int] = {}
     for old in entries:
         m = _LABEL_NUMBER.search(old["label"])
         next_number[old["type"]] = max(next_number.get(old["type"], 0), int(m.group(1)) if m else 0)
 
-    labels: dict[str, str] = {}
-    for entity in entities:
-        if not entity.accepted:
+    accepted = [e for e in entities if e.accepted]
+    top = [e for e in accepted if not e.parent]
+    for entity in top:
+        entry = book.by_id.get(entity.id) or _top_entry(entity, book, next_number)
+        _add_values(entry, entity)
+        book.labels[entity.id] = entry["label"]
+
+    for parent in top:
+        parent_label = book.labels.get(parent.id)
+        if not parent_label:
             continue
-        entry = by_id.get(entity.id)
-        if entry is None:
-            n = next_number.get(entity.type, 0) + 1
-            next_number[entity.type] = n
-            entry = {"label": f"[{LABELS[entity.type]} {n}]", "type": entity.type, "key": entity.key, "values": []}
-            by_id[entity.id] = entry
-            entries.append(entry)
-        for v in entity.values:
-            if v not in entry["values"]:
-                entry["values"].append(v)
-        labels[entity.id] = entry["label"]
+        order = {word: i for i, (word, _spelling) in enumerate(_ordered_name_parts(parent))}
+        children = [e for e in accepted if e.parent == parent.id]
+        children.sort(key=lambda e: order.get(e.key, len(order)))
+        used = _used_part_letters(book.entries, parent_label)
+        for child in children:
+            _add_part_label(child, parent_label, book, used)
 
     created = key["created"] if key else _now()
-    return labels, {"kind": KEY_KIND, "version": 1, "created": created, "entries": entries}
+    return book.labels, {"kind": KEY_KIND, "version": 1, "created": created, "entries": entries}
 
 
 def _value_pattern(value: str) -> str:
@@ -331,7 +400,11 @@ def _key_entry(e: object) -> Optional[dict[str, Any]]:
         return None
     if not isinstance(key, str) or not isinstance(values, list):
         return None
-    return {"label": label, "type": kind, "key": key, "values": [v for v in values if isinstance(v, str)]}
+    entry: dict[str, Any] = {"label": label, "type": kind, "key": key, "values": [v for v in values if isinstance(v, str)]}
+    parent = e.get("of")
+    if isinstance(parent, str):
+        entry["of"] = parent
+    return entry
 
 
 def parse_key(text: str) -> Key:
