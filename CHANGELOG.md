@@ -6,6 +6,8 @@ The newest release is first. Dates are year-month-day.
 
 - Both packages now carry their types: the Python package is marked as typed (`py.typed`), and the npm package has TypeScript type files, written from the code's own comments.
 - A code of conduct.
+- The website points to the sponsor's free tool for Word, Excel and PDF files, which piistrip itself does not open. Links to the sponsor say they came from piistrip, so visits can be counted there; the page itself still counts and sends nothing.
+- The website has a sitemap, and an address that does not exist now says so instead of showing the home page.
 
 ## 0.3.2 (2027-01-01)
 
