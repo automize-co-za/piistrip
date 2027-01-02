@@ -35,7 +35,7 @@ useNameData(JSON.parse(readFileSync(here('../engine/names.json'), 'utf8')));
 export function answer(text, options) {
 	const findings = detect(text, null, options ?? {});
 	const entities = entitiesFrom(findings);
-	const {labels} = assignLabels(entities);
+	const {labels} = assignLabels(entities, null, text);
 	return {text, ...(options ? {options} : {}), findings: findings.map((f) => [f.type, f.value]), stripped: replaceAll(text, buildMatchers(entities, labels))};
 }
 

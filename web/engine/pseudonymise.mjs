@@ -212,9 +212,10 @@ function highestNumbers(entries) {
  *
  * @param {Entity[]} entities
  * @param {KeyFile|null} [key]
+ * @param {string} [text] the text the labels go into: a label it already holds is passed over
  * @returns {{labels: Map<string, string>, key: KeyFile}}
  */
-export function assignLabels(entities, key = null) {
+export function assignLabels(entities, key = null, text = '') {
 	/** @type {KeyEntry[]} */
 	const entries = (key?.entries ?? []).map((e) => ({...e, values: [...e.values]}));
 	/** @type {Map<string, KeyEntry>} */
@@ -223,7 +224,9 @@ export function assignLabels(entities, key = null) {
 
 	/** @param {Entity} e a detail the key does not have yet: it gets the next number of its kind */
 	const added = (e) => {
-		const n = (next.get(e.type) ?? 0) + 1;
+		let n = (next.get(e.type) ?? 0) + 1;
+		// A label the text already holds is passed over: putting back must not fill in one that was there from the start.
+		while (text.includes(`[${LABELS[e.type]} ${n}]`)) n++;
 		next.set(e.type, n);
 		/** @type {KeyEntry} */
 		const entry = {label: `[${LABELS[e.type]} ${n}]`, type: e.type, key: e.key, values: []};

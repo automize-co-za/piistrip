@@ -42,6 +42,7 @@ jobs:
           done
       - name: Build
         run: |
-          python -m pip install build
+          # A fixed version, not "the newest": this job may publish. Raise it by hand.
+          python -m pip install build==1.6.1
           python -m build
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

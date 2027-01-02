@@ -134,7 +134,7 @@ def strip(text: str, entities: list[Entity], key: Optional[Key] = None) -> Strip
 
     Pass a key from earlier and the same detail keeps the label it had.
     """
-    labels, new_key = assign_labels(entities, key)
+    labels, new_key = assign_labels(entities, key, text)
     matchers = build_matchers(entities, labels)
     return Stripped(text=replace_all(text, matchers), key=new_key, entities=entities, counts=count_labels([text], matchers))
 

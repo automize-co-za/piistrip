@@ -96,7 +96,7 @@ function spellings(text, term) {
  * @returns {{text: string, key: KeyFile, labels: Map<string, string>, counts: Map<string, number>, matchers: Matcher[]}}
  */
 export function strip(text, entities, key = null) {
-	const {labels, key: newKey} = assignLabels(entities, key);
+	const {labels, key: newKey} = assignLabels(entities, key, text);
 	const matchers = buildMatchers(entities, labels);
 	return {text: replaceAll(text, matchers), key: newKey, labels, counts: countLabels([text], matchers), matchers};
 }

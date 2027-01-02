@@ -200,11 +200,14 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
-def assign_labels(entities: list[Entity], key: Optional[Key] = None) -> tuple[dict[str, str], Key]:
+def assign_labels(entities: list[Entity], key: Optional[Key] = None, text: str = "") -> tuple[dict[str, str], Key]:
     """Labels for the accepted details, and the key that holds them.
 
     A detail the key already has keeps its label; a new one gets the next
-    number of its kind, in the order given.
+    number of its kind, in the order given. A label that `text` already
+    holds ("[Name 1]" in text that was stripped before, without its key) is
+    passed over, so that putting back never fills in a label that was
+    there from the start.
     """
     entries: list[dict[str, Any]] = [{**old, "values": list(old["values"])} for old in key["entries"]] if key else []
     by_id = {old["type"] + ":" + old["key"]: old for old in entries}
@@ -220,6 +223,8 @@ def assign_labels(entities: list[Entity], key: Optional[Key] = None) -> tuple[di
         entry = by_id.get(entity.id)
         if entry is None:
             n = next_number.get(entity.type, 0) + 1
+            while f"[{LABELS[entity.type]} {n}]" in text:
+                n += 1
             next_number[entity.type] = n
             entry = {"label": f"[{LABELS[entity.type]} {n}]", "type": entity.type, "key": entity.key, "values": []}
             by_id[entity.id] = entry

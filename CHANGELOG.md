@@ -4,6 +4,10 @@ The newest release is first. Dates are year-month-day.
 
 ## Not released yet
 
+- Fixed, browser version only: with company names switched on, a company whose name holds a hyphen ("Stel-Tech (Pty) Ltd") stopped the page with an error. Found by the new tests below.
+- Fixed: text that already holds a label ("[Name 1]", from text stripped earlier without its key) no longer shares that label with a new detail. Before, putting the details back also filled in the label that was there from the start. A new detail now gets the next free number.
+- New tests that make up text by the thousand and check rules that must hold for all of it: every find is a piece of the text, a label already in the text is never given out again, and the text comes back as it was after strip and restore. They use Hypothesis (Python) and fast-check (JavaScript), for the tests only; piistrip itself still has no dependencies.
+- The two publishing jobs install a fixed version of their build tool, not the newest.
 - For the repository only, no change to what piistrip does: a weekly security grade (OpenSSF Scorecard) with a badge in the readme, code scanning, a "Cite this repository" file, and a code owners file.
 
 ## 0.3.3 (2027-01-02)

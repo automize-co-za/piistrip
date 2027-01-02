@@ -99,7 +99,7 @@ export default defineConfig({
 		rollupOptions: {output: {codeSplitting: false}},
 	},
 	test: {
-		include: ['test/**/*.test.mjs'],
+		include: ['test/**/*.test.mjs', 'test/**/*.test.js'],
 		coverage: {
 			// The rules both versions share, and the example makers. app.mjs is the page itself: it is tried in a browser.
 			include: ['engine/*.mjs', 'samples.mjs'],
