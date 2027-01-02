@@ -2,7 +2,7 @@
 
 The newest release is first. Dates are year-month-day.
 
-## Not released yet
+## 0.3.4 (2027-01-02)
 
 - Fixed, browser version only: with company names switched on, a company whose name holds a hyphen ("Stel-Tech (Pty) Ltd") stopped the page with an error. Found by the new tests below.
 - Fixed: text that already holds a label ("[Name 1]", from text stripped earlier without its key) no longer shares that label with a new detail. Before, putting the details back also filled in the label that was there from the start. A new detail now gets the next free number.
