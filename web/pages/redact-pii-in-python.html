@@ -1,0 +1,48 @@
+			<p class="guide-lead">Install one small package, call <code>strip_text()</code> before your text goes to a model, and <code>restore_text()</code> on what comes back. There is no model to download and no other package to install.</p>
+
+			<h2>Strip, send, restore</h2>
+			<pre>pip install piistrip</pre>
+			<pre data-python>from piistrip import strip_text, restore_text
+
+ticket = "Ticket 4821: Jennifer Martinez (jennifer.martinez@example.com) cannot sign in from 203.0.113.42."
+
+stripped = strip_text(ticket)
+print(stripped.text)
+# Ticket 4821: [Name 1] ([Email 1]) cannot sign in from [IP address 1].
+
+# Send stripped.text to the model. It answers with the same labels:
+answer = "Hi [Name 1], we have unlocked [Email 1]."
+
+print(restore_text(answer, stripped.key).text)
+# Hi Jennifer Martinez, we have unlocked jennifer.martinez@example.com.</pre>
+			<p>The same person gets the same label everywhere in the text, so the model can still follow who did what. <code>stripped.key</code> holds the real details. Keep it on your side and never send it.</p>
+
+			<h2>Keep the labels the same across messages</h2>
+			<p>Pass the key from the last message in, and Jennifer stays [Name 1] for the whole conversation:</p>
+			<pre data-python>from piistrip import strip_text
+
+first = strip_text("Dear Jennifer Martinez, thank you for your call.")
+second = strip_text("Jennifer Martinez and Lindiwe Nkosi both replied.", first.key)
+print(second.text)
+# [Name 1] and [Name 2] both replied.</pre>
+
+			<h2>Take out your own words, and dates</h2>
+			<pre data-python>from piistrip import strip_text
+
+notes = "Notes from the call with Karoo Traders about Project Kestrel."
+print(strip_text(notes, always=["Karoo Traders", "Project Kestrel"]).text)
+# Notes from the call with [Listed word 1] about [Listed word 2].</pre>
+			<p>Use <code>never=[...]</code> for words to leave alone. <code>dates=True</code> takes out every date, and <code>urls=True</code> every web address.</p>
+
+			<h2>From the command line</h2>
+			<pre>piistrip strip   letter.txt --key key.json -o stripped.txt
+piistrip restore answer.txt --key key.json -o restored.txt</pre>
+
+			<h2>How much does it find?</h2>
+			<p>It uses patterns, check digits and name lists, not a model. On the public test set the Presidio project publishes, 99% of what it took out was personal. It found every card number, email address and US Social Security number, 85% of phone numbers, 60% of names and 38% of street addresses. <a href="https://github.com/automize-co-za/piistrip/blob/main/bench/RESULTS.md" rel="noopener">The full results</a> include the script, so you can run it on your own data.</p>
+			<p>If you must catch every name in free-flowing text, use a tool with a language model in it, such as Presidio. <a href="/piistrip-vs-presidio">We compare the two here</a>.</p>
+
+			<h2>One thing to know about names</h2>
+			<p>When a text holds both "Dan Johnson" and "Dan", both become [Name 1], and both come back as "Dan Johnson". Exact restoring of short forms is <a href="https://github.com/automize-co-za/piistrip/issues/18" rel="noopener">being worked on</a>.</p>
+
+			<p>JavaScript? <code>npm install piistrip</code> has the same rules for Node and the browser. The code is <a href="https://github.com/automize-co-za/piistrip" rel="noopener">on GitHub</a>, under the MIT license.</p>

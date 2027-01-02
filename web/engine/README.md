@@ -32,4 +32,4 @@ It does not find everything; no tool does. Read the stripped text before you sen
 
 What it finds, how accurate it is and its limits: [the readme on GitHub](https://github.com/automize-co-za/piistrip#readme). Try it at [piistrip.com](https://piistrip.com).
 
-MIT licence. Sponsored by [automize.co.za](https://automize.co.za).
+MIT licence. Sponsored by [automize.co.za](https://automize.co.za/?utm_source=piistrip-readme&utm_medium=referral&utm_campaign=npm).

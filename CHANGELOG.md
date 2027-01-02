@@ -32,6 +32,10 @@ The newest release is first. Dates are year-month-day.
   - The formats and the check digit ("modulus 10") are from SARS's own specifications, and SARS's example numbers are in the tests.
 - Fixed: four labels were also matched inside a longer word, so "He paid 1234567" gave an ID number ("id" in "paid"), "Meeting 4155550123" a tax number ("tin" in "meeting") and "Resort code 445566" a sort code. These labels must now start a word: a date of birth, a sort code, a plain ID number and a tax number.
 - Fixed: India's Aadhaar numbers. The table behind their check digit (Verhoeff) had wrong rows, so a real Aadhaar number was refused and left in the text. It now agrees with the published table and with the sample number on UIDAI's own specimen card.
+- The website points to the sponsor's free tool for Word, Excel and PDF files, which piistrip itself does not open. Links to the sponsor say they came from piistrip, so visits can be counted there; the page itself still counts and sends nothing.
+- The website has a sitemap, and an address that does not exist now says so instead of showing the home page.
+- Four guides on the website: removing personal data before using ChatGPT, POPIA and AI, redacting PII in Python, and piistrip next to Presidio. The tests run every example they show. The guides hold no script.
+- New: a browser extension (`web/extension/`) for Chrome. When you paste personal details into ChatGPT, Claude, Gemini or Copilot, it asks first, and can paste labels instead. Its button puts the details back in the answer. Not in the Chrome Web Store yet.
 
 ## 0.3.2 (2027-01-01)
 

@@ -5,8 +5,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<!-- sealed -->
 	<meta name="referrer" content="no-referrer">
-	<title>piistrip: strip personal data from text, in your own browser</title>
-	<meta name="description" content="Take names, addresses, ID numbers and other personal details out of text before you paste it into an AI chat or send it to anyone, and put them back in the answer. It runs in your browser, and your browser blocks it from sending anything. Free and open source.">
+	<title>Remove personal data from text before you use AI | piistrip</title>
+	<meta name="description" content="Redact names, ID numbers and other personal data (PII) from text before you paste it into ChatGPT or another AI, then put them back in the answer. Free, and your browser blocks the page from sending anything.">
 	<link rel="canonical" href="https://piistrip.com/">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<meta name="theme-color" content="#2a2f5b">
@@ -74,6 +74,7 @@
 						<div class="ps-samples-buttons" role="group" aria-labelledby="ps-samples-label"></div>
 						<p class="ps-samples-note">Every click makes up new names and numbers. None of them belongs to a real person.</p>
 					</div>
+					<p class="ps-files"><strong>Have a Word, Excel or PDF file?</strong> This page takes text only. <a href="https://automize.co.za/strip-personal-data?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=files" rel="noopener">Use the free file tool at automize.co.za</a>, our sponsor. It also works in your browser.</p>
 					<details class="mt-3 small">
 						<summary>Stripped text before? Carry on from that key</summary>
 						<p class="text-muted mt-2 mb-2">Load the key from last time and the same person keeps the same label: [Name 1] this month is [Name 1] last month.</p>
@@ -145,7 +146,7 @@
 				<div class="section-header">
 					<p class="section-eyebrow">Measured</p>
 					<h2 class="section-title">How much it finds</h2>
-					<p class="section-description">Measured on the public test set Microsoft's Presidio project publishes: 1,500 made-up English sentences with every personal detail marked. The link below also has a second, harder set in seven languages. There is no AI model inside, only patterns, check digits and word lists, so it gives the same answer every time.</p>
+					<p class="section-description">Measured on the public test set the Presidio project publishes: 1,500 made-up English sentences with every personal detail marked. The link below also has a second, harder set in seven languages. There is no AI model inside, only patterns, check digits and word lists, so it gives the same answer every time.</p>
 				</div>
 				<div class="row g-4">
 					<div class="col-6 col-lg-3">
@@ -174,7 +175,7 @@
 					</div>
 				</div>
 				<p class="stat-note">A name is found from a clue around it (Dear, Mr, Name:, a sign-off, an email address) or from lists of known names; much of this test set is a bare first name with no clue. <a href="https://github.com/automize-co-za/piistrip/blob/main/bench/RESULTS.md" rel="noopener">See the full results and run the test yourself</a>.</p>
-				<p class="stat-note">Use the same rules in your own code: <code>pip install piistrip</code> for Python, <code>npm install piistrip</code> for JavaScript.</p>
+				<p class="stat-note">Use the same rules in your own code: <code>pip install piistrip</code> for Python, <code>npm install piistrip</code> for JavaScript. <a href="/redact-pii-in-python">How to use it in Python</a>.</p>
 			</div>
 		</section>
 
@@ -228,7 +229,7 @@
 							<p class="law-where">South Africa</p>
 							<p>The Act asks for minimal processing and reasonable safeguards, and sets conditions for sending personal information out of the country (sections 10, 19 and 72). Unlike the GDPR it also protects companies, so a company's registration and tax numbers count as personal information (section 1).</p>
 							<p><strong>Takes out:</strong> South African ID numbers, names, addresses, phone numbers, emails, bank account numbers; company registration numbers; and, by their check digit, VAT, PAYE and income tax numbers after their label and an employer's SDL and UIF numbers.</p>
-							<p class="law-gap"><strong>Not yet:</strong> trust registration numbers, and passport numbers without a label in front of them. Company names are left in unless you ask (the <code>companies</code> switch of the library and the command line), and then only a name that ends in a legal form such as (Pty) Ltd.</p>
+							<p class="law-gap"><strong>Not yet:</strong> trust registration numbers, and passport numbers without a label in front of them. Company names are left in unless you ask (the <code>companies</code> switch of the library and the command line), and then only a name that ends in a legal form such as (Pty) Ltd. <a href="/popia-and-ai">What POPIA says about AI chats</a>.</p>
 						</div></article>
 					</div>
 				</div>
@@ -251,11 +252,11 @@
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>Does it find everything?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
-							<div class="accordion-body"><p>No tool does. Numbers with check digits and fixed shapes are found reliably. On the public test set Microsoft's Presidio project publishes, 99% of what piistrip took out was personal; it found every card number, Social Security number, email and IP address, 85% of phone numbers, but only 60% of names and 38% of street addresses; on a second, harder set of contracts and forms in seven languages it found 62% of what it looks for (<a href="https://github.com/automize-co-za/piistrip/blob/main/bench/RESULTS.md" rel="noopener">the full results</a>). Names have no shape: they are found from the words around them (Mr, Dear, Name:, My name is, Kind regards), from lists of about 47,000 first names and surnames, and from the names in email addresses. Addresses are found from street words and labels. Both can be missed or over-caught. That is why you see every find, can add your own, and can read exactly what you will send. Always read the stripped text before you send it: you are responsible for what you send.</p></div>
+							<div class="accordion-body"><p>No tool does. Numbers with check digits and fixed shapes are found reliably. On the public test set the Presidio project publishes, 99% of what piistrip took out was personal; it found every card number, Social Security number, email and IP address, 85% of phone numbers, but only 60% of names and 38% of street addresses; on a second, harder set of contracts and forms in seven languages it found 62% of what it looks for (<a href="https://github.com/automize-co-za/piistrip/blob/main/bench/RESULTS.md" rel="noopener">the full results</a>). Names have no shape: they are found from the words around them (Mr, Dear, Name:, My name is, Kind regards), from lists of about 47,000 first names and surnames, and from the names in email addresses. Addresses are found from street words and labels. Both can be missed or over-caught. That is why you see every find, can add your own, and can read exactly what you will send. Always read the stripped text before you send it: you are responsible for what you send.</p></div>
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>How do I use it with an AI chat?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
-							<div class="accordion-body"><p>Strip your text here and paste the stripped copy into the chat. When the answer comes back with [Name 1] and [Address 2] in it, paste it under "Put the details back". This tab remembers the key until you close it; download the key if you will come back later.</p></div>
+							<div class="accordion-body"><p>Strip your text here and paste the stripped copy into the chat. When the answer comes back with [Name 1] and [Address 2] in it, paste it under "Put the details back". This tab remembers the key until you close it; download the key if you will come back later. <a href="/remove-personal-data-before-chatgpt">See a worked example</a>.</p></div>
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>Is the stripped text anonymous?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
@@ -263,7 +264,7 @@
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>Can it read Word, Excel or PDF files?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
-							<div class="accordion-body"><p>No. It works on text only: copy the text out of the file and paste it here.</p></div>
+							<div class="accordion-body"><p>Not this page: it works on text only, so copy the text out of the file and paste it here. To keep the file and its layout, use <a href="https://automize.co.za/strip-personal-data?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=faq" rel="noopener">the free file tool at automize.co.za</a>, our sponsor. It takes Word, Excel, PDF and CSV files, and also works in your browser.</p></div>
 						</details>
 						<details class="accordion-item">
 							<summary class="accordion-button"><span>Can I use it in my own code?</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
@@ -282,22 +283,32 @@
 	<footer class="site-footer">
 		<div class="container">
 			<div class="row g-4">
-				<div class="col-md-6">
+				<div class="col-md-3">
 					<h4>piistrip</h4>
 					<p class="mb-0">Take the personal details out of text, and put them back from a key. Nothing is sent anywhere.</p>
+				</div>
+				<div class="col-md-3">
+					<h4>Guides</h4>
+					<ul class="list-unstyled mb-0">
+						<li><a href="/remove-personal-data-before-chatgpt">Remove personal data before ChatGPT</a></li>
+						<li><a href="/popia-and-ai">POPIA and AI</a></li>
+						<li><a href="/redact-pii-in-python">Redact PII in Python</a></li>
+						<li><a href="/piistrip-vs-presidio">piistrip vs Presidio</a></li>
+					</ul>
 				</div>
 				<div class="col-md-3">
 					<h4>Open source</h4>
 					<ul class="list-unstyled mb-0">
 						<li><a href="https://github.com/automize-co-za/piistrip" rel="noopener">Code on GitHub</a></li>
 						<li><a href="https://github.com/automize-co-za/piistrip/issues" rel="noopener">Report a problem</a></li>
-						<li><a href="https://github.com/automize-co-za/piistrip#use-it-in-python" rel="noopener">Use it in Python</a></li>
+						<li><a href="https://github.com/automize-co-za/piistrip#python" rel="noopener">Use it in Python</a></li>
 					</ul>
 				</div>
 				<div class="col-md-3">
 					<h4>Sponsor</h4>
 					<ul class="list-unstyled mb-0">
-						<li>Sponsored by <a class="site-footer-sponsor" href="https://automize.co.za" rel="noopener">automize.co.za</a></li>
+						<li>Sponsored by <a class="site-footer-sponsor" href="https://automize.co.za/?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=footer" rel="noopener">automize.co.za</a></li>
+						<li><a href="https://automize.co.za/strip-personal-data?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=footer" rel="noopener">Strip a Word, Excel or PDF file</a></li>
 					</ul>
 				</div>
 			</div>

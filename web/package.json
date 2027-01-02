@@ -22,6 +22,8 @@
     "dev": "vite",
     "build": "vite build && node scripts/check-seal.mjs",
     "preview": "vite preview",
+    "extension": "node scripts/build-extension.mjs",
+    "test:extension": "node --test test-extension/paste.test.mjs test-extension/popup.test.mjs",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
@@ -29,11 +31,13 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "bootstrap": "^5.3.3",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
+    "playwright": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.3.3",
     "vitest": "^5.1.2"

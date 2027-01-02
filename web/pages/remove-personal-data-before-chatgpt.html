@@ -1,0 +1,49 @@
+			<p class="guide-lead">Replace each personal detail with a label such as [Name 1], paste the labelled text into the chat, and swap the labels back in the answer. The AI can still do the job, because it can tell who is who. It just never learns who they are.</p>
+
+			<h2>A worked example</h2>
+			<p>You want help answering this customer. The details are made up.</p>
+			<pre data-example="chat">Please write a friendly reply to this customer.
+
+From: Jennifer Martinez &lt;jennifer.martinez@example.com&gt;
+Phone: (312) 555-0180
+
+My order arrived broken and I was charged twice on card 4111 1111 1111 1111.
+Please call me before Friday.
+
+Kind regards,
+Jennifer Martinez</pre>
+			<p>This is what you paste into the chat instead:</p>
+			<pre data-result="chat">Please write a friendly reply to this customer.
+
+From: [Name 1] &lt;[Email 1]&gt;
+Phone: [Phone 1]
+
+My order arrived broken and I was charged twice on card [Card 1].
+Please call me before Friday.
+
+Kind regards,
+[Name 1]</pre>
+			<p>The chat answers "Dear [Name 1], I am sorry your order arrived broken…". Put that answer back through piistrip and it reads "Dear Jennifer Martinez".</p>
+
+			<h2>Step by step</h2>
+			<ol>
+				<li>Open <a href="/">piistrip</a> and paste your text.</li>
+				<li>Press <strong>Find the personal details</strong>. Untick anything that is not personal, and add anything it missed.</li>
+				<li>Read the stripped text, then copy it into the chat.</li>
+				<li>Copy the answer, choose <strong>Put the details back</strong>, and paste it. The tab remembers the key until you close it. Download the key if you will need it later.</li>
+			</ol>
+
+			<h2>What to look for yourself</h2>
+			<p>No tool finds everything. piistrip finds card numbers, emails and ID numbers reliably, but on a public test set it found only 60% of names and 38% of street addresses. Before you paste, check for:</p>
+			<ul>
+				<li>surnames on their own, and first names that are also places or everyday words</li>
+				<li>company, project and product names, which it does not look for unless you add them</li>
+				<li>facts that point to one person without naming them: a rare job title, an exact salary, a date</li>
+			</ul>
+
+			<h2>Is turning off training enough?</h2>
+			<p>It helps, and it answers a different question. OpenAI says it <a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" rel="noopener">may use what you type into the Free, Plus and Pro versions of ChatGPT to train its models</a>, unless you switch off "Improve the model for everyone" under Settings, Data controls. It does not do so by default for Business, Enterprise and the API. We read that page in January 2027; check it for changes.</p>
+			<p>With training off, your text still goes to the provider. Taking the details out means there is less to worry about whichever setting, plan or chat you use.</p>
+
+			<h2>Have a file instead?</h2>
+			<p>piistrip takes text only. For Word, Excel, PDF and CSV files, our sponsor has <a href="https://automize.co.za/strip-personal-data?utm_source=piistrip&amp;utm_medium=referral&amp;utm_campaign=guide-chatgpt" rel="noopener">a free page that also works in your browser</a>.</p>
